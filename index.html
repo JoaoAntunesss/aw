@@ -457,6 +457,14 @@ p.intro{color:var(--muted);max-width:52ch;margin:0;font-size:1.1rem}
 .methods li:nth-child(1){background:var(--lav)}.methods li:nth-child(2){background:var(--sky)}.methods li:nth-child(3){background:var(--butter)}.methods li:nth-child(4){background:var(--sage)}
 
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(16,32,26,.04),0 12px 32px rgba(16,32,26,.06)}
+.bf-strip{display:block;background:#0B1220;color:#F2F5FA;text-align:center;font-size:.92rem;padding:.6rem 1rem;text-decoration:none;position:relative;z-index:5}
+.bf-strip b{color:#B9C8F2}.bf-strip code,.bf-box code{font-family:inherit;font-weight:700;letter-spacing:.04em;border:1px dashed currentColor;border-radius:6px;padding:.05rem .45rem}
+.bf-box{margin:0 0 1.4rem;padding:1.1rem 1.3rem;border:1px solid var(--line);border-left:4px solid #2547F5;border-radius:10px;background:var(--surface)}
+.bf-box strong{display:block;font-size:1.15rem;margin-bottom:.25rem}
+.plan s{opacity:.6;font-weight:500}
+.cup-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.cup-row input{flex:1;min-width:10rem;text-transform:uppercase}
+.cup-msg{font-size:.9rem;margin:.35rem 0 0}.cup-msg.ok{color:#1f7a4d}.cup-msg.bad{color:#b3261e}
+.total-box{margin:1rem 0;padding:.9rem 1.1rem;border-radius:10px;background:var(--sunk);font-weight:600}
 .plan{padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1rem}
 .plan + .plan{border-left:1px solid var(--line)}
 .plan.featured{background:var(--forest);color:var(--on-forest)}
@@ -1037,6 +1045,7 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
   <div id="pagBox"><p class="muted">A preparar o pagamento seguro…</p></div>
 </dialog>
 <a class="skip" href="#templates">Saltar para os templates</a>
+<a class="bf-strip" id="bfStrip" href="#planos" hidden>Black Friday: o teu site por <b>50 €</b> em vez de 100 €, até 5 de dezembro. Código <code>BLACK50</code></a>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#topo" aria-label="AW, início" translate="no">AW</a>
@@ -1381,10 +1390,11 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
         <h2 class="title">Preço</h2>
         <p class="intro">O mesmo para todos os modelos: restaurante, salão, fotografia e eventos, babysitter ou explicações. Sem fidelização: cancelas quando quiseres.</p>
       </div>
+      <div class="bf-box" id="bfBox" hidden><strong>Black Friday: site por 50 € em vez de 100 €</strong>Até 5 de dezembro, inclusive. Usa o código <code>BLACK50</code> no pedido. A mensalidade mantém-se em 15 €/mês, com o primeiro mês grátis.</div>
       <div class="plans">
         <article class="plan featured">
           <h3>O teu site</h3><p class="who">Tudo o que precisas para começar.</p>
-          <span class="quote"><b style="font-size:1.6em">100 €</b> para pôr no ar<br>+ <b>15 €/mês</b>, primeiro mês grátis</span>
+          <span class="quote"><b style="font-size:1.6em" id="precoMont">100 €</b> para pôr no ar<br>+ <b>15 €/mês</b>, primeiro mês grátis</span>
           <ul><li>Site com o teu nome, serviços, preços, fotos e horário</li><li>Endereço próprio (www.onomedoteunegocio.pt), incluído</li><li>Instalável no telemóvel como uma app, com cartaz e QR para o balcão</li><li>Aviso no Telegram a cada pedido ou marcação, e um resumo do dia</li><li>Painel para mudares textos, preços e horários</li><li>Pequenas alterações e ajuda pelo WhatsApp, incluídas na mensalidade</li><li>Cópias de segurança e cadeado de segurança (https)</li><li>Levas os teus dados quando quiseres</li></ul>
           <a class="btn solid" href="#conta">Pedir o meu site</a>
         </article>
@@ -1397,6 +1407,14 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
       <p class="setup">Montamos o site e mostramos-to antes de pagares. O domínio fica em teu nome e, se um dia quiseres sair, entregamos-te o projeto.</p>
     </div>
   </section>
+<script>
+/* Campanhas com código. Fora das datas o código deixa de valer e os avisos desaparecem. */
+var CUPOES = { BLACK50: { montagem: 50, ate: "2026-12-05T23:59:59Z", nome: "Black Friday" } };
+var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CUPOES[k]; return x && Date.now() <= Date.parse(x.ate) ? {codigo:k,...x} : null; };
+(function(){ const bf=cupaoValido("BLACK50"); if(!bf) return;
+  ["bfStrip","bfBox"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=false; });
+  const pm=document.getElementById("precoMont"); if(pm) pm.innerHTML=`<s>${100} €</s> ${bf.montagem} €`; })();
+</script>
 
   <section class="block" id="duvidas">
     <div class="wrap">
@@ -1604,6 +1622,7 @@ const PRECISAS = [
 const NOTAS = [{ id:"notas", label:"Mais alguma coisa que devamos saber?", type:"textarea" }];
 /* Preço fixo: igual para todos os modelos */
 const PRECO = { montagem: 100, mensal: 15 };
+
 const EXTRAS = [
   ["Pedido de avaliação no Google", 20],
   ["Cartões-oferta e vales", 30],
@@ -1866,7 +1885,7 @@ async function firebaseStore(cfg){
     async reset(email){ await A.sendPasswordResetEmail(auth,email); },
     async signOut(){ await A.signOut(auth); },
     async isAdmin(){ try{ return (await F.getDoc(F.doc(db,"admins",auth.currentUser.uid))).exists(); }catch(e){ return false; } },
-    async createPedido(d){ await F.addDoc(F.collection(db,"pedidos"),{...d,criadoEm:F.serverTimestamp(),atualizadoEm:F.serverTimestamp()}); avisarEmail("AW: novo orçamento",`${d.respostas?.negocio||""} (${d.template})\n${d.nome||""} · ${d.telefone||d.email||""}\nProposta: ${d.respostas?.budgetMontagem??"?"} € + ${d.respostas?.budgetMensal??"?"} €/mês\nhttps://awdigital.pt/#gestao`); },
+    async createPedido(d){ await F.addDoc(F.collection(db,"pedidos"),{...d,criadoEm:F.serverTimestamp(),atualizadoEm:F.serverTimestamp()}); avisarEmail("AW: novo orçamento",`${d.respostas?.negocio||""} (${d.template})\n${d.nome||""} · ${d.telefone||d.email||""}\nProposta: ${d.respostas?.budgetMontagem??"?"} € + ${d.respostas?.budgetMensal??"?"} €/mês${d.respostas?.cupao?`\nCódigo: ${d.respostas.cupao}`:""}\nhttps://awdigital.pt/#gestao`); },
     async myPedidos(){ const q=F.query(F.collection(db,"pedidos"),F.where("uid","==",auth.currentUser.uid)); return (await F.getDocs(q)).docs.map(norm).sort(byDate); },
     async allPedidos(){ return (await F.getDocs(F.collection(db,"pedidos"))).docs.map(norm).sort(byDate); },
     async updatePedido(id,patch){ await F.updateDoc(F.doc(db,"pedidos",id),{...patch,atualizadoEm:F.serverTimestamp()}); },
@@ -2046,6 +2065,8 @@ function briefHTML(ti){
     <h3>Sobre o teu trabalho: ${t.para.toLowerCase()}</h3>${t.perguntas.map(field).join("")}
     <h3>O que precisas</h3>${PRECISAS.map(field).join("")}
     <h3>Preço</h3><p class="muted"><b>${PRECO.montagem} €</b> para pôr o site no ar e <b>${PRECO.mensal} €/mês</b>, com o primeiro mês grátis. Só pagas depois de veres o site pronto.</p>${PROPOSTA.map(field).join("")}
+    <label class="f"><span>Código de desconto</span><div class="cup-row"><input name="cupao" id="cupIn" autocomplete="off" placeholder="Por exemplo, BLACK50"></div><p class="cup-msg" id="cupMsg" aria-live="polite"></p></label>
+    <p class="total-box" id="totalBox" aria-live="polite"></p>
     <h3>Notas</h3>${NOTAS.map(field).join("")}
     <label class="consent"><input type="checkbox" name="consent" required><span>Aceito que estes dados sejam usados para prepararem o meu site, conforme a <a href="#contacto">política de privacidade</a>.</span></label>
     <p class="err" id="briefErr" role="alert"></p>
@@ -2067,12 +2088,21 @@ function bindBrief(){
     nf.querySelector(`[name=template][value="${r.value}"]`).focus();
   }));
   $("cancelBrief").addEventListener("click",()=>{ pendingTpl=null; renderApp(); });
+  const tot=()=>{ const cup=cupaoValido(f.cupao.value), raw=f.cupao.value.trim(), msg=$("cupMsg");
+    const ex=[...f.querySelectorAll('[name="extras"]:checked')].map(i=>(EXTRAS.find(e=>extraLabel(e)===i.value)||[0,0])[1]).reduce((a,b)=>a+b,0);
+    const m=(cup?cup.montagem:PRECO.montagem)+ex;
+    msg.className="cup-msg"+(raw?(cup?" ok":" bad"):""); msg.textContent=raw?(cup?`Código ${cup.codigo} aplicado: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} €.`:"Este código não é válido ou já terminou."):"";
+    $("totalBox").textContent=`Total: ${m} € para pôr o site no ar + ${PRECO.mensal} €/mês (primeiro mês grátis).`; };
+  f.cupao.addEventListener("input",tot); f.querySelectorAll('[name="extras"]').forEach(i=>i.addEventListener("change",tot));
+  tot();
   f.addEventListener("submit",async e=>{
     e.preventDefault(); err.textContent="";
     const t=TEMPLATES[pendingTpl], qs=[...NEGOCIO,...t.perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
     const respostas=collect(f,qs);
     const ex=(respostas.extras||[]).map(l=>(EXTRAS.find(e=>extraLabel(e)===l)||[0,0])[1]);
-    respostas.budgetMontagem=String(PRECO.montagem+ex.reduce((a,b)=>a+b,0)); respostas.budgetMensal=String(PRECO.mensal);
+    const cup=cupaoValido(f.cupao?.value);
+    respostas.budgetMontagem=String((cup?cup.montagem:PRECO.montagem)+ex.reduce((a,b)=>a+b,0)); respostas.budgetMensal=String(PRECO.mensal);
+    if(cup) respostas.cupao=`${cup.codigo} (${cup.nome}: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} €)`;
     const falta=qs.find(q=>q.req&&!respostas[q.id]);
     if(falta){ err.textContent=`Falta responder: ${falta.label}.`; f.querySelector(`[name="${falta.id}"]`)?.focus(); return; }
     if(!f.consent.checked){ err.textContent="Para enviarmos o orçamento, precisamos que aceites o uso destes dados."; return; }
@@ -2315,7 +2345,7 @@ function renderAdmin(all){
     ${list.length?list.map(p=>{const o=p.orcamento||{};return `<article class="pedido">
       <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ESTADOS[p.estado]||esc(p.estado)}</span></div>
       <p class="client">${esc(p.nome)}, ${esc(p.email)}${p.telefone?`, ${esc(p.telefone)}`:""}. Contacto preferido: ${esc(p.respostas?.contacto||"Email")}. Pedido de ${fmtDate(p.criadoEm)}.</p>
-      <p><strong>Proposta do cliente:</strong> montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>
+      <p><strong>Proposta do cliente:</strong> montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}
       <details${p.estado==="recebido"?" open":""}><summary>Respostas do cliente</summary>${answersHTML(p)}</details>
       ${orcHTML(p,false)}
       <form class="orcForm" data-id="${p.id}">
