@@ -30,7 +30,7 @@ window.LOJA = {
     imagem: "https://images.unsplash.com/photo-1790244342917-b08f24662dde?auto=format&fit=crop&w=1800&q=80",
     reserva: "img/hero.svg", // se a foto não abrir
     titulo: "Sobrancelhas *perfeitas*, à linha", // *palavra* fica em itálico de destaque
-    subtitulo: "Na Avenida Menéres, em Matosinhos. Escolha o serviço, o dia e a hora, e receba a confirmação no WhatsApp."
+    subtitulo: "Na Avenida Menéres, em Matosinhos. Escolha o serviço, o dia e a hora, e receba a confirmação por email."
   },
   noticiaInicial: "Agora já pode marcar online, a qualquer hora.",
 

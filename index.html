@@ -1385,7 +1385,7 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
         <article class="plan featured">
           <h3>O teu site</h3><p class="who">Tudo o que precisas para começar.</p>
           <span class="quote"><b style="font-size:1.6em">100 €</b> para pôr no ar<br>+ <b>15 €/mês</b>, primeiro mês grátis</span>
-          <ul><li>Site com o teu nome, serviços, preços, fotos e horário</li><li>Endereço próprio (www.onomedoteunegocio.pt), incluído</li><li>Instalável no telemóvel como uma app, com cartaz e QR para o balcão</li><li>Avisos de cada pedido ou marcação no teu telemóvel (WhatsApp ou Telegram)</li><li>Painel para mudares textos, preços e horários</li><li>Pequenas alterações e ajuda pelo WhatsApp, incluídas na mensalidade</li><li>Cópias de segurança e cadeado de segurança (https)</li><li>Levas os teus dados quando quiseres</li></ul>
+          <ul><li>Site com o teu nome, serviços, preços, fotos e horário</li><li>Endereço próprio (www.onomedoteunegocio.pt), incluído</li><li>Instalável no telemóvel como uma app, com cartaz e QR para o balcão</li><li>Aviso no Telegram a cada pedido ou marcação, e um resumo do dia</li><li>Painel para mudares textos, preços e horários</li><li>Pequenas alterações e ajuda pelo WhatsApp, incluídas na mensalidade</li><li>Cópias de segurança e cadeado de segurança (https)</li><li>Levas os teus dados quando quiseres</li></ul>
           <a class="btn solid" href="#conta">Pedir o meu site</a>
         </article>
         <article class="plan">
@@ -1643,7 +1643,7 @@ const TEMPLATES = [
       { id:"tipoSalao", label:"Que tipo de espaço é?", type:"radio", opts:["Cabeleireiro","Estética","Unhas","Barbearia","Outro"], req:true },
       { id:"nServicos", label:"Quantos serviços tens na tabela de preços?", type:"select", opts:["Até 10","De 10 a 30","Mais de 30"] },
       { id:"equipa", label:"Quantas profissionais fazem marcações?", type:"number" },
-      { id:"whatsapp", label:"Queres receber um aviso no telemóvel a cada marcação?", type:"radio", opts:["Sim","Não"] },
+      { id:"whatsapp", label:"Queres receber um aviso no Telegram a cada marcação?", type:"radio", opts:["Sim","Não"] },
       { id:"vouchers", label:"Vendes vouchers ou cartões de oferta?", type:"radio", opts:["Sim","Não","Gostava de começar"] },
       { id:"google", label:"Link da tua página no Google, para mostrar as avaliações", type:"text" }
     ]},
@@ -3332,7 +3332,7 @@ else try{
       <div class="blob" data-l style="--d:0"></div>
       <div class="copy"><div class="eb" data-l style="--d:2">${E('s.eb', 'Beleza & Bem-estar')}</div>
         <div data-l style="--d:3">${H('A sua beleza<br>começa <em>aqui</em>')}</div>
-        <p data-l style="--d:4">${E('s.p', 'Marque online em segundos e receba a confirmação no WhatsApp.')}</p>
+        <p data-l style="--d:4">${E('s.p', 'Marque online em segundos e receba a confirmação por email.')}</p>
         <div data-l style="--d:5"><button type="button" class="pill acc b1" data-go="marcar">Marcar agora</button><button type="button" class="pill b2" data-go="servicos">Ver serviços</button></div></div>
       <div class="c1" data-go="marcar" data-l style="--d:6"><i>▦</i><div><small>Próxima vaga</small><b>Amanhã às 09:30</b></div></div>
       <div class="c2" data-l style="--d:7"><b>4,9</b><span>★★★★★</span><small>120 avaliações no Google (exemplo)</small></div>`,
@@ -3341,7 +3341,7 @@ else try{
           ROWS('svc', x => `<button type="button" class="pill acc" data-go="marcar" data-v="${esc('svc=' + x.n)}">Marcar</button>`)),
       marcar: () =>
         st.f.done
-          ? OK('Marcação feita', esc(`${st.f.svc}, ${st.f.dia} às ${st.f.hora}. Recebias a confirmação no WhatsApp e um lembrete na véspera.`))
+          ? OK('Marcação feita', esc(`${st.f.svc}, ${st.f.dia} às ${st.f.hora}. Recebias a confirmação por email e o salão era avisado no Telegram.`))
           : PG(`${TT('s.mt', 'Marcar', 'Três toques e fica marcado.')}<div class="card frm" data-l style="--d:3">
             ${LAB('Serviço')}${OPT('svc', st.L.svc.map(x => x.n))}${LAB('Dia')}${OPT('dia', dias(6))}
             ${LAB('Hora')}${OPT('hora', ['09:30', '10:30', '11:30', '14:00', '15:30', '17:00', '18:00'], ['10:30', '15:30'])}
