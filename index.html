@@ -1557,6 +1557,8 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
   const hd=document.querySelector("header");
   const onScroll=()=>hd.classList.toggle("scrolled",scrollY>8); addEventListener("scroll",onScroll,{passive:true}); onScroll();
   let seen=false; try{ seen=sessionStorage.getItem("aw-intro")==="1"; sessionStorage.setItem("aw-intro","1"); }catch(e){}
+  /* no telemóvel (quem chega do Instagram) entra logo, sem a abertura */
+  if(matchMedia("(max-width: 760px), (pointer: coarse)").matches) seen=true;
   window.__introSeen=seen;
   if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){ window.__bootDone=Promise.resolve(); return; }
   /* abertura: véu com o AW a desenhar-se, depois o título entra e o 3D faz o plano de abertura */
