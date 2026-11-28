@@ -120,7 +120,7 @@ exports.pagamentoIniciar = onCall(payOpts, async (req) => {
     customer_email: p.email || undefined,
     client_reference_id: pedidoId,
     metadata: { pedidoId, tipo },
-    ...(mensal ? { subscription_data: { metadata: { pedidoId } } } : { payment_intent_data: { metadata: { pedidoId, tipo } } }),
+    ...(mensal ? { subscription_data: { metadata: { pedidoId }, trial_period_days: 30 } } : { payment_intent_data: { metadata: { pedidoId, tipo } } }),
     line_items: [{
       quantity: 1,
       price_data: {
