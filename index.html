@@ -118,7 +118,19 @@ nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.98rem}
   .only-mobile{display:list-item}
 }
 
-.mdemos{display:none}
+.mdemos{display:none}.mhero{display:none}
+@media (max-width:860px){
+.mhero{display:block;position:relative;height:300px;margin:1.4rem -1.2rem .4rem;overflow:hidden}
+.mh-ph{position:absolute;top:18px;width:150px;aspect-ratio:3/4.2;border-radius:24px;background:#1d2740;padding:6px;box-shadow:0 18px 40px rgba(11,18,32,.28)}
+.mh-ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:19px;display:block}
+.mh-b{left:50%;transform:translateX(-50%);z-index:2;width:168px;top:6px}
+.mh-a{left:calc(50% - 190px);transform:rotate(-8deg)}
+.mh-c{left:calc(50% + 40px);transform:rotate(8deg)}
+.mh-note{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.55rem .9rem;box-shadow:0 10px 30px rgba(11,18,32,.18);display:flex;flex-direction:column;font-size:.82rem;white-space:nowrap}
+.mh-note b{font-size:.9rem}.mh-note span{color:var(--muted)}
+.hero .builder{display:none}
+#pagamentos{display:none}
+}
 @media (max-width:860px){
 .mdemos{display:block;margin:1.6rem -1.2rem 0;padding:0}
 .mdemos-t{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700;font-size:1.05rem;margin:0 1.2rem .7rem}
@@ -1094,6 +1106,12 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>O teu site, montado e cuidado.</h1>
+        <div class="mhero" aria-hidden="true">
+          <div class="mh-ph mh-a"><img src="img/mob/restaurante.jpg" alt="" width="360" height="480"></div>
+          <div class="mh-ph mh-b"><img src="img/mob/studio.jpg" alt="" width="360" height="480"></div>
+          <div class="mh-ph mh-c"><img src="img/mob/momento.jpg" alt="" width="360" height="480"></div>
+          <div class="mh-note"><b>Nova marcação</b><span>Lifting de pestanas · seg. 09:30</span></div>
+        </div>
         <div class="hero-sub">
           <p class="lead">Fazemos sites para restaurantes, salões, fotógrafos, babysitters e explicadores. Escolhes um modelo e nós tratamos de tudo: montar, publicar e manter.</p>
           <div class="ctas">
@@ -1451,6 +1469,7 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
         <details><summary>O que preciso de vos dar?</summary><p>Fotografias, textos, preços e horários. Se ainda não tiveres tudo, começamos com o que existe e acrescentamos depois.</p></details>
         <details><summary>O site é meu?</summary><p>Sim. O endereço (domínio) fica registado em teu nome e, se um dia quiseres sair, entregamos-te o projeto.</p></details>
         <details><summary>Como pago o site e a manutenção?</summary><p>Depois de aceitarmos o valor, aparecem na tua área de cliente os botões para pagar a montagem e ativar a manutenção, numa página segura do Stripe, com cartão ou MB Way. A manutenção é cobrada automaticamente todos os meses e recebes sempre o recibo por email. Também podes pagar por transferência.</p></details>
+        <details><summary>Como é que os meus clientes me pagam?</summary><p>Em todos os sites mostramos como aceitas pagamentos: MB Way, transferência ou dinheiro no local. Se quiseres que paguem no próprio site, há o extra de pagamentos online (40 € uma vez e 1% por pagamento). O dinheiro cai direto na tua conta.</p></details>
         <details><summary>Posso cancelar a manutenção?</summary><p>Podes, quando quiseres.</p></details>
       </div>
     </div>
