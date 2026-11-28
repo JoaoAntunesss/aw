@@ -118,6 +118,18 @@ nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.98rem}
   .only-mobile{display:list-item}
 }
 
+.mdemos{display:none}
+@media (max-width:860px){
+.mdemos{display:block;margin:1.6rem -1.2rem 0;padding:0}
+.mdemos-t{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700;font-size:1.05rem;margin:0 1.2rem .7rem}
+.mdemos-t span{font-weight:500;font-size:.85rem;color:var(--muted)}
+.mdemos-row{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.2rem .6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mdemos-row::-webkit-scrollbar{display:none}
+.mdemo{flex:0 0 44%;max-width:12rem;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mdemo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;background:var(--sunk)}
+.mdemo b{font-size:1rem;margin:.6rem .7rem 0}.mdemo small{color:var(--muted);font-size:.82rem;margin:.1rem .7rem 0}
+.mdemo span{margin:.6rem .7rem .75rem;min-height:40px;border-radius:9px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.92rem}
+}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.35rem;border-radius:10px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;
   border:1px solid var(--line);background:transparent;color:var(--ink);transition-property:transform,background-color,border-color;transition-duration:.18s}
 .btn:active{transform:scale(.97)}
@@ -1083,7 +1095,7 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
       <div class="hero-copy">
         <h1>O teu site, montado e cuidado.</h1>
         <div class="hero-sub">
-          <p class="lead">Fazemos sites para restaurantes, salões, fotógrafos, babysitters e explicadores. Escolhes um modelo, dizes quanto queres investir e nós tratamos de tudo: montar, publicar e manter.</p>
+          <p class="lead">Fazemos sites para restaurantes, salões, fotógrafos, babysitters e explicadores. Escolhes um modelo e nós tratamos de tudo: montar, publicar e manter.</p>
           <div class="ctas">
             <a class="btn solid" href="#templates">Ver os modelos</a>
             <a class="btn" href="#conta">Pedir o meu site</a>
@@ -1092,6 +1104,16 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
             <img src="img/at-beauty-studio.jpg" alt="" width="96" height="58" loading="lazy">
             <span><strong><i aria-hidden="true"></i>Já no ar: AT Beauty Studio</strong>Recebe marcações online com um site feito por nós.</span>
           </a>
+          <div class="mdemos" aria-label="Demos dos modelos">
+            <p class="mdemos-t">Experimenta os modelos <span>Desliza para o lado</span></p>
+            <div class="mdemos-row">
+              <a class="mdemo" href="https://studio.awdigital.pt/" target="_blank" rel="noopener"><img src="img/mob/studio.jpg" alt="" width="360" height="480" loading="lazy"><b>Studio</b><small>Salões e estética</small><span>Ver demo</span></a>
+              <a class="mdemo" href="https://restaurante.awdigital.pt/" target="_blank" rel="noopener"><img src="img/mob/restaurante.jpg" alt="" width="360" height="480" loading="lazy"><b>Restaurante</b><small>Restaurantes e cafés</small><span>Ver demo</span></a>
+              <a class="mdemo" href="demos/momento/" target="_blank" rel="noopener"><img src="img/mob/momento.jpg" alt="" width="360" height="480" loading="lazy"><b>Momento</b><small>Fotografia e eventos</small><span>Ver demo</span></a>
+              <a class="mdemo" href="demos/ninho/" target="_blank" rel="noopener"><img src="img/mob/ninho.jpg" alt="" width="360" height="480" loading="lazy"><b>Ninho</b><small>Babysitters</small><span>Ver demo</span></a>
+              <a class="mdemo" href="demos/quadro/" target="_blank" rel="noopener"><img src="img/mob/quadro.jpg" alt="" width="360" height="480" loading="lazy"><b>Quadro</b><small>Explicações</small><span>Ver demo</span></a>
+            </div>
+          </div>
         </div>
       </div>
 
