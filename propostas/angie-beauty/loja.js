@@ -27,33 +27,33 @@ window.LOJA = {
   fontesLocais: ["Playfair Display", "Lato"], // se mudares as fontes, para outra que não esteja aqui, o site volta a pedir à Google Fonts
 
   hero: {
-    imagem: "img/hero.svg",
+    imagem: "img/ig/hero.jpg",
     reserva: "img/hero.svg", // se a foto não abrir
     titulo: "Unhas e pele *cuidadas*, com tempo", // *palavra* fica em itálico de destaque
     subtitulo: "Em Setúbal. Escolha o serviço, o dia e a hora, e receba a confirmação por email."
   },
-  noticiaInicial: "Agora já pode marcar online, a qualquer hora.",
+  noticiaInicial: "Na primeira visita tem um mimo grátis. Marque já online.",
 
   // ---------- Contactos ----------
   morada: ["Setúbal"],
   mapa: "https://maps.google.com/?q=Set%C3%BAbal",
-  telefone: "", // aparece no site e no botão WhatsApp
+  telefone: "939275989", // aparece no site e no botão WhatsApp
   indicativo: "351",
-  redes: [{ nome: "Instagram", url: "https://www.instagram.com/angieestudiobeauty/" }],
-  fotoLoja: "img/loja.svg",
+  redes: [{ nome: "Instagram", url: "https://www.instagram.com/angie_beautynl/" }],
+  fotoLoja: "img/ig/loja.jpg",
   fotoLojaReserva: "img/loja.svg",
 
   galeria: [
-    { src: "img/g4.svg", reserva: "img/g4.svg", alt: "Unhas de gel" },
-    { src: "img/g1.svg", reserva: "img/g1.svg", alt: "Gelinho" },
-    { src: "img/g2.svg", reserva: "img/g2.svg", alt: "Nail art" },
-    { src: "img/g3.svg", reserva: "img/g3.svg", alt: "Hydrafacial" },
-    { src: "img/g5.svg", reserva: "img/g5.svg", alt: "Pele cuidada" },
-    { src: "img/g6.svg", reserva: "img/g6.svg", alt: "O espaço" }
+    { src: "img/ig/g1.jpg", reserva: "img/g4.svg", alt: "Gelinho em tom nude" },
+    { src: "img/ig/g2.jpg", reserva: "img/g1.svg", alt: "Unhas de gel" },
+    { src: "img/ig/g3.jpg", reserva: "img/g2.svg", alt: "Unhas de gel em tom leitoso" },
+    { src: "img/ig/g4.jpg", reserva: "img/g3.svg", alt: "Pedicure com gel vermelho" },
+    { src: "img/ig/g5.jpg", reserva: "img/g5.svg", alt: "Gelinho vermelho" },
+    { src: "img/ig/g6.jpg", reserva: "img/g6.svg", alt: "Limpeza de pele no estúdio" }
   ],
   // Descrição curta opcional por serviço: acrescente desc: "..." a cada serviço.
 
-  // Fotografias de demonstração: Unsplash (licença livre, uso comercial). Trocar pelas do salão.
+  // Fotografias e serviços tirados do Instagram da Angie (@angie_beautynl), só para a proposta.
   // ---------- Avaliações (copie as REAIS do Google; nunca invente) ----------
   // nota/total: null para esconder o cartão. lista: [] para esconder a secção.
   avaliacoes: { nota: null, total: null, link: "", lista: [] },
@@ -76,14 +76,16 @@ window.LOJA = {
 
   // ---------- Serviços (min = duração em minutos) ----------
   servicos: [
-    { cat: "Unhas", nome: "Unhas de gel (aplicação)", desc: "Alongamento em gel com a forma à escolha", min: 120, preco: 35 },
-    { cat: "Unhas", nome: "Manutenção de unhas de gel", desc: "Até 4 semanas depois da aplicação", min: 90, preco: 25 },
-    { cat: "Unhas", nome: "Gelinho nas mãos", desc: "Verniz gel na unha natural, dura até três semanas", min: 60, preco: 15 },
-    { cat: "Unhas", nome: "Gelinho nos pés", desc: "", min: 60, preco: 18 },
-    { cat: "Unhas", nome: "Remoção de gel", desc: "", min: 30, preco: 8 },
-    { cat: "Unhas", nome: "Nail art (por unha)", desc: "Desenho, pedrinhas ou francesa", min: 10, preco: 2 },
-    { cat: "Rosto", nome: "Hydrafacial", desc: "Limpeza profunda, esfoliação e hidratação", min: 60, preco: 60 },
-    { cat: "Rosto", nome: "Limpeza de pele", desc: "", min: 60, preco: 35 }
+    { cat: "Unhas", nome: "Gelinho nas mãos", desc: "Verniz gel na unha natural", min: 60, preco: 18 },
+    { cat: "Unhas", nome: "Unhas de gel", desc: "Alongamento ou banho de gel, a partir de 18 €", min: 120, preco: 18 },
+    { cat: "Unhas", nome: "Manutenção de unhas de gel", desc: "", min: 90, preco: 20 },
+    { cat: "Pés", nome: "Pedicure completa", desc: "", min: 60, preco: 20 },
+    { cat: "Pés", nome: "Pedicure com gel", desc: "", min: 75, preco: 22 },
+    { cat: "Pés", nome: "Spa dos pés", desc: "", min: 60, preco: 25 },
+    { cat: "Rosto", nome: "Limpeza Hydrafacial", desc: "Pele luminosa e hidratada, sem dor e sem tempo de recuperação", min: 60, preco: 35 },
+    { cat: "Rosto", nome: "Limpeza facial profunda", desc: "Remove impurezas e renova a pele", min: 75, preco: 40 },
+    { cat: "Cabelo", nome: "Tissagem", desc: "Aplicação com costura, volume natural", min: 180, preco: 60 },
+    { cat: "Cabelo", nome: "Colocação de lace", desc: "Frontal, closure, baby hair perfeito", min: 150, preco: 50 }
   ],
 
   pagamentos: [" MB Way", " Multibanco", " Numerário (no local)"],
