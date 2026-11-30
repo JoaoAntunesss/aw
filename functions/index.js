@@ -95,6 +95,12 @@ async function pedidoDoCliente(req, pedidoId) {
   if (p.uid !== req.auth.uid) throw new HttpsError("permission-denied", "Este pedido não é teu.");
   return { ref, p };
 }
+/* Black Friday: pedidos feitos até 5/12 com o código BLACK50 têm 3 meses de manutenção grátis (os outros, 1 mês). */
+const diasGratis = (p) => {
+  const quando = p.criadoEm && p.criadoEm.toMillis ? p.criadoEm.toMillis() : 0;
+  const bf = /^BLACK50\b/.test(String((p.respostas || {}).cupao || "")) && quando > 0 && quando <= Date.parse("2026-12-05T23:59:59Z");
+  return bf ? 90 : 30;
+};
 const valorDe = (p, tipo) => {
   const o = p.orcamento || {}, r = p.respostas || {};
   return Number(tipo === "mensal" ? (o.mensal ?? r.budgetMensal) : (o.valor ?? r.budgetMontagem)) || 0;
@@ -120,7 +126,7 @@ exports.pagamentoIniciar = onCall(payOpts, async (req) => {
     customer_email: p.email || undefined,
     client_reference_id: pedidoId,
     metadata: { pedidoId, tipo },
-    ...(mensal ? { subscription_data: { metadata: { pedidoId }, trial_period_days: 30 } } : { payment_intent_data: { metadata: { pedidoId, tipo } } }),
+    ...(mensal ? { subscription_data: { metadata: { pedidoId }, trial_period_days: diasGratis(p) } } : { payment_intent_data: { metadata: { pedidoId, tipo } } }),
     line_items: [{
       quantity: 1,
       price_data: {
