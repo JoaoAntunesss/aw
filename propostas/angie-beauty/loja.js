@@ -27,7 +27,7 @@ window.LOJA = {
   fontesLocais: ["Playfair Display", "Lato"], // se mudares as fontes, para outra que não esteja aqui, o site volta a pedir à Google Fonts
 
   hero: {
-    imagem: "img/ig/hero.jpg",
+    imagem: "img/ig/hero-angie.jpg",
     reserva: "img/hero.svg", // se a foto não abrir
     titulo: "Unhas e pele *cuidadas*, com tempo", // *palavra* fica em itálico de destaque
     subtitulo: "Em Setúbal. Escolha o serviço, o dia e a hora, e receba a confirmação por email."
