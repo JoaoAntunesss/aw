@@ -1,0 +1,17 @@
+{
+  "name": "Angie Beauty",
+  "short_name": "Angie Beauty",
+  "description": "Unhas e rosto em Setúbal, com marcações online",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#a0714f",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
