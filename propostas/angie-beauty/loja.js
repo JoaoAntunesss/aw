@@ -46,10 +46,10 @@ window.LOJA = {
   galeria: [
     { src: "img/ig/g1.jpg", reserva: "img/g4.svg", alt: "Gelinho em tom nude" },
     { src: "img/ig/g2.jpg", reserva: "img/g1.svg", alt: "Unhas de gel" },
-    { src: "img/ig/g3.jpg", reserva: "img/g2.svg", alt: "Unhas de gel em tom leitoso" },
+    { src: "img/ig/g3.jpg", reserva: "img/g2.svg", alt: "A Angie numa limpeza de pele" },
     { src: "img/ig/g4.jpg", reserva: "img/g3.svg", alt: "Pedicure com gel vermelho" },
     { src: "img/ig/g5.jpg", reserva: "img/g5.svg", alt: "Gelinho vermelho" },
-    { src: "img/ig/g6.jpg", reserva: "img/g6.svg", alt: "Limpeza de pele no estúdio" }
+    { src: "img/ig/g6.jpg", reserva: "img/g6.svg", alt: "Unhas de gel em tom nude" }
   ],
   // Descrição curta opcional por serviço: acrescente desc: "..." a cada serviço.
 
