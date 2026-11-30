@@ -9,7 +9,7 @@
     <meta name="robots" content="noindex">
     <link rel="manifest" href="admin-manifest.json">
     <meta name="theme-color" content="#2f2a33">
-    <script src="loja.js?v=5"></script>
+    <script src="loja.js?v=6"></script>
     <script src="core.js"></script>
     <style>
         :root { --bg-color: #f6f2f4; --text-color: #2f2a33; --accent-color: #b07a8c; --accent-dark: #8a5a6b; --white: #ffffff; --border: #efe8ea; --font-title: 'Playfair Display', serif; --font-text: 'Lato', sans-serif; }
@@ -143,7 +143,16 @@
           .metrics-grid{grid-template-columns:1fr 1fr;gap:12px}.metrics-grid .metric-card:nth-child(1){grid-column:1/-1}.metric-card{padding:18px}.metric-card .valor{font-size:1.7rem}
           .admin-card,.agenda-admin-box,.chart-card{padding:18px}}
         @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-    </style>
+            .dica-deslizar{display:none}
+        @media(max-width:600px){
+          .dica-deslizar{display:block;font-size:.8rem;color:#777;margin:10px 0 -6px;text-align:right}
+          table.tabela-agenda{min-width:540px;font-size:.72rem}
+          table.tabela-agenda th,table.tabela-agenda td{padding:8px 3px}
+          table.tabela-agenda th{font-size:.62rem;letter-spacing:.02em}
+          table.tabela-agenda th:first-child,table.tabela-agenda td:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--line);width:46px}
+          table.tabela-admin.tabela-agenda{overflow:visible}
+        }
+</style>
 </head>
 <body>
     <div id="demo-bar">Painel em modo demonstração (clientes fictícios). <button id="demo-reset">Repor dados de exemplo</button> · <a href="index.html">Ver o site</a></div>
@@ -222,7 +231,7 @@
                 </div>
             </div>
             <div class="tabela-container-admin">
-                <table class="tabela-admin"><thead><tr id="agenda-admin-thead-tr"></tr></thead><tbody id="agenda-admin-body"></tbody></table>
+                <p class="dica-deslizar">Deslize para o lado para ver a semana toda &rarr;</p><table class="tabela-admin tabela-agenda"><thead><tr id="agenda-admin-thead-tr"></tr></thead><tbody id="agenda-admin-body"></tbody></table>
             </div>
         </div>
 
