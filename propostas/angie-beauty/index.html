@@ -9,8 +9,8 @@
 <title>Marcações online</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#33202a">
-<script src="loja.js?v=5"></script>
-<script src="core.js?v=5"></script>
+<script src="loja.js?v=6"></script>
+<script src="core.js?v=6"></script>
 <style>
 :root{
   --bg-color:#faf6f7; --text-color:#33202a; --accent-color:#b07a8c; --accent-dark:#8a5a6b;
@@ -37,6 +37,10 @@ a{color:inherit}
 /* ---------- Faixas do topo ---------- */
 #demo-bar{display:none;background:var(--ink);color:#fff;text-align:center;font-size:.8rem;padding:6px 12px}
 #demo-bar a{color:color-mix(in srgb,var(--accent-color) 45%,#fff)}
+#demo-bar a.demo-painel{display:inline-block;margin-left:8px;padding:4px 12px;border-radius:999px;background:var(--accent-color);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-painel{display:none;margin-right:8px;padding:10px 18px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;text-decoration:none;color:inherit;font-size:.9rem}
+.btn-painel.on{display:inline-block}
+@media(max-width:600px){.btn-painel{padding:8px 12px;font-size:.8rem}}
 #noticias-bar{display:none;background:var(--ink);color:color-mix(in srgb,var(--accent-color) 55%,#fff);overflow:hidden;white-space:nowrap;padding:9px 0;font-size:.88rem}
 #noticias-bar span{display:inline-block;padding-left:100%;animation:ticker 26s linear infinite}
 @keyframes ticker{to{transform:translateX(-100%)}}
@@ -323,7 +327,7 @@ footer a{text-decoration:none}
 </head>
 <body>
 <header class="nav" id="nav">
-<div id="demo-bar">Proposta da AW para a Angie Beauty. Não é o site oficial: os serviços e os preços são de exemplo e as marcações ficam só neste telemóvel. <a href="admin.html">Ver o painel da dona</a></div>
+<div id="demo-bar">Proposta da AW para a Angie Beauty. Não é o site oficial: os serviços e os preços são de exemplo e as marcações ficam só neste telemóvel. <a href="admin.html" class="demo-painel">Abrir o painel da Angie</a></div>
 <div id="noticias-bar" role="status"><span id="noticias-texto"></span></div>
 
   <div class="wrap">
@@ -336,6 +340,7 @@ footer a{text-decoration:none}
       <li><a href="#contactos">Contactos</a></li>
     </ul>
     <div class="nav-right">
+      <a href="admin.html" class="btn-painel" id="btn-painel">Painel</a>
       <a href="#marcar" class="btn">Marcar</a>
       <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
     </div>
@@ -531,7 +536,7 @@ footer a{text-decoration:none}
   const ORD = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'], NOMES = { seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', sab: 'Sábado', dom: 'Domingo' };
   const hojeK = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'][new Date().getDay()];
   $('horario-lista').innerHTML = ORD.map(d => { const r = L.agenda.horario[d]; return `<span class="${d === hojeK ? 'hoje' : ''}">${NOMES[d]}</span><span class="${d === hojeK ? 'hoje' : ''}">${r ? r.map(x => x.join('–')).join(' · ') : 'Fechado'}</span>`; }).join('');
-  if (A.DEMO) $('demo-bar').style.display = 'block';
+  if (A.DEMO) { $('demo-bar').style.display = 'block'; $('btn-painel').classList.add('on'); }
 
   // Galeria + lightbox
   $('mosaic').innerHTML = L.galeria.slice(0, 5).map((g, i) => `<button type="button" data-g="${i}" aria-label="Ver foto: ${esc(g.alt)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"${g.reserva ? ` onerror="this.onerror=null;this.src='${esc(g.reserva)}'"` : ''}><span>${esc(g.alt)}</span></button>`).join('');
