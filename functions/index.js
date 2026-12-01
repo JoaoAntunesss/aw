@@ -759,3 +759,58 @@ exports.noticias = onRequest({ region: "europe-west1", maxInstances: 3, memory: 
   res.set("Cache-Control", "public, max-age=900, s-maxage=1800");
   res.json({ items: newsCache.items, at: newsCache.at });
 });
+
+/* Lembretes da faculdade (UAb, 1.º semestre 2026/27): todos os dias às 09:00 manda para o Telegram
+   o que tem prazo daqui a 7 dias (agrupado por dia). Guarda em "lembretesUAb" o que já foi enviado. */
+const UAB_UC = { FIS: "Física Geral (21048)", FBD: "Fundamentos de Bases de Dados (21053)", LC: "Linguagens e Computação (21078)", POO: "Programação por Objetos (21093)", SR: "Sistemas em Rede (21106)" };
+const UAB_PRAZOS = [
+  { id: "lc-sessao-t4", uc: "LC", dia: "2026-12-10", hora: "", o: "Sessão síncrona de dúvidas do Trabalho 4", tipo: "Sessão síncrona", nota: "O Trabalho 4 (Máquinas de Turing) sai no dia anterior, 9/12." },
+  { id: "sr-formativas", uc: "SR", dia: "2026-12-14", hora: "23:59", o: "Participação nas atividades formativas (fim do Módulo 4, Redes LAN)", tipo: "Contínua · 2 valores" },
+  { id: "fbd-as4", uc: "FBD", dia: "2026-12-20", hora: "23:59", o: "Atividade Sumativa 4", tipo: "Assíncrona · 5 valores", nota: "Abre a 11/12. O PUC não indica a hora: confirma no Moodle." },
+  { id: "fis-as2", uc: "FIS", dia: "2026-12-21", hora: "23:55", o: "Atividade Sumativa 2 · Uso de computadores", tipo: "Assíncrona · 5 valores", nota: "Enunciado disponível a 11/12." },
+  { id: "lc-t4", uc: "LC", dia: "2026-12-21", hora: "23:59", o: "Trabalho 4 · Máquinas de Turing + quiz 5.3.2 com 100%", tipo: "Assíncrona · 5 valores", nota: "Sai a 9/12. O quiz fecha no Moodle a 22/12 às 12:00." },
+  { id: "sr-t2", uc: "SR", dia: "2026-12-21", hora: "23:59", o: "Trabalho 2", tipo: "Assíncrona · 3 valores", nota: "Abre a 14/12. Individual ou a pares." },
+  { id: "sr-projeto", uc: "SR", dia: "2027-01-04", hora: "", o: "Início do Projeto Final (Projeto Global de Redes)", tipo: "Assíncrona · 4 valores + apresentação síncrona no WISEflow (8 valores)" },
+  { id: "fis-as3", uc: "FIS", dia: "2027-01-18", hora: "10:00", o: "Prova final síncrona", tipo: "Síncrona no WISEflow · 12 valores", nota: "Precisas de 50% nas assíncronas e 50% nesta prova." }
+];
+const UAB_SEM = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const UAB_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const uabHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const uabData = (iso) => { const d = new Date(iso + "T12:00:00Z"); return `${UAB_SEM[d.getUTCDay()]}, ${d.getUTCDate()} ${UAB_MES[d.getUTCMonth()]}`; };
+const uabHoje = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date());
+const uabDias = (iso) => Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(uabHoje() + "T00:00:00Z")) / 864e5);
+const uabItem = (p) => `<b>${uabHtml(UAB_UC[p.uc])}</b>\n${uabHtml(p.o)}\n${p.hora ? `Até às ${p.hora}` : "Todo o dia"} · ${uabHtml(p.tipo)}${p.nota ? `\n<i>${uabHtml(p.nota)}</i>` : ""}`;
+async function uabEnviar(texto) {
+  const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN.value()}/sendMessage`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: TG_CHAT.value(), text: texto, parse_mode: "HTML", disable_web_page_preview: true })
+  });
+  if (!r.ok) throw new Error(`Telegram ${r.status}: ${await r.text()}`);
+}
+exports.lembretesUAb = onSchedule({ schedule: "every day 09:00", timeZone: "Europe/Lisbon", region: "europe-west1", secrets: [TG_TOKEN, TG_CHAT] }, async () => {
+  const col = admin.firestore().collection("lembretesUAb");
+  const resumo = col.doc("_resumo");
+  if (!(await resumo.get()).exists) {
+    const fut = UAB_PRAZOS.filter((p) => uabDias(p.dia) >= 0);
+    const meses = {};
+    for (const p of fut) { const m = p.dia.slice(0, 7); (meses[m] = meses[m] || []).push(p); }
+    const blocos = Object.values(meses).map((L) => L.map((p) => `• <b>${uabData(p.dia)}</b>${p.hora ? ` ${p.hora}` : ""} · ${p.uc}: ${uabHtml(p.o)}`).join("\n"));
+    await uabEnviar(`<b>Lembretes da UAb ativados</b>\nVais receber aqui uma mensagem 7 dias antes de cada prazo, às 9h.\n\n${blocos.join("\n\n")}\n\n<i>Sem data ainda: prova síncrona de POO e apresentação do projeto de SR (calendário oficial de provas).</i>`);
+    await resumo.set({ enviadoEm: admin.firestore.FieldValue.serverTimestamp() });
+  }
+  const devidos = [];
+  for (const p of UAB_PRAZOS) {
+    const d = uabDias(p.dia);
+    if (d < 0 || d > 7) continue;
+    if ((await col.doc(p.id).get()).exists) continue;
+    devidos.push(p);
+  }
+  const porDia = {};
+  for (const p of devidos) (porDia[p.dia] = porDia[p.dia] || []).push(p);
+  for (const [dia, L] of Object.entries(porDia)) {
+    const d = uabDias(dia);
+    const quando = d === 0 ? "hoje" : d === 1 ? "amanhã" : `daqui a ${d} dias`;
+    await uabEnviar(`<b>UAb · ${uabData(dia)} (${quando})</b>\n\n${L.map(uabItem).join("\n\n")}\n\nelearning.uab.pt`);
+    for (const p of L) await col.doc(p.id).set({ enviadoEm: admin.firestore.FieldValue.serverTimestamp(), dia });
+  }
+});
