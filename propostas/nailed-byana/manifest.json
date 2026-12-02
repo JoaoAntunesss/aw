@@ -1,0 +1,17 @@
+{
+  "name": "Ana Azevedo",
+  "short_name": "Ana",
+  "description": "Nail designer em São Romão, Trofa. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F2EF",
+  "theme_color": "#8A6A2E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
