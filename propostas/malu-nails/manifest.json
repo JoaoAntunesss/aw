@@ -1,0 +1,17 @@
+{
+  "name": "Malú Nails e Estética",
+  "short_name": "Malú Nails",
+  "description": "Malú Nails e Estética, especialista em imersão em pó SNS no Porto. 10 anos de experiência. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3EF",
+  "theme_color": "#C1121F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

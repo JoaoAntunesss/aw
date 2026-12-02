@@ -1,0 +1,17 @@
+{
+  "name": "Cristina Carvalho Nails",
+  "short_name": "Cristina Carvalho",
+  "description": "Cristina Carvalho Nails, profissional certificada em Leça da Palmeira. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F1EC",
+  "theme_color": "#8E6E57",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

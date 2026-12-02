@@ -1,0 +1,16 @@
+{
+  "name": "Painel Malú Nails e Estética",
+  "short_name": "Painel Malú Nails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F0EAE4",
+  "theme_color": "#1E1A18",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

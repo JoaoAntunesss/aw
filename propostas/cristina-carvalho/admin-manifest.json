@@ -1,0 +1,16 @@
+{
+  "name": "Painel Cristina Carvalho Nails",
+  "short_name": "Painel Cristina Carvalho",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE8E1",
+  "theme_color": "#2E2723",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

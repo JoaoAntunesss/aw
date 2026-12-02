@@ -1,0 +1,16 @@
+{
+  "name": "Painel Lisarda Nails",
+  "short_name": "Painel Lisarda Nails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F6E9EC",
+  "theme_color": "#3A1F28",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

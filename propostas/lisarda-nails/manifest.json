@@ -1,0 +1,17 @@
+{
+  "name": "Lisarda Nails",
+  "short_name": "Lisarda Nails",
+  "description": "Lisarda Nails no Centro Comercial Londres, Matosinhos. Unhas de gel, verniz gel e lash lifting. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF3F4",
+  "theme_color": "#B0445E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
