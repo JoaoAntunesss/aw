@@ -1,0 +1,17 @@
+{
+  "name": "Sara Barros Beauty",
+  "short_name": "Sara Barros",
+  "description": "Sara Barros Beauty, unhas de gel, sobrancelhas e brow lamination na Rua Formosa, Porto. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F2F0",
+  "theme_color": "#8B1E2D",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

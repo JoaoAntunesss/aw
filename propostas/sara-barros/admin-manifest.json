@@ -1,0 +1,16 @@
+{
+  "name": "Painel Sara Barros Beauty",
+  "short_name": "Painel Sara Barros",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EAE7E4",
+  "theme_color": "#141414",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sofia Nail",
+  "short_name": "Sofia Nail",
+  "description": "Sofia Nail, gabinete de manicura em Arroios, Lisboa. Unhas de gel e extensões com garantia de 30 dias. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4F2",
+  "theme_color": "#B0203F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

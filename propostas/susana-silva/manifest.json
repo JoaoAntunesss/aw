@@ -1,0 +1,17 @@
+{
+  "name": "Susana Silva",
+  "short_name": "Susana Silva",
+  "description": "Susana Silva, unhas e massagem no Porto. Unhas de gel, pedicure, spa dos pés e massagem de relaxamento. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF5F1",
+  "theme_color": "#B9674F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

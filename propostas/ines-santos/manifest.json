@@ -1,0 +1,17 @@
+{
+  "name": "Inês Santos Beauty Studio",
+  "short_name": "Inês Santos",
+  "description": "Inês Santos Beauty Studio em Santo Antão do Tojal, Loures. Unhas de gel, gelinho e pedicure. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F5F0",
+  "theme_color": "#9C7A55",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

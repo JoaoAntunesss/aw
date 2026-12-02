@@ -1,0 +1,17 @@
+{
+  "name": "Body & Soul by Susana Rosa",
+  "short_name": "Body & Soul",
+  "description": "Body & Soul by Susana Rosa em Loures. Unhas de gel, verniz gel, acrygel e epilação a laser. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EF",
+  "theme_color": "#A8823F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

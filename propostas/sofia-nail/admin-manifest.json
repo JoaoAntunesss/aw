@@ -1,0 +1,16 @@
+{
+  "name": "Painel Sofia Nail",
+  "short_name": "Painel Sofia Nail",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE9E6",
+  "theme_color": "#1F1A1D",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

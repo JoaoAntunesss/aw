@@ -1,0 +1,16 @@
+{
+  "name": "Painel Body & Soul by Susana Rosa",
+  "short_name": "Painel Body & Soul",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F2EADC",
+  "theme_color": "#2E2519",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
