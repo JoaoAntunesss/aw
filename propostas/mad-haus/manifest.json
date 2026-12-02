@@ -1,0 +1,17 @@
+{
+  "name": "Mad Haus Beauty Studio",
+  "short_name": "Mad Haus",
+  "description": "Mad Haus Beauty Studio, unhas de gel e verniz gel em Braga. Certificada. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F2EE",
+  "theme_color": "#C0392B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

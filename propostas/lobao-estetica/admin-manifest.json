@@ -1,0 +1,16 @@
+{
+  "name": "Painel Lobão Estética",
+  "short_name": "Painel Lobão Estética",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE6DA",
+  "theme_color": "#2E2318",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

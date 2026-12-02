@@ -1,0 +1,16 @@
+{
+  "name": "Painel Vera Alves Nail Designer",
+  "short_name": "Painel Vartnails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE6EC",
+  "theme_color": "#1E1620",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

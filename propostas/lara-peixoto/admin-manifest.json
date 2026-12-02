@@ -1,0 +1,16 @@
+{
+  "name": "Painel Lara Peixoto",
+  "short_name": "Painel Lara Peixoto",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F5EAE7",
+  "theme_color": "#2C1E1E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

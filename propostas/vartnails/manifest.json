@@ -1,0 +1,17 @@
+{
+  "name": "Vera Alves Nail Designer",
+  "short_name": "Vartnails",
+  "description": "Vera Alves, nail artist e formadora com 13 anos de experiência, na Costa Cabral, Porto. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F1F4",
+  "theme_color": "#7A2E6E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

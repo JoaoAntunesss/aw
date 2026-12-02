@@ -1,0 +1,17 @@
+{
+  "name": "Nails by Tuxa",
+  "short_name": "Nails by Tuxa",
+  "description": "Nails by Tuxa, nail designer na Senhora da Hora, Matosinhos. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3FA",
+  "theme_color": "#8A4FB5",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

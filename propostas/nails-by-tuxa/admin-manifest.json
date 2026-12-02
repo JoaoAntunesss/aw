@@ -1,0 +1,16 @@
+{
+  "name": "Painel Nails by Tuxa",
+  "short_name": "Painel Nails by Tuxa",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE8F5",
+  "theme_color": "#2A2233",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

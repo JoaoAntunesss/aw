@@ -1,0 +1,16 @@
+{
+  "name": "Painel Mad Haus Beauty Studio",
+  "short_name": "Painel Mad Haus",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE8E3",
+  "theme_color": "#141414",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
