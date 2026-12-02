@@ -1,0 +1,17 @@
+{
+  "name": "Meet Mary",
+  "short_name": "Meet Mary",
+  "description": "Nail designer em Leça da Palmeira. Especialista em moldes F1. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6EFE6",
+  "theme_color": "#8C5A3C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
