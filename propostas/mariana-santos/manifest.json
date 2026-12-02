@@ -1,0 +1,17 @@
+{
+  "name": "Mariana Santos",
+  "short_name": "Mariana Santos",
+  "description": "Mariana Santos, nail designer em Águas Santas. Gel, verniz de gel e pedicure. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F1F2",
+  "theme_color": "#A0283C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

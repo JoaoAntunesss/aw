@@ -1,0 +1,17 @@
+{
+  "name": "M.R Nails",
+  "short_name": "M.R Nails",
+  "description": "M.R Nails, Matilde Ribeiro, nail designer no Porto. Gel, verniz gel, pedicure e molde F1. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4EFEA",
+  "theme_color": "#8E5B45",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

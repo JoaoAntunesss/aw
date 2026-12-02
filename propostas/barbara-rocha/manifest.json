@@ -1,0 +1,17 @@
+{
+  "name": "Bárbara Rocha Beauty Studio",
+  "short_name": "Bárbara Rocha",
+  "description": "Bárbara Rocha Beauty Studio em São João da Madeira. Unhas, maquilhagem, lifting e limpeza de pele. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F2EC",
+  "theme_color": "#A77B5A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

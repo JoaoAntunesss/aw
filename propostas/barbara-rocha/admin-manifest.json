@@ -1,0 +1,16 @@
+{
+  "name": "Painel Bárbara Rocha Beauty Studio",
+  "short_name": "Painel Bárbara Rocha",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE7DE",
+  "theme_color": "#2B2420",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

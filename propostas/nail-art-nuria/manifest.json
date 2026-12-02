@@ -1,0 +1,17 @@
+{
+  "name": "Nail Art Núria",
+  "short_name": "Núria Raquel",
+  "description": "Nail Art Núria, Núria Raquel, nail designer na Portela, Almada. Unhas de gel e nail art. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF4F6",
+  "theme_color": "#C2185B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

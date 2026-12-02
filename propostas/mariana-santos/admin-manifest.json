@@ -1,0 +1,16 @@
+{
+  "name": "Painel Mariana Santos",
+  "short_name": "Painel Mariana Santos",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#E9E6E8",
+  "theme_color": "#161416",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

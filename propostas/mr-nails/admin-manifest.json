@@ -1,0 +1,16 @@
+{
+  "name": "Painel M.R Nails",
+  "short_name": "Painel M.R Nails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE4DC",
+  "theme_color": "#231B17",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
