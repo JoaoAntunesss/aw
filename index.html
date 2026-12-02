@@ -1056,6 +1056,41 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
 .ms.edit [data-e]:focus{outline-style:solid;outline-width:2px;background:color-mix(in srgb,var(--a) 12%,transparent)}
 .ms.edit [data-e]:empty::before{content:"escreve aqui";opacity:.5}
 </style>
+<style id="polish-2026-12">
+/* Polish pass: browser surfaces, rhythm and the about section brought onto the same system */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+::selection{background:var(--brand);color:#fff}
+html{caret-color:var(--brand);accent-color:var(--brand);scrollbar-color:color-mix(in oklab,var(--ink) 28%,transparent) transparent;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+a{text-underline-offset:.18em;text-decoration-thickness:from-font}
+.quote,.quote b,.plan b,.price,[class*="price"]{font-variant-numeric:tabular-nums}
+.btn{transition:transform .16s var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease}
+.btn:active{transform:scale(.97)}
+/* Black Friday notice: a full tinted box instead of a stripe down one side */
+.bf-box{border:1px solid color-mix(in oklab,var(--brand) 35%,transparent);border-left-width:1px;background:color-mix(in oklab,var(--brand) 7%,var(--surface));border-radius:14px}
+.bf-box code{color:var(--brand);border-color:color-mix(in oklab,var(--brand) 55%,transparent)}
+/* FAQ: questions in the text colour, the + turns into × when open */
+.faq details{transition:border-color .2s ease,background-color .2s ease}
+.faq details:hover{border-color:color-mix(in oklab,var(--ink) 28%,transparent)}
+.faq details[open]{border-color:color-mix(in oklab,var(--brand) 40%,transparent)}
+.faq summary{color:var(--ink);align-items:center}
+.faq summary::after,.faq details[open] summary::after{content:"+";color:var(--brand);font-size:1.4rem;transition:transform .25s var(--ease-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:0}
+/* About section: same content edges, type and buttons as the rest of the page */
+.eu-ui{padding-left:max(clamp(1.2rem,4.5vw,3rem),calc((100% - 1240px)/2 + clamp(1.2rem,4.5vw,3rem)));padding-right:max(clamp(1.2rem,4.5vw,3rem),calc((100% - 1240px)/2 + clamp(1.2rem,4.5vw,3rem)))}
+.eu-rail{right:max(clamp(1.2rem,4.5vw,3rem),calc((100% - 1240px)/2 + clamp(1.2rem,4.5vw,3rem)))}
+.eu-mono{border-radius:12px;width:2.75rem;height:2.75rem;background:var(--ink);color:var(--paper);font-size:.95rem}
+.eu-id span{font:500 .9rem/1.3 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:0;color:#4A5568}
+.eu-idx{font:600 .95rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--brand)}
+.eu-idx::after{display:none}
+.eu-rail{font:500 .85rem/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#56627A}
+.eu-ctas a.solid{background:#0B1220;border-color:#0B1220;color:#F5F7FA;border-radius:10px;min-height:48px;display:inline-flex;align-items:center;transition:background-color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.eu-ctas a.solid:hover{background:#2547F5;border-color:#2547F5}
+.eu-ctas a:active{transform:scale(.97)}
+.eu-lab{font:600 .8rem/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+@media (max-width:820px){.eu-term{background:linear-gradient(transparent,rgba(232,237,247,.97) 28%)}}
+</style>
 </head>
 <body>
 <canvas id="fio" aria-hidden="true"></canvas>
@@ -1487,10 +1522,10 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
             <div class="eu-id"><i class="eu-mono" aria-hidden="true">AW</i><div><b>AW</b><span>Sites e apps para pequenos negócios</span></div></div>
             <div class="eu-steps" id="euSteps">
               <div class="eu-step"><p class="eu-idx">Quem somos</p><h2 class="eu-big">Fazemos sites que poupam tempo ao teu negócio.</h2><p class="eu-txt">Somos a AW. Fazemos sites para salões, restaurantes, fotógrafos, explicadores e babysitters, e tratamos deles depois de estarem online. O AT Beauty Studio já recebe marcações com um site nosso.</p></div>
-              <div class="eu-step"><p class="eu-idx">01 Análise</p><h2 class="eu-big">Começamos por perceber como trabalhas.</h2><p class="eu-txt">Vemos onde se perde tempo hoje, como marcações por mensagem, menus em PDF ou horários desatualizados, e o que o site pode resolver.</p></div>
-              <div class="eu-step"><p class="eu-idx">02 Tecnologia</p><h2 class="eu-big">Escolhemos a ferramenta certa.</h2><p class="eu-txt">Partimos de modelos já testados e adaptamo-los ao teu negócio. Quando é preciso algo que ainda não existe, construímo-lo.</p></div>
-              <div class="eu-step"><p class="eu-idx">03 Processos</p><h2 class="eu-big">Menos trabalho manual.</h2><p class="eu-txt">Marcações, avisos no telemóvel e confirmações por email passam a ser automáticos, e tu ficas com mais tempo para os clientes.</p></div>
-              <div class="eu-step"><p class="eu-idx">04 Pessoas</p><h2 class="eu-big">Falas sempre connosco.</h2><p class="eu-txt">Sem intermediários. Prazos combinados, tudo explicado em linguagem simples, e respondemos em menos de dois dias úteis.</p>
+              <div class="eu-step"><p class="eu-idx">Análise</p><h2 class="eu-big">Começamos por perceber como trabalhas.</h2><p class="eu-txt">Vemos onde se perde tempo hoje, como marcações por mensagem, menus em PDF ou horários desatualizados, e o que o site pode resolver.</p></div>
+              <div class="eu-step"><p class="eu-idx">Tecnologia</p><h2 class="eu-big">Escolhemos a ferramenta certa.</h2><p class="eu-txt">Partimos de modelos já testados e adaptamo-los ao teu negócio. Quando é preciso algo que ainda não existe, construímo-lo.</p></div>
+              <div class="eu-step"><p class="eu-idx">Processos</p><h2 class="eu-big">Menos trabalho manual.</h2><p class="eu-txt">Marcações, avisos no telemóvel e confirmações por email passam a ser automáticos, e tu ficas com mais tempo para os clientes.</p></div>
+              <div class="eu-step"><p class="eu-idx">Pessoas</p><h2 class="eu-big">Falas sempre connosco.</h2><p class="eu-txt">Sem intermediários. Prazos combinados, tudo explicado em linguagem simples, e respondemos em menos de dois dias úteis.</p>
                 <div class="eu-ctas"><a class="solid" href="mailto:awdigital.pt@gmail.com">Falar connosco</a></div></div>
             </div>
           </div>
