@@ -1,0 +1,16 @@
+{
+  "name": "Painel Liliana Antunes",
+  "short_name": "Painel Liliana Antunes",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EEE8DE",
+  "theme_color": "#14302A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

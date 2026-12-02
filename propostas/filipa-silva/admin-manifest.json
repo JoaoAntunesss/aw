@@ -1,0 +1,16 @@
+{
+  "name": "Painel Filipa Silva",
+  "short_name": "Painel Filipa Silva",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F3E8E4",
+  "theme_color": "#2A1615",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

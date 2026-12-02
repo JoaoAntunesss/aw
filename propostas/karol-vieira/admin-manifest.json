@@ -1,0 +1,16 @@
+{
+  "name": "Painel Karol Vieira Nail Concept",
+  "short_name": "Painel Karol Vieira",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EDE9E3",
+  "theme_color": "#1A1614",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
