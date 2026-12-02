@@ -1,0 +1,16 @@
+{
+  "name": "Painel glamnez",
+  "short_name": "Painel glamnez",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F3E8E4",
+  "theme_color": "#2A1F22",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

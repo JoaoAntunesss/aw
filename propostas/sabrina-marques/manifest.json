@@ -1,0 +1,17 @@
+{
+  "name": "Sabrina Marques",
+  "short_name": "Sabrina Marques",
+  "description": "Sabrina Marques, nail designer na Areosa, Porto. Gelinho e unhas de gel. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3F1",
+  "theme_color": "#B3262E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

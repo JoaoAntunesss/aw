@@ -1,0 +1,17 @@
+{
+  "name": "Juliana Brito Estética",
+  "short_name": "Juliana Brito",
+  "description": "Juliana Brito Estética no Porto. Unhas de gel, sobrancelhas, brow lamination e extensão de pestanas. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F1EF",
+  "theme_color": "#B85C78",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

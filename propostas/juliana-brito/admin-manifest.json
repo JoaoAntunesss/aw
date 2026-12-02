@@ -1,0 +1,16 @@
+{
+  "name": "Painel Juliana Brito Estética",
+  "short_name": "Painel Juliana Brito",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE5E2",
+  "theme_color": "#161214",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

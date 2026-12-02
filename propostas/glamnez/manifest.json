@@ -1,0 +1,17 @@
+{
+  "name": "glamnez",
+  "short_name": "glamnez",
+  "description": "glamnez by Inez, unhas e sobrancelhas em Campo de Ourique, Lisboa. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5F2",
+  "theme_color": "#C2506B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

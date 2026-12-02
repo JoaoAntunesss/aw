@@ -1,0 +1,17 @@
+{
+  "name": "Ateliê Marjorie",
+  "short_name": "Ateliê Marjorie",
+  "description": "Ateliê Marjorie, de Bárbara Félix, em Alcântara, Lisboa. Unhas de gel, verniz gel, pedicure e sobrancelhas. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F3EE",
+  "theme_color": "#A0643F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

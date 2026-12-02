@@ -1,0 +1,16 @@
+{
+  "name": "Painel Ateliê Marjorie",
+  "short_name": "Painel Ateliê Marjorie",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F0E6DD",
+  "theme_color": "#2B211C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

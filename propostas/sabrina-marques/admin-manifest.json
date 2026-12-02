@@ -1,0 +1,16 @@
+{
+  "name": "Painel Sabrina Marques",
+  "short_name": "Painel Sabrina Marques",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE7E4",
+  "theme_color": "#221A1A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
