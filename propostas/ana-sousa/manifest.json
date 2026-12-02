@@ -1,0 +1,17 @@
+{
+  "name": "Ana Sousa",
+  "short_name": "Ana Sousa",
+  "description": "Nail designer certificada na Senhora da Hora. Alongamentos, gel e nail art. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3EFEA",
+  "theme_color": "#A3121E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

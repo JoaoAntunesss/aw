@@ -1,0 +1,16 @@
+{
+  "name": "Painel Ana Sousa",
+  "short_name": "Painel Ana Sousa",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F0EBE5",
+  "theme_color": "#17100E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
