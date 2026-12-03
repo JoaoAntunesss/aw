@@ -1,0 +1,17 @@
+{
+  "name": "BBL Nails",
+  "short_name": "BBL Nails",
+  "description": "BBL Nails, home studio de unhas em Ermesinde. Aplicação de gel, manutenção e verniz gel. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FDF6F7",
+  "theme_color": "#C0576F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

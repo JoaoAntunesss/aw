@@ -1,0 +1,16 @@
+{
+  "name": "Painel honey beauty",
+  "short_name": "Painel honey beauty",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F4ECDF",
+  "theme_color": "#2E2419",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

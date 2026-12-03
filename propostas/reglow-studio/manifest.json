@@ -1,0 +1,17 @@
+{
+  "name": "REGLOW",
+  "short_name": "REGLOW",
+  "description": "REGLOW Brow & Lash Studio: threading, brow lamination, henna e lash lifting no Espaço D.Lo Beauty, Suil Park, Santa Maria da Feira. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F3EE",
+  "theme_color": "#9A6B3F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

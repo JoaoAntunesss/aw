@@ -1,0 +1,17 @@
+{
+  "name": "honey beauty",
+  "short_name": "honey beauty",
+  "description": "honey beauty, unhas de gel e gelinho em Cascais. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF7F1",
+  "theme_color": "#B07A2A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

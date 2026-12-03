@@ -1,0 +1,17 @@
+{
+  "name": "Kelly Nails",
+  "short_name": "Kelly",
+  "description": "Kelly, nail designer em Paio Pires, Seixal. Unhas de gel, alongamentos, gelinho e pés. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF6F3",
+  "theme_color": "#8E2C3B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

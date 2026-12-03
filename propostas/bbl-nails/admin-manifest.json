@@ -1,0 +1,16 @@
+{
+  "name": "Painel BBL Nails",
+  "short_name": "Painel BBL Nails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F7E8EB",
+  "theme_color": "#2C1E22",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
