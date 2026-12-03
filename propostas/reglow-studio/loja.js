@@ -40,7 +40,7 @@ window.LOJA = {
     "email": "awdigital.pt@gmail.com"
   },
   "logo": "img/logo.svg",
-  "logoClaro": "img/logo.svg",
+  "logoClaro": "img/logo-claro.svg",
   "icone": "img/icone.svg",
   "site": "",
   "indicativo": "351",
