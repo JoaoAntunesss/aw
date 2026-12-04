@@ -1,0 +1,16 @@
+{
+  "name": "Painel Lashes by Dreis",
+  "short_name": "Painel Dreismar Silva",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EEE5DA",
+  "theme_color": "#26201B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Lashes by Dreis",
+  "short_name": "Dreismar Silva",
+  "description": "Lashes by Dreis, de Dreismar Silva, lash artist em Aveiro: extensão de pestanas, manutenções e lifting. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F2EC",
+  "theme_color": "#A07A45",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
