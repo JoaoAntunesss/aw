@@ -180,7 +180,7 @@ dialog#dataDlg h2{margin:0 0 .6rem}
   </div></header>
 </div>
 <main id="view"></main>
-<footer><div class="wrap">Proposta da AW para a Pequenos e Patudos. Serviços, preços e morada reais; calendário e famílias de exemplo. <a href="https://awdigital.pt/#suporte" target="_blank" rel="noopener">Pedir suporte</a></div></footer>
+<footer><div class="wrap">Proposta da AW para a Pequenos e Patudos. Serviços, preços, morada e contactos reais; calendário e famílias de exemplo. <a href="https://awdigital.pt/#suporte" target="_blank" rel="noopener">Pedir suporte</a></div></footer>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -346,7 +346,7 @@ function msgsHTML(c){
 function chatCard(famUid,title,note){
   const u=me(), c=chatDe(famUid), aberta=conversaAberta(famUid), blk=bloqueada(famUid)||c.fechada;
   const canWrite=aberta&&!blk;
-  const why=!aberta?"A conversa abre quando fizeres o primeiro pedido.":u.role==="babysitter"?"Fechaste esta conversa.":"A equipa Pequenos e Patudos fechou esta conversa.";
+  const why=!aberta?"A conversa abre quando fizeres o primeiro pedido.":u.role==="babysitter"?"Fechaste esta conversa.":"A Mariana fechou esta conversa.";
   return `<div class="card"><h2>${title}</h2><p class="empty chatnote">${note}</p>
     <div class="msgbox">${msgsHTML(c)}</div>
     ${canWrite?`<form class="chatform" data-chat="${famUid}" novalidate><label class="sr" for="m-${famUid}">Mensagem</label><textarea id="m-${famUid}" name="t" rows="2" maxlength="1000" placeholder="Escreve uma mensagem"></textarea><button class="btn small solid" type="submit">Enviar</button></form>`:`<p class="empty">${why}</p>`}</div>`;
@@ -368,7 +368,7 @@ function comoPagar(valor){
   if(p.dinheiro) it.push(`<li><b>Em dinheiro</b><span>No fim do babysitting</span></li>`);
   if(p.online) it.push(`<li><b>Pagamento online</b><button class="btn small solid" type="button" id="payOnline" style="margin-top:.4rem">Pagar online</button></li>`);
   return `<div class="card"><h2>Como pagar</h2>${valor?`<p style="margin:0 0 .6rem">Valor estimado dos pedidos confirmados: <b>${eur(valor)}</b></p>`:""}
-    ${it.length?`<ul class="paylist">${it.join("")}</ul>`:`<p class="empty">Combina o pagamento diretamente com a equipa Pequenos e Patudos.</p>`}${p.nota?`<p class="empty">${esc(p.nota)}</p>`:""}</div>`;
+    ${it.length?`<ul class="paylist">${it.join("")}</ul>`:`<p class="empty">Combina o pagamento diretamente com a Mariana.</p>`}${p.nota?`<p class="empty">${esc(p.nota)}</p>`:""}</div>`;
 }
 
 /* ---------- área da família ---------- */
@@ -380,20 +380,20 @@ function pageFam(){
   <div class="grid2"><div>
     ${prox?`<div class="card next"><span>Próximo babysitting</span><div class="when">${dataTxt(prox.data)}</div><p>Das ${prox.inicio} às ${prox.fim}, com ${esc(nomes(prox.criancas))}</p></div>`:""}
     <div class="card"><h2>Fazer um pedido</h2>
-      ${bloqueada(u.uid)?`<p class="empty">Neste momento não é possível fazer pedidos à equipa Pequenos e Patudos.</p>`:kids.length?`<form id="fp" class="fgrid" novalidate>
+      ${bloqueada(u.uid)?`<p class="empty">Neste momento não é possível fazer pedidos à Mariana.</p>`:kids.length?`<form id="fp" class="fgrid" novalidate>
         <label class="f"><span>Dia</span><input type="date" name="data" min="${hoje}" max="${iso(addDays(27))}"></label>
         <label class="f"><span>Das</span><input type="time" name="inicio" value="19:00"></label>
         <label class="f"><span>Às</span><input type="time" name="fim" value="23:00"></label>
         <fieldset class="f full"><legend>Crianças</legend><div class="opts">${kids.map(k=>`<label class="opt"><input type="checkbox" name="c" value="${k.id}" checked>${esc(k.nome)}, ${esc(k.idade)}</label>`).join("")}</div></fieldset>
-        <label class="f full"><span>Notas para a equipa Pequenos e Patudos</span><textarea name="notas" placeholder="Por exemplo: vamos a um casamento, voltamos depois da meia-noite."></textarea></label>
+        <label class="f full"><span>Notas para a Mariana</span><textarea name="notas" placeholder="Por exemplo: vamos a um casamento, voltamos depois da meia-noite."></textarea></label>
         <p class="err full" id="ep" role="alert"></p><div class="full"><button class="btn solid" type="submit">Enviar pedido</button></div></form>
         <p class="empty" style="font-size:.93rem">Dias livres: os laranja no calendário da página inicial.</p>`:`<p class="empty">Primeiro acrescenta as tuas crianças, aqui ao lado.</p>`}</div>
     <div class="card"><h2>Os meus pedidos</h2>${ps.length?`<ul class="list">${[...ps].reverse().map(p=>`<li><div class="lh"><b>${dataTxt(p.data)}, ${p.inicio} às ${p.fim}</b><span class="pill ${p.estado}">${estadoTxt[p.estado]}</span></div>
       <span class="meta">${esc(nomes(p.criancas))}. ${horas(p)} h, cerca de ${eur(valorPedido(p))}.</span>
       ${p.estado==="pendente"?`<div style="margin-top:.4rem"><button class="btn small ghost" type="button" data-cancel="${p.id}">Cancelar pedido</button></div>`:""}</li>`).join("")}</ul>`:`<p class="empty">Ainda não fizeste nenhum pedido.</p>`}</div>
   </div><div>
-    ${chatCard(u.uid,"Conversa com a equipa Pequenos e Patudos","Só tu e a equipa Pequenos e Patudos veem esta conversa. Alergias, rotinas e contactos de emergência ficam nas fichas, não aqui.")}
-    <div class="card"><h2>As minhas crianças</h2><p class="empty chatnote">As fichas são privadas. A equipa Pequenos e Patudos só as vê depois de confirmar um pedido teu.</p>
+    ${chatCard(u.uid,"Conversa com a Mariana","Só tu e a Mariana veem esta conversa. Alergias, rotinas e contactos de emergência ficam nas fichas, não aqui.")}
+    <div class="card"><h2>As minhas crianças</h2><p class="empty chatnote">As fichas são privadas. A Mariana só as vê depois de confirmar um pedido teu.</p>
       ${kids.length?`<ul class="list">${kids.map(k=>`<li><div class="lh"><b>${esc(k.nome)}</b><span class="meta">${esc(k.idade)}</span></div>
         <details><summary>Ver ficha</summary><div class="ficha"><dl><dt>Alergias</dt><dd>${esc(k.alergias||"Nenhuma")}</dd><dt>Rotina</dt><dd>${esc(k.rotina||"Não indicada")}</dd><dt>Emergência</dt><dd>${esc(k.emergencia||"Não indicado")}</dd></dl></div></details></li>`).join("")}</ul>`:""}
       <details style="margin-top:.6rem"${kids.length?"":" open"}><summary>Acrescentar criança</summary><form id="fk" novalidate style="margin-top:.8rem">
@@ -409,15 +409,15 @@ function bindFam(){
   $("fp")?.addEventListener("submit",e=>{ e.preventDefault(); const fd=new FormData(e.target), err=$("ep"), data=fd.get("data"), cs=fd.getAll("c");
     if(!data){ err.textContent="Escolhe o dia."; return; }
     if(!cs.length){ err.textContent="Escolhe pelo menos uma criança."; return; }
-    if(marcados().has(data)||!db.livres.includes(data)){ err.textContent="A equipa Pequenos e Patudos não está livre nesse dia. Escolhe um dos dias livres do calendário."; return; }
+    if(marcados().has(data)||!db.livres.includes(data)){ err.textContent="A Mariana não está livre nesse dia. Escolhe um dos dias livres do calendário."; return; }
     const p={id:uid("p"),familiaUid:u.uid,data,inicio:fd.get("inicio")||"19:00",fim:fd.get("fim")||"23:00",criancas:cs,notas:(fd.get("notas")||"").trim(),estado:"pendente",criadoEm:Date.now()};
     if(horas(p)>12){ err.textContent="Um pedido pode ter no máximo 12 horas."; return; }
-    db.pedidos.push(p); save(); render(); toast("Pedido enviado. A conversa com a equipa Pequenos e Patudos já está aberta. Experimenta como Babysitter para o confirmares."); });
+    db.pedidos.push(p); save(); render(); toast("Pedido enviado. A conversa com a Mariana já está aberta. Experimenta como Babysitter para o confirmares."); });
   document.querySelectorAll("[data-cancel]").forEach(b=>b.addEventListener("click",()=>{ const p=db.pedidos.find(x=>x.id===b.dataset.cancel); p.estado="cancelado"; save(); keepY=scrollY; render(); toast("Pedido cancelado."); }));
   $("fk")?.addEventListener("submit",e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target));
     if(!d.nome.trim()){ $("ek").textContent="Escreve o nome da criança."; return; }
     db.criancas.push({id:uid("c"),familiaUid:u.uid,nome:d.nome.trim(),idade:d.idade.trim(),alergias:d.alergias.trim(),rotina:d.rotina.trim(),emergencia:d.emergencia.trim()}); save(); keepY=scrollY; render(); toast("Ficha guardada."); });
-  $("payOnline")?.addEventListener("click",()=>toast("Aqui abria o link de pagamento que a equipa Pequenos e Patudos escolheu. Na demonstração não há pagamentos reais."));
+  $("payOnline")?.addEventListener("click",()=>toast("Aqui abria o link de pagamento que a Mariana escolheu. Na demonstração não há pagamentos reais."));
 }
 
 /* ---------- painel da babysitter ---------- */
@@ -494,7 +494,7 @@ const OWNER="babysitter", LOCAL_LABEL="Zona onde trabalho";
 const CORES=[{id:"salvia",nome:"Sálvia",light:"#4F7C76",dark:"#7FB5AD"},{id:"azul",nome:"Azul",light:"#3A5BA0",dark:"#8FA8E0"},{id:"ameixa",nome:"Ameixa",light:"#7A4E7E",dark:"#C79BCB"},{id:"mel",nome:"Mel",light:"#8A5D0F",dark:"#E5B85C"},{id:"grafite",nome:"Grafite",light:"#3F4752",dark:"#AEB6C2"}];
 const IDADES=["Bebés até 1 ano","1 a 3 anos","4 a 6 anos","7 a 12 anos"];
 const SERVICOS=["Noites","Fins de semana","Levar e buscar à escola","Apoio nos trabalhos de casa","Férias e viagens","Crianças com necessidades especiais"];
-function siteDefaults(){ return {"nome": "Pequenos e Patudos", "titulo": "Os mais pequenos também fazem a festa", "descricao": "Babysitting e animação infantil para casamentos, batizados e outros eventos. Enquanto os adultos aproveitam, os miúdos sentem-se acolhidos.", "sobre": "Somos uma equipa experiente em babysitting para eventos: alimentação, higiene, sono, supervisão e muita brincadeira. Levamos ateliês criativos de pintura e barro, jogos de grupo, tatuagens e, quando há disponibilidade, um insuflável até aos 8 anos.", "badges": ["Ateliês de pintura e barro", "Insuflável até aos 8 anos", ""], "certificado": false, "contactos": {"telefone": "", "whatsapp": "", "email": "", "local": "Rua Jaime Cortesão, 4465-176 S. Mamede de Infesta", "instagram": ""}, "precos": {"hora": 15, "criancaExtra": 0, "noite": 0, "minimoHoras": 5}, "idades": ["Bebés até 1 ano", "1 a 3 anos", "4 a 6 anos", "7 a 12 anos"], "servicos": ["Casamentos", "Batizados", "Outros eventos", "Ateliês criativos", "Insuflável"], "cancelamento": "Entre 15 € e 20 € por hora, mínimo de 5 e máximo de 10 horas; acima disso, mais 5 € por hora. Pagamento em dinheiro ou MB Way à chegada.", "cor": "mel", "aviso": {"ativo": false, "texto": ""}, "seo": {"titulo": "Pequenos e Patudos, babysitting para eventos", "descricao": "Babysitting e animação infantil para casamentos, batizados e eventos no Porto."}}; }
+function siteDefaults(){ return {"nome": "Pequenos e Patudos", "titulo": "Os mais pequenos também fazem a festa", "descricao": "Babysitting e animação infantil para casamentos, batizados e outros eventos. Enquanto os adultos aproveitam, os miúdos sentem-se acolhidos.", "sobre": "Sou a Mariana: trabalho com crianças desde os 18 anos, comecei como treinadora e sou professora de Educação Física. Com a minha equipa faço babysitting em eventos: alimentação, higiene, sono, supervisão e muita brincadeira. Levamos ateliês criativos de pintura e barro, jogos de grupo, tatuagens e, quando há disponibilidade, um insuflável até aos 8 anos.", "badges": ["Ateliês de pintura e barro", "Insuflável até aos 8 anos", ""], "certificado": false, "contactos": {"telefone": "935 818 093", "whatsapp": "935 818 093", "email": "", "local": "Rua Jaime Cortesão, 4465-176 S. Mamede de Infesta", "instagram": "@pequenos_e_patudos"}, "precos": {"hora": 15, "criancaExtra": 0, "noite": 0, "minimoHoras": 5}, "idades": ["Bebés até 1 ano", "1 a 3 anos", "4 a 6 anos", "7 a 12 anos"], "servicos": ["Casamentos", "Batizados", "Outros eventos", "Ateliês criativos", "Insuflável", "Petsitting"], "cancelamento": "Entre 15 € e 20 € por hora, mínimo de 5 e máximo de 10 horas; acima disso, mais 5 € por hora. Pagamento em dinheiro ou MB Way à chegada.", "cor": "mel", "aviso": {"ativo": false, "texto": ""}, "seo": {"titulo": "Pequenos e Patudos, babysitting para eventos", "descricao": "Babysitting e animação infantil para casamentos, batizados e eventos no Porto."}}; }
 const LABELS={nome:"nome",titulo:"título",descricao:"apresentação",sobre:"sobre mim",badges:"destaques",certificado:"certificado",contactos:"contactos",precos:"preços",idades:"idades",servicos:"serviços",cancelamento:"cancelamentos",cor:"cor",aviso:"aviso",seo:"Google"};
 const EX_AVISO="Por exemplo: de 1 a 15 de agosto estou de férias.";
 const EX_ALT="Por exemplo: quero uma página com fotografias das atividades.";
