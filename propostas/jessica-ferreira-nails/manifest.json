@@ -1,0 +1,17 @@
+{
+  "name": "Jessica Ferreira Nails",
+  "short_name": "Jessica Ferreira",
+  "description": "Jessica Ferreira Nails, em Coimbra: unhas de gel, verniz gel e nail art. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#A67C2E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

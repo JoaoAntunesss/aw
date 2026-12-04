@@ -1,0 +1,16 @@
+{
+  "name": "Painel Jessica Ferreira Nails",
+  "short_name": "Painel Jessica Ferreira",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F1EADF",
+  "theme_color": "#1D1A16",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

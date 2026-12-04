@@ -1,0 +1,16 @@
+{
+  "name": "Painel Allure",
+  "short_name": "Painel Allure",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EEE9DC",
+  "theme_color": "#22201A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

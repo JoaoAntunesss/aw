@@ -1,0 +1,17 @@
+{
+  "name": "Magic Studio",
+  "short_name": "Magic Studio",
+  "description": "Magic Studio, de Daniela Pereira, em Coimbra: unhas e estética. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3EE",
+  "theme_color": "#9C7A3C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

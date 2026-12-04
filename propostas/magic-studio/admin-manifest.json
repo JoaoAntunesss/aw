@@ -1,0 +1,16 @@
+{
+  "name": "Painel Magic Studio",
+  "short_name": "Painel Magic Studio",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EEE7DE",
+  "theme_color": "#1B1714",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

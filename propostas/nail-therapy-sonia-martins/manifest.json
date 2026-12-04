@@ -1,0 +1,17 @@
+{
+  "name": "Nail Therapy",
+  "short_name": "Sónia Martins",
+  "description": "Nail Therapy by Sónia Martins, nail expert desde 2006, em Ovar (Natalia Cabeleireiros). Unhas de gel, verniz gel e manicure. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F1EE",
+  "theme_color": "#8A2F3C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

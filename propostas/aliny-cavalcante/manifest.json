@@ -1,0 +1,17 @@
+{
+  "name": "Aliny Cavalcante Studio Nails",
+  "short_name": "Aliny Cavalcante",
+  "description": "Aliny Cavalcante Studio Nails, em Ovar: unhas de gel, verniz gel, manicure, pedicure, estética facial, cabeleireiro e corporal. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF5F3",
+  "theme_color": "#A4586B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

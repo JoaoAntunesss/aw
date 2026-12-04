@@ -1,0 +1,16 @@
+{
+  "name": "Painel YerNail Art",
+  "short_name": "Painel YerNail",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE5F0",
+  "theme_color": "#1F1726",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

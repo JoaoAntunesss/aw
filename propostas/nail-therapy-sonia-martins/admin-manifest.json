@@ -1,0 +1,16 @@
+{
+  "name": "Painel Nail Therapy",
+  "short_name": "Painel Sónia Martins",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F0E4E0",
+  "theme_color": "#2B1B1C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

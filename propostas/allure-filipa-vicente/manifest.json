@@ -1,0 +1,17 @@
+{
+  "name": "Allure",
+  "short_name": "Allure",
+  "description": "Allure by Filipa Vicente, em Ovar: unhas, pestanas, sobrancelhas, maquilhagem e laser. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#9A7B2F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
