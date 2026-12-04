@@ -1,0 +1,16 @@
+{
+  "name": "Painel Nails by Inês",
+  "short_name": "Painel Inês Ramos",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EDE6E1",
+  "theme_color": "#2B1A1C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

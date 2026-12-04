@@ -1,0 +1,17 @@
+{
+  "name": "Tatiana Teixeira Nails",
+  "short_name": "Tatiana",
+  "description": "Tatiana Teixeira Nails: unhas de gel, francesas e nail art, por marcação. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F9F6F2",
+  "theme_color": "#A8823E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

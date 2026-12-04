@@ -1,0 +1,16 @@
+{
+  "name": "Painel Tatiana Teixeira Nails",
+  "short_name": "Painel Tatiana",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F0EAE1",
+  "theme_color": "#231D18",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
