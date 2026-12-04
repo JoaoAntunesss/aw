@@ -1,0 +1,16 @@
+{
+  "name": "Painel Nails by Sara",
+  "short_name": "Painel Sara",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F5E6E4",
+  "theme_color": "#3A2426",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

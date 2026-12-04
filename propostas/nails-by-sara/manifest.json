@@ -1,0 +1,17 @@
+{
+  "name": "Nails by Sara",
+  "short_name": "Sara",
+  "description": "Nails by Sara, nail artist no Olival, Vila Nova de Gaia: verniz gel, reforço em unha natural e unhas de gel em molde F1, tip ou moldes de papel. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF4F2",
+  "theme_color": "#B4545C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
