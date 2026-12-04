@@ -66,7 +66,7 @@ window.LOJA = {
   ],
   "hero": {
     "imagem": "img/bordeaux.jpg",
-    "titulo": "Unhas cuidadas, *ao teu estilo*",
+    "titulo": "Unhas cuidadas, ao teu estilo",
     "subtitulo": "Verniz gel, reforço em unha natural e gel no Olival, em Gaia. Escolhe o serviço, vê os horários livres e marca sem esperar resposta por mensagem."
   },
   "noticiaInicial": "",

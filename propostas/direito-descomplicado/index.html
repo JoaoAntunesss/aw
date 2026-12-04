@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<meta name="description" content="Explicações online de Direito para estudantes universitários: Obrigações, Processo Civil, Direito Fiscal e mais.">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Direito Descomplicado — proposta da AW</title>
+<title>Direito Descomplicado, proposta da AW</title>
 <meta name="theme-color" content="#1C2A24">
 <link rel="icon" href="../../demos/quadro/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../../demos/quadro/icons/apple-touch-icon.png">
@@ -194,13 +195,20 @@ fieldset.f legend{font-weight:600;padding:0;margin-bottom:.3rem}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#F1F2EE !important;--surface:#FFFFFF !important;--ink:#1C2A24 !important;--muted:#55625B !important;--acc:#7A2B25 !important;--acc-ink:#FFFFFF !important;--soft:#E2E6E0 !important;--line:rgba(28,42,36,.16) !important;--bar:#1C2A24 !important;--bar-ink:#E9EEEA !important;--fd:"Newsreader",Georgia,serif !important;--fb:"Source Sans 3",system-ui,sans-serif !important;--r:6px !important;--fdw:500 !important;color-scheme:light !important}}
 
 /* ---- tema da proposta ---- */
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.hero h1,h2.t,.area h1,.subj h3{text-wrap:balance}
+.stat b,.facts b,.list b,.next .when{font-variant-numeric:tabular-nums}
+.btn:active{transform:translateY(1px);filter:brightness(.94)}.btn.solid:active{filter:brightness(.88)}
+.btn[disabled],.savebar .btn[disabled]{background:var(--soft)!important;border-color:var(--soft)!important;color:var(--muted)!important;cursor:not-allowed}
+.seg{padding:4px}
 body{font-family:var(--fb)}
 .hero h1,h2.t,.area h1,.logo,.card h2,.steps h3,.subj h3,.next .when{font-family:var(--fd)}
 .hero.hx{grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem)}
 .hero.hx h1{font-weight:var(--fdw,800)}
 .ph{margin:0;position:relative}
 .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r,18px)}
-.ph .tag{position:absolute;left:-1.2rem;bottom:1.4rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;max-width:16rem;box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:.95rem;line-height:1.35}
+.ph .tag{position:absolute;left:-1.2rem;bottom:1.4rem;background:var(--surface);color:var(--ink);border:0;border-radius:12px;padding:.8rem 1rem;max-width:16rem;box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:.95rem;line-height:1.35}
 .ph .tag b{display:block;font-family:var(--fd);font-size:1.15rem;margin-bottom:.15rem}
 @media (max-width:820px){.hero.hx{grid-template-columns:1fr}.ph .tag{left:.8rem}}
 .facts{list-style:none;margin:1.6rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem}
@@ -213,8 +221,7 @@ body{font-family:var(--fb)}
 .ig{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
 .ig a{display:block;border-radius:calc(var(--r,18px) - 6px);overflow:hidden;border:1px solid var(--line)}
 .ig img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .3s}
-.ig a:hover img{transform:scale(1.03)}
-@media (prefers-reduced-motion:reduce){.ig img{transition:none}}
+.ig a{transition:border-color .2s}.ig a:hover,.ig a:focus-visible{border-color:var(--acc)}
 @media (max-width:720px){.ig{grid-template-columns:repeat(2,1fr)}}
 .about{display:grid;grid-template-columns:240px 1fr;gap:2rem;align-items:center}
 .about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r,18px)}
@@ -223,7 +230,8 @@ body{font-family:var(--fb)}
 h2.t{font-weight:500;letter-spacing:-.01em}
 .logo{font-weight:600;letter-spacing:0}.logo span{color:inherit;font-style:italic}
 .btn{border-radius:4px}.pill{border-radius:4px}
-.lex{border-left:3px solid var(--acc);padding:.2rem 0 .2rem 1.1rem;margin:1.6rem 0 0;font-family:var(--fd);font-size:1.15rem;line-height:1.45;color:var(--ink);max-width:40ch}
+.lex{border-top:1px solid var(--line);padding:1rem 0 0;margin:1.6rem 0 0;font-family:var(--fd);font-size:1.15rem;line-height:1.45;color:var(--ink);max-width:40ch}
+.lex::before{content:"§";display:block;color:var(--acc);font-size:1.6rem;line-height:1;margin-bottom:.5rem}
 .lex cite{display:block;font-family:var(--fb);font-style:normal;font-size:.9rem;color:var(--muted);margin-top:.35rem}
 .ph img{filter:saturate(.9)}
 .about.lx{grid-template-columns:1fr 1fr;gap:3rem}.lex.big{font-size:clamp(1.6rem,3vw,2.3rem);max-width:none;margin:0;line-height:1.25}
