@@ -195,6 +195,10 @@ body:has(#app:not([hidden])) #fio{display:none!important}
 
 
 /* caso real: a imagem expande até ocupar o ecrã */
+.garantias{list-style:none;margin:clamp(2.4rem,5vw,3.6rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.garantias li{background:var(--paper);padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.garantias b{font-size:1.02rem;letter-spacing:-.01em}.garantias span{color:var(--muted);font-size:.93rem;line-height:1.45}
+@media (max-width:900px){.garantias{grid-template-columns:1fr 1fr}}@media (max-width:520px){.garantias{grid-template-columns:1fr}}
 .caso-track{height:260vh;position:relative}
 .caso-stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);height:calc(100vh - 72px);height:calc(100svh - 72px - env(safe-area-inset-top,0px));overflow:hidden}
 .caso-fig{position:absolute;inset:0;margin:0;clip-path:inset(22% 8% 22% 46% round 28px);will-change:clip-path}
@@ -1315,12 +1319,18 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
         <li><h3>Vês o site antes de pagar</h3><p>Montamos o site com os teus dados e mostramos-te. Só pagas os 100 € se gostares.</p></li>
         <li><h3>Montamos e mantemos</h3><p>Adaptamos tudo, publicamos e tratamos das atualizações. O dia a dia mudas tu, no teu painel.</p></li>
       </ol>
+      <ul class="garantias" aria-label="Sem riscos">
+        <li><b>Só pagas depois de ver</b><span>Montamos o site com os teus dados primeiro. Se não gostares, não pagas nada.</span></li>
+        <li><b>O site é teu</b><span>O domínio fica registado em teu nome e, se saíres, entregamos-te o projeto.</span></li>
+        <li><b>Sem fidelização</b><span>Cancelas a manutenção quando quiseres.</span></li>
+        <li><b>Suporte a sério</b><span>Pedes ajuda no teu painel e respondemos em 1 dia útil.</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="caso" id="caso" aria-label="Um caso real">
     <div class="caso-track"><div class="caso-stick">
-      <figure class="caso-fig" id="casoFig"><img src="img/at-beauty-studio.jpg" alt="Site do AT Beauty Studio" width="1267" height="676"><div class="caso-shade"></div></figure>
+      <figure class="caso-fig" id="casoFig"><img src="img/at-beauty-studio.jpg?v=2" alt="Site do AT Beauty Studio" width="1920" height="1080"><div class="caso-shade"></div></figure>
       <div class="wrap caso-wrap">
         <div class="caso-copy" id="casoCopy"><h2 class="caso-title">Um site que já trabalha para uma cliente.</h2><p>O AT Beauty Studio recebe marcações online e gere os clientes num painel, com um site feito por nós.</p></div>
         <blockquote class="caso-quote" id="casoQuote">“Ajuda muito a gerir, tanto a nível financeiro como a agilizar as marcações. Foi um passo em frente para o negócio.”<cite>Xana, <span translate="no">AT Beauty Studio & Estética</span></cite><div class="ctas"><a class="btn solid" href="https://beautystudio.pt" target="_blank" rel="noopener">Ver o site do AT Beauty Studio</a><a class="btn" href="#trabalho">Ver todo o trabalho</a></div></blockquote>
@@ -4093,7 +4103,9 @@ else try{
   };
   ['pointerdown', 'focusin', 'keydown'].forEach(ev => document.getElementById('builder').addEventListener(ev, stop));
   dlg.addEventListener('pointerdown', stop);
-  if (!reduce)
+  /* quem chega de uma proposta (sites de salões) fica a ver o modelo de salão, sem a volta pelos outros */
+  const deProposta = /\/propostas\//.test(document.referrer) || /[?&]de=proposta/.test(location.search);
+  if (!reduce && !deProposta)
     tour = setInterval(() => {
       if (touched || !onScreen || document.hidden) return;
       setType(order[(order.indexOf(st.t) + 1) % order.length], true);
