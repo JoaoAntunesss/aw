@@ -1,0 +1,16 @@
+{
+  "name": "Painel Mónica Capitão",
+  "short_name": "Painel Mónica Capitão",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F1E9E7",
+  "theme_color": "#231A1C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

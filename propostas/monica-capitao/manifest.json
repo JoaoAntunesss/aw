@@ -1,0 +1,17 @@
+{
+  "name": "Mónica Capitão",
+  "short_name": "Mónica Capitão",
+  "description": "Mónica Capitão, cabeleireiro e estética em Lourosa: coloração, balayage e penteados. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F4",
+  "theme_color": "#A8576B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

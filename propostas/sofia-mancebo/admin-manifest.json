@@ -1,0 +1,16 @@
+{
+  "name": "Painel Sofia Mancebo",
+  "short_name": "Painel Sofia Mancebo",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE6E3",
+  "theme_color": "#1D1517",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
