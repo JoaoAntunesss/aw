@@ -50,11 +50,11 @@ window.LOJA = {
   "slogan": "Nail Designer · Vila Nova de Gaia",
   "descricao": "Mariana Pinto Nails Studio, em Vila Nova de Gaia: unhas delicadas e naturais, gel e verniz gel. Marcações online.",
   "cores": {
-    "fundo": "#F8F2EA",
-    "texto": "#2A1418",
-    "destaque": "#7A1F33",
-    "destaqueEscuro": "#5E1727",
-    "painelFundo": "#EFE5D8"
+    "fundo": "#F8F1E6",
+    "texto": "#2B1B16",
+    "destaque": "#856530",
+    "destaqueEscuro": "#664C22",
+    "painelFundo": "#EFE4D2"
   },
   "fontes": {
     "titulo": "Cormorant Garamond",
@@ -82,7 +82,7 @@ window.LOJA = {
       "url": "https://www.instagram.com/marianapinto_/"
     }
   ],
-  "fotoLoja": "img/vermelho.jpg",
+  "fotoLoja": "img/mariana.jpg",
   "galeria": [
     {
       "src": "img/bordo.jpg",
@@ -95,6 +95,14 @@ window.LOJA = {
     {
       "src": "img/branco.jpg",
       "alt": "Branco com glitter"
+    },
+    {
+      "src": "img/azul.jpg",
+      "alt": "Francesa azul com flor"
+    },
+    {
+      "src": "img/mariana.jpg",
+      "alt": "A Mariana"
     }
   ],
   "agenda": {
