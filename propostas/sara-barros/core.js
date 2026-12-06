@@ -198,7 +198,7 @@
       r.avaliacaoPedida = true;
     });
     return {
-      reservas, ocupacao, precos: {}, bloqueios: {}, avaliacoes, avaliacoesPendentes,
+      reservas, ocupacao, precos: {}, bloqueios: {}, avaliacoes: {}, avaliacoesPendentes: {},
       admins: { demo: true },
       staff: Object.fromEntries(EQUIPA.map(p => ['demo-' + p.id, { id: p.id, email: p.id + '@exemplo.pt' }])),
       convites: Object.fromEntries(EQUIPA.map(p => [(p.id + '@exemplo,pt'), p.id])),
