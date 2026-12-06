@@ -1,6 +1,6 @@
 {
-  "name": "Painel Mariana Pinto",
-  "short_name": "Painel Mariana Pinto",
+  "name": "Painel Mariana Pinto Nails Studio",
+  "short_name": "Painel Mariana Pinto Nails Studio",
   "start_url": "./admin.html",
   "display": "standalone",
   "background_color": "#EFE5D8",

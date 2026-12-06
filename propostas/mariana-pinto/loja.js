@@ -1,4 +1,4 @@
-/* Proposta AW. Reais (Instagram público): nome, Nail Designer, unhas delicadas e naturais, gel e verniz gel, fotos. De exemplo: preços, horário, durações e morada. */
+/* Proposta AW. Reais (páginas públicas dela): nome, morada, telefone, horário, serviços, preços, durações e fotos do Instagram. */
 window.LOJA = {
   "avaliacoes": {
     "nota": null,
@@ -45,10 +45,10 @@ window.LOJA = {
   "site": "",
   "indicativo": "351",
   "id": "mariana-pinto",
-  "nome": "Mariana Pinto",
-  "nomeCurto": "Mariana Pinto",
-  "slogan": "Nail Designer · Gel e verniz gel",
-  "descricao": "Mariana Pinto, nail designer: unhas delicadas e naturais, com acabamento cuidado e duradouro. Marcações online.",
+  "nome": "Mariana Pinto Nails Studio",
+  "nomeCurto": "Mariana Pinto Nails Studio",
+  "slogan": "Nail Designer · Vila Nova de Gaia",
+  "descricao": "Mariana Pinto Nails Studio, em Vila Nova de Gaia: unhas delicadas e naturais, gel e verniz gel. Marcações online.",
   "cores": {
     "fundo": "#F8F2EA",
     "texto": "#2A1418",
@@ -71,11 +71,11 @@ window.LOJA = {
   },
   "noticiaInicial": "",
   "morada": [
-    "Morada de exemplo",
-    ""
+    "Galeria Soares dos Reis, Loja 10",
+    "Vila Nova de Gaia"
   ],
-  "mapa": "",
-  "telefone": "",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Galeria+Soares+dos+Reis+Vila+Nova+de+Gaia",
+  "telefone": "915246487",
   "redes": [
     {
       "nome": "Instagram",
@@ -100,35 +100,40 @@ window.LOJA = {
   "agenda": {
     "intervaloMin": 30,
     "horario": {
+      "seg": [
+        [
+          "08:30",
+          "18:30"
+        ]
+      ],
       "ter": [
         [
-          "10:00",
-          "19:00"
+          "08:30",
+          "18:30"
         ]
       ],
       "qua": [
         [
-          "10:00",
-          "19:00"
+          "08:30",
+          "18:30"
         ]
       ],
       "qui": [
         [
-          "10:00",
-          "19:00"
+          "08:30",
+          "18:30"
         ]
       ],
       "sex": [
         [
-          "10:00",
-          "19:00"
+          "08:30",
+          "18:30"
         ]
       ],
-      "seg": null,
       "sab": [
         [
-          "09:30",
-          "14:00"
+          "11:00",
+          "16:30"
         ]
       ],
       "dom": null
@@ -136,59 +141,98 @@ window.LOJA = {
   },
   "servicos": [
     {
-      "cat": "Unhas de gel",
-      "nome": "Aplicação de gel",
+      "cat": "Unhas das mãos",
+      "nome": "Aplicação de gel XS/S",
       "desc": "",
       "min": 120,
-      "preco": 35
+      "preco": 30
     },
     {
-      "cat": "Unhas de gel",
-      "nome": "Manutenção de gel",
+      "cat": "Unhas das mãos",
+      "nome": "Aplicação de gel M/L",
+      "desc": "",
+      "min": 120,
+      "preco": 33
+    },
+    {
+      "cat": "Unhas das mãos",
+      "nome": "Manutenção de gel XS/S",
+      "desc": "",
+      "min": 120,
+      "preco": 26
+    },
+    {
+      "cat": "Unhas das mãos",
+      "nome": "Manutenção de gel M/L",
+      "desc": "",
+      "min": 120,
+      "preco": 29
+    },
+    {
+      "cat": "Unhas das mãos",
+      "nome": "Verniz gel",
       "desc": "",
       "min": 90,
-      "preco": 28
-    },
-    {
-      "cat": "Unhas de gel",
-      "nome": "Banho de gel na unha natural",
-      "desc": "",
-      "min": 75,
-      "preco": 24
-    },
-    {
-      "cat": "Verniz gel",
-      "nome": "Verniz gel nas mãos",
-      "desc": "",
-      "min": 45,
-      "preco": 16
-    },
-    {
-      "cat": "Verniz gel",
-      "nome": "Verniz gel nos pés",
-      "desc": "",
-      "min": 45,
       "preco": 18
     },
     {
-      "cat": "Extras",
-      "nome": "Nail art",
-      "desc": "A partir de 5 €.",
-      "min": 20,
-      "preco": 5
+      "cat": "Unhas das mãos",
+      "nome": "Banho de gel sobre a unha natural",
+      "desc": "",
+      "min": 90,
+      "preco": 16
+    },
+    {
+      "cat": "Unhas das mãos",
+      "nome": "Manicure tradicional",
+      "desc": "",
+      "min": 60,
+      "preco": 12
+    },
+    {
+      "cat": "Unhas das mãos",
+      "nome": "Remoção e verniz de fortalecimento",
+      "desc": "",
+      "min": 60,
+      "preco": 14
     },
     {
       "cat": "Extras",
-      "nome": "Remoção",
+      "nome": "Nail art francesa (2 mãos)",
+      "desc": "",
+      "min": 10,
+      "preco": 3
+    },
+    {
+      "cat": "Extras",
+      "nome": "Decoração adicional",
+      "desc": "",
+      "min": 10,
+      "preco": 3
+    },
+    {
+      "cat": "Unhas dos pés",
+      "nome": "Pedicure com verniz gel",
+      "desc": "",
+      "min": 120,
+      "preco": 22
+    },
+    {
+      "cat": "Unhas dos pés",
+      "nome": "Pedicure com verniz normal",
+      "desc": "",
+      "min": 60,
+      "preco": 17
+    },
+    {
+      "cat": "Unhas dos pés",
+      "nome": "Pack de cuidados extra para os pés",
       "desc": "",
       "min": 30,
       "preco": 8
     }
   ],
-  "pagamentos": [
-    "Dinheiro",
-    "MB Way"
-  ],
+  "pagamentos": [],
   "admin": {
     "nome": "Mariana",
     "titulo": "Área da Mariana"
