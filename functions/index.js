@@ -95,10 +95,10 @@ async function pedidoDoCliente(req, pedidoId) {
   if (p.uid !== req.auth.uid) throw new HttpsError("permission-denied", "Este pedido não é teu.");
   return { ref, p };
 }
-/* Black Friday: pedidos feitos até 5/12 com o código BLACK50 têm 3 meses de manutenção grátis (os outros, 1 mês). */
+/* Promoção de fim de ano: pedidos feitos até 31/12 com o código BLACK50 têm 3 meses de manutenção grátis (os outros, 1 mês). */
 const diasGratis = (p) => {
   const quando = p.criadoEm && p.criadoEm.toMillis ? p.criadoEm.toMillis() : 0;
-  const bf = /^BLACK50\b/.test(String((p.respostas || {}).cupao || "")) && quando > 0 && quando <= Date.parse("2026-12-05T23:59:59Z");
+  const bf = /^BLACK50\b/.test(String((p.respostas || {}).cupao || "")) && quando > 0 && quando <= Date.parse("2026-12-31T23:59:59Z");
   return bf ? 90 : 30;
 };
 const valorDe = (p, tipo) => {
