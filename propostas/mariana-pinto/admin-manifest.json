@@ -1,0 +1,16 @@
+{
+  "name": "Painel Mariana Pinto",
+  "short_name": "Painel Mariana Pinto",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EFE5D8",
+  "theme_color": "#2A1418",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

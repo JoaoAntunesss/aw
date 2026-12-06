@@ -1,0 +1,17 @@
+{
+  "name": "Mariana Pinto",
+  "short_name": "Mariana Pinto",
+  "description": "Mariana Pinto, nail designer: unhas delicadas e naturais, com acabamento cuidado e duradouro. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F2EA",
+  "theme_color": "#7A1F33",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
