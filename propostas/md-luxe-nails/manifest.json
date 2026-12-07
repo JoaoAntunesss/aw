@@ -1,0 +1,17 @@
+{
+  "name": "MD Luxe Nails",
+  "short_name": "MD Luxe Nails",
+  "description": "MD Luxe Nails, unhas de gel no Barreiro com nail art incluída. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF3F6",
+  "theme_color": "#D6336C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

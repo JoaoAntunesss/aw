@@ -1,0 +1,17 @@
+{
+  "name": "Carol Nails",
+  "short_name": "Carol Nails",
+  "description": "Carol Nails, gabinete de estética em Aljubarrota: unhas de gel, verniz gel, pedicure e pedicure medical. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FCF4EF",
+  "theme_color": "#C06B5E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

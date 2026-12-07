@@ -1,0 +1,17 @@
+{
+  "name": "Juliana Fernandes Nail Designer",
+  "short_name": "Juliana Fernandes Nail Designer",
+  "description": "Juliana Fernandes, nail designer em Coimbra: verniz gel, gel e polygel. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F1ED",
+  "theme_color": "#8D6B52",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

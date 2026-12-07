@@ -1,0 +1,16 @@
+{
+  "name": "Painel Juliana Fernandes Nail Designer",
+  "short_name": "Painel Juliana Fernandes Nail Designer",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#E8E4DE",
+  "theme_color": "#3A2E27",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

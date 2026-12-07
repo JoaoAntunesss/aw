@@ -1,0 +1,16 @@
+{
+  "name": "Painel Carol Nails",
+  "short_name": "Painel Carol Nails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F4E6DE",
+  "theme_color": "#3B2622",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Nails by Débora Leong",
+  "short_name": "Nails by Débora Leong",
+  "description": "Nails by Débora Leong, técnica certificada em Setúbal: unhas de gel e verniz gel. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F3",
+  "theme_color": "#A2675B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

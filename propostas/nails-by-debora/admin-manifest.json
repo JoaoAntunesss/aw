@@ -1,0 +1,16 @@
+{
+  "name": "Painel Nails by Débora Leong",
+  "short_name": "Painel Nails by Débora Leong",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F0E8E3",
+  "theme_color": "#2B2321",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

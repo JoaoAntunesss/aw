@@ -1,0 +1,16 @@
+{
+  "name": "Painel The Nails First",
+  "short_name": "Painel The Nails First",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ECE2D5",
+  "theme_color": "#3A2D24",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

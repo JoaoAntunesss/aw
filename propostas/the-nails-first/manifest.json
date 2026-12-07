@@ -1,0 +1,17 @@
+{
+  "name": "The Nails First",
+  "short_name": "The Nails First",
+  "description": "The Nails First, beauty studio da Inês Reis: unhas de gel, verniz gel, nail art, pedicure e depilação a laser. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F0E8",
+  "theme_color": "#9B7A57",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

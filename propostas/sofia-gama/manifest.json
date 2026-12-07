@@ -1,0 +1,17 @@
+{
+  "name": "Sofia Gama Nail Designer",
+  "short_name": "Sofia Gama Nail Designer",
+  "description": "Sofia Gama, nail designer no Be Bella, Funchal: verniz gel, gel e nail art. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F2EE",
+  "theme_color": "#8C4A5B",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
