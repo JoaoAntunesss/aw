@@ -2693,7 +2693,8 @@ function pvAtivar(a){
 }
 function renderAdmin(all){
   const a=$("listArea");
-  const list=adminFilter==="todos"?all:all.filter(p=>p.estado===adminFilter);
+  const filtrados=adminFilter==="todos"?all:all.filter(p=>p.estado===adminFilter);
+  const list=filtrados.filter(p=>!p.fechado), fechados=filtrados.filter(p=>p.fechado);
   a.innerHTML=`<div class="list-head"><h2>Pedidos recebidos</h2>
     <label class="f" style="margin:0"><span class="muted" style="font-weight:500">Mostrar</span><select id="filt"><option value="todos">Todos (${all.length})</option>
     ${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${adminFilter===k?" selected":""}>${v} (${all.filter(p=>p.estado===k).length})</option>`).join("")}</select></label></div>
@@ -2704,6 +2705,7 @@ function renderAdmin(all){
       <div class="etapas" role="group" aria-label="Mudar a fase do pedido"><span class="muted">Fase:</span>${ETAPAS.map(([k,l])=>`<button type="button" class="${k===et?"on":""}" data-etapa="${k}" data-id="${p.id}"${k===et?' aria-pressed="true"':""}>${l}</button>`).join("")}</div>
       ${p.estado==="aceite"&&!temCli?`<p><button class="btn solid small" type="button" data-cli="${p.id}">Criar ficha de cliente</button></p>`:""}
       ${p.estado==="aceite"?`<div class="pv-resumo">${p.siteUrl?`<span>Site: <a href="${esc(p.siteUrl)}" target="_blank" rel="noopener">${esc(p.siteUrl.replace(/^https?:\/\//,""))}</a></span>`:`<span>Site ainda sem endereço</span>`}<span>Domínio: ${esc(DOM_EST[(p.dominio||{}).estado||"por-escolher"]||"por escolher")}</span><span>Montagem ${(p.pagamento||{}).montagemPaga?"paga":"por pagar"}</span><span>Manutenção ${(p.pagamento||{}).mensalAtiva?"ativa":"não ativa"}</span></div>`:""}
+      ${p.estado==="aceite"&&p.fase==="publicado"?`<p style="margin:.3rem 0 0"><button class="btn small" type="button" data-fechar="${p.id}">Fechar pedido (está tudo concluído)</button></p>`:""}
       ${pvTabsHTML(p,feitos,itens.length)}
       <div class="pvp" data-pvp="conversa" data-pid="${p.id}">${convHTML(p,true)}</div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="conteudos" data-pid="${p.id}"><section class="pv-sec"><div class="list-head" style="margin:0"><h4 style="margin:0">O que o cliente enviou <span class="muted">${feitos} de ${itens.length}</span></h4><button class="btn small" type="button" data-json="${p.id}">Descarregar tudo</button></div><ul class="chk">${itens.map(it=>itemHTML(p,it,false)).join("")}</ul></section></div>`:""}
@@ -2726,9 +2728,13 @@ function renderAdmin(all){
       </form></details></div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="site" data-pid="${p.id}"><details class="orcEdit" open><summary>Site e domínio <span class="muted">${p.siteUrl?esc(p.siteUrl.replace(/^https?:\/\//,"")):"sem endereço"}</span></summary>${adminProjHTML(p)}</details></div>`:""}
       <div class="pvp" data-pvp="respostas" data-pid="${p.id}"><details class="orcEdit" open><summary>Respostas do pedido</summary>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details></div>
-    </article>`;}).join(""):`<p class="empty">Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.</p>`}`;
+    </article>`;}).join(""):`<p class="empty">${fechados.length?"Não há pedidos em aberto.":`Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.`}</p>`}
+    ${fechados.length?`<details class="orcEdit" style="margin-top:1.2rem"><summary>Concluídos <span class="muted">${fechados.length}</span></summary><ul class="fechados" style="list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.4rem">${fechados.map(p=>`<li style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px"><span><b>${esc(p.respostas?.negocio||p.nome||"Pedido")}</b> <span class="muted">· ${esc(p.nome)}${p.siteUrl?` · <a href="${esc(p.siteUrl)}" target="_blank" rel="noopener">${esc(p.siteUrl.replace(/^https?:\/\//,""))}</a>`:""}${p.fechadoEm?` · fechado a ${fmtDate(p.fechadoEm)}`:""}</span></span><button class="btn small" type="button" data-reabrir="${p.id}">Reabrir</button></li>`).join("")}</ul></details>`:""}`;
   $("filt").addEventListener("change",e=>{adminFilter=e.target.value;renderAdmin(all);});
   pvAtivar(a); montarConversas(a,true);
+  a.querySelectorAll("[data-fechar]").forEach(b=>b.addEventListener("click",async()=>{ if(!confirm("Fechar este pedido? Sai da lista e fica em Concluídos. A conversa com o cliente continua a funcionar e podes reabri-lo quando quiseres.")) return;
+    b.disabled=true; try{ await store.updatePedido(b.dataset.fechar,{fechado:true,fechadoEm:Date.now()}); renderApp(); }catch(ex){ alert(errMsg(ex)); b.disabled=false; } }));
+  a.querySelectorAll("[data-reabrir]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.updatePedido(b.dataset.reabrir,{fechado:false}); renderApp(); }catch(ex){ alert(errMsg(ex)); b.disabled=false; } }));
   a.querySelectorAll("[data-etapa]").forEach(b=>b.addEventListener("click",async()=>{
     const p=all.find(x=>x.id===b.dataset.id), k=b.dataset.etapa; if(!p||b.classList.contains("on")) return;
     if(k==="proposta"&&!(p.orcamento&&p.orcamento.valor!==undefined&&p.orcamento.valor!==null)){ const d=b.closest("article").querySelector("details.orcEdit"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); alert("Escreve primeiro o valor em \"Responder ao pedido\" e carrega em \"Enviar outro valor\"."); return; }
