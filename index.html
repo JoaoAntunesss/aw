@@ -2446,7 +2446,7 @@ function projetoHTML(p){
   const itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length;
   const opc=dc.opcao||"";
   return `<div class="proj">
-    <section><h4>O meu site</h4>${fasesHTML(p)}<div style="margin-top:.8rem">${site}<p class="muted">${manut}</p></div></section>
+    <section><h4>O meu site</h4>${fasesHTML(p)}<div style="margin-top:.8rem">${site}${p.manualUrl?`<p><a class="btn small" href="${esc(p.manualUrl)}" target="_blank" rel="noopener">Manual do meu site</a></p>`:""}<p class="muted">${manut}</p></div></section>
     <section><h4>O que precisamos de ti <span class="muted" style="font-weight:500">${feitos} de ${itens.length}</span></h4>
       <p class="muted">Para o teu site ${esc(tplOf(p.template).nome)}. Vai preenchendo; fica guardado e nós vemos logo no nosso painel.</p>
       <ul class="chk">${itens.map(it=>itemHTML(p,it,true)).join("")}</ul>
