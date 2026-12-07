@@ -1,4 +1,4 @@
-/* Inês Digital Studio — demonstração feita com o template Momento (AW) */
+/* Inês Digital Studio — site feito com o template Momento (AW) */
 window.MARCA = {
   id: "inesdigitalstudio",
   nome: "Inês Digital Studio",
@@ -6,7 +6,7 @@ window.MARCA = {
   donoNome: "Inês",
   slogan: "Social Media & Creative Studio",
   descricao: "Gestão de redes sociais, conteúdo para marcas, casamentos e eventos.",
-  site: "https://inesdigitalstudio.pt",
+  site: "https://awdigital.pt/demos/inesdigitalstudio",   // quando o domínio estiver ativo: "https://inesdigitalstudio.pt"
   logo: "img/logo.png",
   icone: "img/logo.png",
   cores: { fundo: "#F6F1EA", fundo2: "#ECE3D6", texto: "#2E2621", suave: "#7C6D61", destaque: "#C3A173", destaqueEscuro: "#5E4E43", linha: "#DCCFBD" },
@@ -61,7 +61,7 @@ window.MARCA = {
   contactos: { email: "ola@inesdigitalstudio.pt", telefone: "917801077", instagram: "inesdigitalstudio_", cidade: "" },
   indicativo: "351",
   dominio: "inesdigitalstudio.pt",
-  firebase: { apiKey: "", authDomain: "", databaseURL: "", projectId: "", appId: "" },
+  firebase: { apiKey: "__FIREBASE_API_KEY__", authDomain: "ines-bacelo.firebaseapp.com", databaseURL: "https://ines-bacelo-default-rtdb.europe-west1.firebasedatabase.app", projectId: "ines-bacelo", appId: "1:229496335139:web:cb3a0c143de8289ea3ba96" },
   regiaoBD: "europe-west1",
   fuso: "Europe/Lisbon",
   suporteUrl: ""

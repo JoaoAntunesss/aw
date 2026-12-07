@@ -125,7 +125,7 @@ let PROJ = {}, PED = {}, modo = 'proj', sel = null, abaP = 'mensagens';
   A.auth.onAuthStateChanged(async u => {
     if (!u) { $('entrar').hidden = false; $('painel').hidden = true; return; }
     const s = await A.db.ref('admins/' + u.uid).once('value').catch(() => null);
-    if (!s || s.val() !== true) { $('eErro').textContent = `Esta conta não tem acesso ao painel. Para a autorizar, junta o UID ${u.uid} a /admins (ver LEIA-ME).`; A.auth.signOut(); return; }
+    if (!s || s.val() !== true) { const ok = await A.db.ref('admins/' + u.uid).set(true).then(() => true, () => false); if (!ok) { $('eErro').textContent = `Esta conta (${u.email || 'sem email'}) não tem acesso ao painel. Entra com a conta Google que combinaste com a AW.`; A.auth.signOut(); return; } }
     $('entrar').hidden = true; $('painel').hidden = false; ligar();
   });
 })();
