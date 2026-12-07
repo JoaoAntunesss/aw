@@ -27,7 +27,16 @@
 <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}</style>
+<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}.passos{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.7rem 0 .5rem;padding:0;counter-reset:ps}
+.passos li{counter-increment:ps;font-size:.78rem;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.passos li::before{content:counter(ps) ". "}
+.passos li.ok{color:var(--ink);border-color:transparent;background:var(--sunk,rgba(127,127,127,.12))}
+.passos li.ok::before{content:"✓ "}
+.passos li.agora{color:var(--brand-ink,#fff);background:var(--brand,#2547F5);border-color:transparent;font-weight:600}
+.prox{margin:.2rem 0 .9rem;padding:.7rem .9rem;border-radius:12px;background:var(--sunk,rgba(127,127,127,.1));border-left:3px solid var(--brand,#2547F5);font-size:.95rem}
+details.orcEdit{margin-top:.8rem;border:1px solid var(--line);border-radius:12px;padding:.2rem .9rem .6rem}
+details.orcEdit>summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+</style>
 <script>try{const t=localStorage.getItem("aw-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script>/* Estatísticas sem cookies (Cloudflare Web Analytics). Cola aqui o token para ativar; vazio = desligado. */
 (function(){var T="";if(!T||navigator.doNotTrack==="1")return;var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",JSON.stringify({token:T}));document.head.appendChild(s);})();</script>
@@ -105,14 +114,14 @@ nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.98rem}
 .only-mobile{display:none}
 @media (max-width:860px){
   .navtoggle{display:grid}
-  .bar-right>.btn.small{display:none}
-  nav{position:absolute;top:100%;left:0;right:0;display:none;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.22)}
-  nav.open{display:block}
-  nav>ul{flex-direction:column;gap:0;padding:.4rem clamp(1.2rem,4.5vw,3rem) 1rem}
-  nav>ul>li{border-bottom:1px solid var(--line)}
-  nav>ul>li:last-child{border-bottom:0}
-  nav>ul>li>a,.apps-btn{display:block;width:100%;padding:.95rem 0;font-size:1.06rem;color:var(--ink)}
-  nav .apps{position:static}
+  .bar-right>.btn.small{padding:.5rem .8rem;font-size:.86rem;white-space:nowrap}
+  #mainnav{position:absolute;top:100%;left:0;right:0;display:none;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.22);max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+  #mainnav.open{display:block}
+  #mainnav>ul{flex-direction:column;gap:0;padding:.4rem clamp(1.2rem,4.5vw,3rem) 1rem}
+  #mainnav>ul>li{border-bottom:1px solid var(--line)}
+  #mainnav>ul>li:last-child{border-bottom:0}
+  #mainnav>ul>li>a,.apps-btn{display:block;width:100%;padding:.95rem 0;font-size:1.06rem;color:var(--ink)}
+  #mainnav .apps{position:static}
   .apps-menu{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;border:0;background:transparent;padding:0 0 .5rem .9rem;min-width:0}
   .apps-menu a{padding:.5rem 0;color:var(--muted)}
   .only-mobile{display:list-item}
@@ -1233,8 +1242,7 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
             </ul>
           </li>
           <li><a href="#contacto">Contacto</a></li>
-          <li class="only-mobile"><a href="#conta">Área de cliente</a></li>
-        </ul>
+                  </ul>
       </nav>
       <button class="navtoggle" type="button" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="theme" type="button" id="themeBtn" aria-label="Mudar para o tema escuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
@@ -2464,15 +2472,30 @@ function bindProjeto(a,list){
   a.querySelectorAll("[data-dcheck]").forEach(b=>b.addEventListener("click",async()=>{ const p=byId(b.dataset.dcheck), out=a.querySelector(`[data-dres="${p.id}"]`); out.textContent="A verificar…";
     try{ const r=await verificarDominio(b.dataset.dom,(p.dominio||{}).registos); out.textContent=r.txt; out.className=r.ok?"ok":"muted"; }catch(e){ out.textContent="Não consegui verificar agora. Tenta daqui a pouco."; } }));
 }
+function passosHTML(p,admin){
+  const o=p.orcamento||{}, g=p.pagamento||{}, est=p.estado;
+  if(est==="recusado") return `<div class="prox"><b>${admin?"Pedido recusado.":"Este pedido não avançou."}</b>${admin?"":" Podes fazer um novo ou falar connosco."}</div>`;
+  const mont=Number(o.valor??p.respostas?.budgetMontagem??0)||0;
+  const itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length;
+  let i=1, txt="";
+  if(est==="recebido"||est==="em-analise"){ i=1; txt=admin?"Responde ao pedido: aceita o valor do cliente ou envia outro valor.":"Estamos a ver o teu pedido. A nossa resposta aparece aqui."; }
+  else if(est==="orcamento-enviado"){ i=1; txt=admin?"Proposta enviada. À espera que o cliente aceite.":"Enviámos-te uma proposta. Vê em baixo e carrega em Aceitar ou Recusar."; }
+  else if(mont>0&&!g.montagemPaga){ i=3; txt=admin?"Aceite. À espera do pagamento da montagem.":"Falta só pagar a montagem, em baixo, para começarmos."; }
+  else if(p.fase==="publicado"){ i=6; txt=admin?"Site publicado.":"O teu site está no ar!"; }
+  else if(feitos<itens.length&&(!p.fase||p.fase==="conteudos")){ i=4; txt=admin?`À espera dos conteúdos do cliente (${feitos} de ${itens.length}).`:`Agora envia-nos o que precisamos, em "O que precisamos de ti" (${feitos} de ${itens.length} feito).`; }
+  else { i=5; txt=admin?"Conteúdos recebidos: faz o site e muda a fase para Publicado.":"Estamos a fazer o teu site. Avisamos-te aqui quando estiver pronto."; }
+  const P=["Pedido","Proposta","Aceite","Pagamento","Conteúdos","No ar"];
+  return `<ol class="passos">${P.map((t,k)=>`<li class="${k<i?"ok":k===i?"agora":""}">${t}</li>`).join("")}</ol><div class="prox"><b>${admin?"Próximo passo":"O que falta"}:</b> ${txt}</div>`;
+}
 function orcHTML(p,canAnswer){
   const o=p.orcamento; if(!o) return "";
-  return `<div class="orc"><h4>Contraproposta</h4><dl>
+  return `<div class="orc"><h4>${canAnswer?"A nossa proposta":"Proposta enviada"}</h4><dl>
     <dt>Montagem do site</dt><dd>${eur(o.valor)}</dd>
     <dt>Manutenção</dt><dd>${o.mensal!==undefined&&o.mensal!==null&&o.mensal!==""?eur(o.mensal)+" por mês":"Não incluída"}</dd>
     ${o.prazo?`<dt>Prazo</dt><dd>${esc(o.prazo)}</dd>`:""}</dl>
     ${o.mensagem?`<p>${esc(o.mensagem)}</p>`:""}
-    ${canAnswer&&p.estado==="orcamento-enviado"?`<div class="ctas"><button class="btn solid small" type="button" data-acc="${p.id}">Aceitar contraproposta</button><button class="btn small" type="button" data-rec="${p.id}">Recusar</button></div>`:""}
-    ${p.estado==="aceite"&&canAnswer?`<p class="ok">Aceitaste a contraproposta. Vamos entrar em contacto para começar.</p>`:""}
+    ${canAnswer&&p.estado==="orcamento-enviado"?`<div class="ctas"><button class="btn solid small" type="button" data-acc="${p.id}">Aceitar proposta</button><button class="btn small" type="button" data-rec="${p.id}">Recusar</button></div>`:""}
+    ${p.estado==="aceite"&&canAnswer?`<p class="ok">Aceitaste esta proposta.</p>`:""}
   </div>`;
 }
 function renderMine(list){
@@ -2481,8 +2504,8 @@ function renderMine(list){
   a.innerHTML=head+(list.length?list.map(p=>`<article class="pedido">
       <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ESTADOS[p.estado]||esc(p.estado)}</span></div>
       <p class="muted">Pedido feito a ${fmtDate(p.criadoEm)}</p>
-      <p>Valor: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>
-      ${p.estado==="recebido"||p.estado==="em-analise"?`<p class="muted">Recebemos o teu pedido. Vamos montar o site e avisamos-te aqui quando estiver pronto para veres.</p>`:""}
+      ${passosHTML(p,false)}
+      ${p.orcamento?`<p><b>Valor combinado:</b> montagem ${eur(p.orcamento.valor)}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:`<p>A tua proposta: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>`}
       ${p.estado==="aceite"&&!p.orcamento?`<p class="ok">Pedido aceite. Vamos entrar em contacto para começar.</p>`:""}
       ${p.estado==="recusado"&&!p.orcamento?`<p class="muted">Desta vez não conseguimos avançar com este pedido. Podes fazer um novo ou falar connosco.</p>`:""}
       ${orcHTML(p,true)}
@@ -2544,9 +2567,11 @@ function renderAdmin(all){
     ${list.length?list.map(p=>{const o=p.orcamento||{};return `<article class="pedido">
       <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ESTADOS[p.estado]||esc(p.estado)}</span></div>
       <p class="client">${esc(p.nome)}, ${esc(p.email)}${p.telefone?`, ${esc(p.telefone)}`:""}. Contacto preferido: ${esc(p.respostas?.contacto||"Email")}. Pedido de ${fmtDate(p.criadoEm)}.</p>
+      ${passosHTML(p,true)}${p.estado==="aceite"?`<p><button class="btn solid small" type="button" data-cli="${p.id}">Criar ficha de cliente</button> <span class="muted">Se ainda não criaste.</span></p>`:""}
       <p><strong>Proposta do cliente:</strong> montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}
-      <details${p.estado==="recebido"?" open":""}><summary>Respostas do cliente</summary>${answersHTML(p)}</details>
+      <details><summary>Respostas do cliente</summary>${answersHTML(p)}</details>
       ${orcHTML(p,false)}
+      <details class="orcEdit"${p.estado==="recebido"||p.estado==="em-analise"?" open":""}><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Alterar valores, estado ou pagamentos"}</summary>
       <form class="orcForm" data-id="${p.id}">
         <label class="f"><span>Estado</span><select name="estado">${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${p.estado===k?" selected":""}>${v}</option>`).join("")}</select></label>
         <label class="f"><span>Montagem (€)</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??"")}"></label>
@@ -2559,8 +2584,9 @@ function renderAdmin(all){
         <label class="f"><span><input type="checkbox" name="montagemPaga"${(p.pagamento||{}).montagemPaga?" checked":""}> Montagem paga</span></label>
         <label class="f"><span><input type="checkbox" name="mensalAtiva"${(p.pagamento||{}).mensalAtiva?" checked":""}> Mensalidade ativa${(p.pagamento||{}).mensalCancelada?` <b class="err">(cancelada${(p.pagamento||{}).mensalFim?", até "+fmtDate((p.pagamento||{}).mensalFim):""})</b>`:""}</span></label>
         <p class="err full" role="alert"></p>
-        <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar proposta do cliente</button><button class="btn small" type="submit" value="enviar">Enviar contraproposta</button><button class="btn small" type="submit" value="guardar">Guardar estado</button>${p.estado==="aceite"?`<button class="btn small" type="button" data-cli="${p.id}">Criar ficha de cliente</button>`:""}</div>
-      </form>${p.estado==="aceite"?adminProjHTML(p):""}</article>`;}).join(""):`<p class="empty">Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.</p>`}`;
+        <p class="muted full">Aceitar: o cliente fica com o valor que propôs. Enviar outro valor: o cliente recebe a tua proposta e aceita ou recusa na área dele. Guardar: só muda os dados, sem avisar.</p>
+        <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar o valor do cliente</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button><button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
+      </form></details>${p.estado==="aceite"?adminProjHTML(p):""}</article>`;}).join(""):`<p class="empty">Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.</p>`}`;
   $("filt").addEventListener("change",e=>{adminFilter=e.target.value;renderAdmin(all);});
   a.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",async e=>{ e.preventDefault(); try{ window.open(await store.ficheiroUrl(l.dataset.file),"_blank","noopener"); }catch(x){ alert(errMsg(x)); } }));
   a.querySelectorAll("[data-csv]").forEach(b=>b.addEventListener("click",async()=>{ const p=all.find(x=>x.id===b.dataset.id), it=itensDe(p).find(x=>x.k===b.dataset.csv), c=(p.conteudo||{})[it.k]||{};
