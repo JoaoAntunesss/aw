@@ -174,10 +174,19 @@ function desenharPedido() {
   if ($('criar')) $('criar').onclick = () => criarProjeto({ nome: p.nome, tipo: p.tipo, data: p.data, local: p.local, email: p.email, telemovel: p.telemovel }, sel);
   $('apagar').onclick = () => { if (confirm(`Apagar o pedido de ${p.nome}? Não dá para desfazer.`)) r.remove().then(() => { sel = null; vazio(); }); };
 }
+async function acessos(c, emailStr) {
+  if (A.DEMO) return;
+  const novos = A.emailsDe(emailStr).map(A.chaveEmail), up = {};
+  const antes = (await A.db.ref('acessos/' + c).once('value')).val() || {};
+  Object.keys(antes).forEach(k => { if (!novos.includes(k)) { up['acessos/' + c + '/' + k] = null; up['clientes/' + k + '/' + c] = null; } });
+  novos.forEach(k => { up['acessos/' + c + '/' + k] = true; up['clientes/' + k + '/' + c] = true; });
+  if (Object.keys(up).length) await A.db.ref().update(up);
+}
 async function criarProjeto(info, pedido) {
   let c; for (let i = 0; i < 5; i++) { c = A.gerarCodigo(); const s = await A.db.ref('projetos/' + c + '/info').once('value'); if (!s.exists()) break; }
   const primeiro = (info.nome || '').split(/\s|&/)[0];
   await A.db.ref('projetos/' + c).set({ info: { ...info, criadoEm: A.agora() }, etapa: 0, mensagens: { m0: { de: 'marca', t: A.tpl(M.boasVindas, { nome: primeiro }), em: A.agora() } }, visto: { marca: A.agora() } });
+  await acessos(c, info.email);
   if (pedido) await A.db.ref('pedidos/' + pedido).update({ estado: 'convertido', projeto: c });
   aviso('Projeto criado. Envia o link ao cliente.'); setModo('proj'); sel = c; abaP = 'mensagens'; desenharLista(); desenharProjeto(true); $('painel').classList.add('aberto');
 }
@@ -190,7 +199,7 @@ function desenharProjeto(entrar) {
   if (entrar && porLer(p)) setTimeout(marcar, 600);
   const n = { mensagens: lista(p.mensagens).filter(x => x.de === 'cliente' && x.em > ((p.visto || {}).marca || 0)).length, ficheiros: [...lista(p.ficheiros), ...lista(p.links)].filter(x => x.de === 'cliente' && x.em > ((p.visto || {}).marca || 0)).length };
   const fio = document.querySelector('.fio'), rascunho = $('tMsg') ? $('tMsg').value : '', topo = fio ? fio.scrollHeight - fio.scrollTop - fio.clientHeight : 0;
-  const msgWa = encodeURIComponent(`Olá ${I.nome}! Já têm a vossa área de cliente: ${link}\nCódigo: ${sel}`);
+  const msgWa = encodeURIComponent(A.emailsDe(I.email).length ? `Olá ${I.nome}! Já têm a vossa área de cliente: ${link}\nPara entrar, escrevam o vosso email (${A.emailsDe(I.email).join(' ou ')}) e carreguem no link que vos chega, ou entrem com Google.` : `Olá ${I.nome}! Já têm a vossa área de cliente: ${link}\nCódigo: ${sel}`);
   $('dentro').innerHTML = `${voltar}<div class="cab"><div><span class="etq">${esc(I.tipo || 'Projeto')}</span><h1>${esc(I.nome)}</h1><p class="meta">${[I.data ? A.dataLonga(I.data) : 'Data por marcar', I.local].filter(Boolean).map(esc).join(' · ')}${d != null && d >= 0 ? ` · faltam ${d} dias` : ''}</p></div></div>
     <div class="cx"><div class="codigo"><span>Código</span><code>${sel}</code><span class="acoes" style="margin-left:auto"><button class="btn btn-linha btn-pq" id="cp">Copiar link</button>${I.telemovel ? `<a class="btn btn-escuro btn-pq" target="_blank" rel="noopener" href="https://wa.me/${A.telInt(I.telemovel)}?text=${msgWa}">Enviar por WhatsApp</a>` : ''}${I.email ? `<a class="btn btn-linha btn-pq" href="mailto:${esc(I.email.split(/[,;\s]+/).filter(Boolean).join(','))}?subject=${encodeURIComponent('A vossa área de cliente · ' + M.nome)}&body=${msgWa}">Enviar por email</a>` : ''}</span></div>
       <p class="sem" style="margin:16px 0 8px">Em que fase está?</p><div class="etapas" id="etapas">${M.etapas.map((t, i) => `<button data-e="${i}" class="${i === (p.etapa || 0) ? 'on' : i < (p.etapa || 0) ? 'feito' : ''}">${esc(t)}</button>`).join('')}</div></div>
@@ -235,12 +244,12 @@ function formInfo(I, novo, onde) {
   const h = `<div class="cx"><h3>${novo ? 'Novo projeto' : 'Dados do projeto'}</h3><form id="fInfo" style="display:grid;gap:12px">
     <div class="g2"><div class="campo"><label for="iN">Nome (como aparece ao cliente)</label><input class="inp" id="iN" required maxlength="80" value="${esc(I.nome || '')}" placeholder="Ex.: Ana & Pedro"></div><div class="campo"><label for="iT">Tipo de evento</label><select class="inp" id="iT">${M.tiposEvento.map(t => `<option ${t === I.tipo ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="campo"><label for="iD">Data</label><input class="inp" id="iD" type="date" value="${esc(I.data || '')}"></div><div class="campo"><label for="iL">Local</label><input class="inp" id="iL" maxlength="120" value="${esc(I.local || '')}"></div>
-    <div class="campo"><label for="iE">Emails do cliente</label><input class="inp" id="iE" type="email" multiple maxlength="300" placeholder="noiva@gmail.com, noivo@gmail.com" aria-describedby="iEaj" value="${esc(I.email || '')}"><small id="iEaj" style="display:block;color:var(--suave);font-size:13px;margin-top:4px">Podes pôr vários, separados por vírgula. Todos recebem o acesso.</small></div><div class="campo"><label for="iTel">Telemóvel</label><input class="inp" id="iTel" type="tel" maxlength="20" value="${esc(I.telemovel || '')}"></div></div>
+    <div class="campo"><label for="iE">Emails do cliente</label><input class="inp" id="iE" type="email" multiple maxlength="300" placeholder="noiva@gmail.com, noivo@gmail.com" aria-describedby="iEaj" value="${esc(I.email || '')}"><small id="iEaj" style="display:block;color:var(--suave);font-size:13px;margin-top:4px">Podes pôr vários, separados por vírgula. Só estes emails conseguem abrir a área do cliente.</small></div><div class="campo"><label for="iTel">Telemóvel</label><input class="inp" id="iTel" type="tel" maxlength="20" value="${esc(I.telemovel || '')}"></div></div>
     <div class="acoes"><button class="btn btn-escuro">${novo ? 'Criar projeto e área de cliente' : 'Guardar'}</button>${novo ? '' : '<button type="button" class="btn btn-linha perigo" id="apP">Apagar projeto</button>'}</div></form></div>`;
   if (novo) $('dentro').innerHTML = voltar + h; else onde.innerHTML = h;
   $('fInfo').onsubmit = e => { e.preventDefault(); const o = { nome: $('iN').value.trim(), tipo: $('iT').value, data: $('iD').value, local: $('iL').value.trim(), email: $('iE').value.split(/[,;\s]+/).map(x => x.trim()).filter(Boolean).join(', '), telemovel: $('iTel').value.trim() };
-    if (novo) criarProjeto(o); else A.db.ref(`projetos/${sel}/info`).update(o).then(() => aviso('Guardado.')); };
-  if ($('apP')) $('apP').onclick = async () => { if (!confirm(`Apagar o projeto de ${I.nome}? O cliente perde o acesso e as mensagens e ficheiros são apagados.`)) return; const c = sel; sel = null; await A.db.ref('anexos/' + c).remove(); await A.db.ref('projetos/' + c).remove(); vazio(); aviso('Projeto apagado.'); };
+    if (novo) criarProjeto(o); else A.db.ref(`projetos/${sel}/info`).update(o).then(() => acessos(sel, o.email)).then(() => aviso('Guardado.')); };
+  if ($('apP')) $('apP').onclick = async () => { if (!confirm(`Apagar o projeto de ${I.nome}? O cliente perde o acesso e as mensagens e ficheiros são apagados.`)) return; const c = sel; sel = null; await acessos(c, ''); await A.db.ref('acessos/' + c).remove(); await A.db.ref('anexos/' + c).remove(); await A.db.ref('projetos/' + c).remove(); vazio(); aviso('Projeto apagado.'); };
 }
 </script>
 </body>

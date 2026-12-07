@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F6F1EA">
@@ -143,10 +143,12 @@ dialog .rod{display:flex;justify-content:space-between;align-items:center;gap:14
       <h1>Bem-vindos.</h1>
       <p class="s" id="lTxt"></p>
       <div class="demo-ent" id="lDemo" hidden><div class="dados" id="lDados"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn btn-linha btn-pq" id="dCli">Entrar como cliente</button><button type="button" class="btn btn-linha btn-pq" id="dDono"></button></div></div>
-      <input class="inp cod" id="codigo" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Código ou email" aria-label="Código de acesso ou email">
+      <input class="inp cod" id="codigo" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="O teu email" aria-label="O teu email ou código de acesso">
       <input class="inp" id="lPass" type="password" autocomplete="current-password" placeholder="Palavra-passe" aria-label="Palavra-passe" hidden>
       <p class="erro" id="lErro" role="alert"></p>
-      <button class="btn btn-escuro" type="submit">Entrar <span class="seta">→</span></button>
+      <button class="btn btn-escuro" type="submit" id="lBtn">Receber link de entrada <span class="seta">→</span></button>
+      <button class="btn btn-linha" type="button" id="lGoogle">Entrar com Google</button>
+      <div id="lEscolha" hidden></div>
       <p class="ajuda" id="lAjuda"></p>
     </form>
   </div>
@@ -242,12 +244,12 @@ A.aplicarTema(); document.title = 'Área de cliente · ' + M.nome;
 $('logo').innerHTML = A.logoHtml();
 $('lFoto').style.backgroundImage = `url("${M.hero.imagens.principal}")`; $('lFrase').innerHTML = A.enfase(M.hero.titulo);
 const C = M.contactos;
-$('lAjuda').innerHTML = `Não tens código? ${C.email ? `Pede-o por <a href="mailto:${esc(C.email)}">email</a>` : ''}${C.telefone ? ` ou <a href="https://wa.me/${A.telInt(C.telefone)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}.`;
+$('lAjuda').innerHTML = `Problemas a entrar? ${C.email ? `Fala comigo por <a href="mailto:${esc(C.email)}">email</a>` : ''}${C.telefone ? ` ou <a href="https://wa.me/${A.telInt(C.telefone)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}. ${M.donoNome ? esc(M.donoNome) : 'Dono do site'}: o teu painel está em <a href="admin.html">admin.html</a>.`;
 const DONO = M.donoNome || 'dono do site', DEMO_EMAIL = 'demo@' + (M.dominio || 'exemplo.pt');
-$('lTxt').textContent = `Clientes: escrevam o código que receberam por email ou WhatsApp. ${M.donoNome ? M.donoNome + ': entra' : 'Dono do site: entra'} com o teu email para abrir o painel.`;
+$('lTxt').textContent = 'Escreve o teu email e enviamos-te um link para entrares, sem palavra-passe. Também podes entrar com Google, ou com o código que recebeste.';
 if (A.DEMO) { $('demoBarra').innerHTML = `<div class="demo-barra">Demonstração: os dados ficam só neste navegador.</div>`; $('lDemo').hidden = false; $('dDono').textContent = 'Entrar como ' + DONO;
   $('lDados').innerHTML = `<p><b>Para entrares como cliente</b><br>Escreve o código <code>DEMOANAPEDRO</code> e carrega em Entrar.</p><p><b>Para entrares como ${esc(DONO)}</b> (o painel)<br>Escreve o email <code>${esc(DEMO_EMAIL)}</code>, a palavra-passe <code>demo123</code> e carrega em Entrar.</p>`; }
-$('codigo').addEventListener('input', () => { const em = $('codigo').value.includes('@'); $('codigo').classList.toggle('email', em); $('lPass').hidden = !em; });
+$('codigo').addEventListener('input', () => { const v = $('codigo').value.trim(), em = v.includes('@'); $('codigo').classList.toggle('email', em); $('lBtn').firstChild.textContent = (em || !v) ? 'Receber link de entrada ' : 'Entrar com o código '; });
 async function entrarDono(email, pass) {
   if (A.DEMO && (email.toLowerCase() !== DEMO_EMAIL || pass !== 'demo123')) { $('lErro').textContent = `Na demonstração usa ${DEMO_EMAIL} e demo123.`; return; }
   try { await A.iniciar(true); await A.auth.signInWithEmailAndPassword(email, pass); } catch (e) { $('lErro').textContent = 'Email ou palavra-passe errados.'; return; }
@@ -265,20 +267,48 @@ const GUARDA = 'momento-codigo-' + M.id;
 async function entrar(c, silencioso) {
   c = A.limparCodigo(c); if (c.length < 6) { if (!silencioso) $('lErro').textContent = 'O código tem pelo menos 6 letras e números.'; return; }
   try {
-    await A.iniciar(); const s = await A.db.ref('projetos/' + c + '/info').once('value');
+    await A.iniciar(!A.DEMO); const s = await A.db.ref('projetos/' + c + '/info').once('value');
     if (!s.exists()) { if (!silencioso) $('lErro').textContent = 'Não encontrei esse código. Confirma as letras ou pede-me outro.'; try { localStorage.removeItem(GUARDA); } catch (e) { } return; }
-  } catch (e) { if (!silencioso) $('lErro').textContent = 'Não encontrei esse código. Confirma as letras ou pede-me outro.'; return; }
+  } catch (e) { if (!silencioso) $('lErro').textContent = /permission/i.test((e && (e.code || e.message)) || '') ? 'Esta área é privada. Entra com o teu email ou com Google.' : 'Não encontrei esse código. Confirma as letras ou pede-me outro.'; return; }
   COD = c; try { localStorage.setItem(GUARDA, c); } catch (e) { }
   history.replaceState(null, '', location.pathname);
   $('login').hidden = true; $('app').hidden = false; $('sair').hidden = false;
   ref = A.db.ref('projetos/' + c); ref.on('value', s => { P = s.val(); if (!P) return sair(); desenhar(); });
 }
-$('fLogin').addEventListener('submit', e => { e.preventDefault(); $('lErro').textContent = ''; const v = $('codigo').value.trim();
-  if (v.includes('@')) { if (!$('lPass').value) { $('lPass').hidden = false; $('lPass').focus(); return $('lErro').textContent = 'Escreve a tua palavra-passe.'; } return entrarDono(v, $('lPass').value); }
-  entrar(v); });
+$('fLogin').addEventListener('submit', async e => { e.preventDefault(); $('lErro').textContent = ''; const v = $('codigo').value.trim();
+  if (!v) return $('lErro').textContent = 'Escreve o teu email.';
+  if (!v.includes('@')) return entrar(v);
+  if (A.DEMO) return $('lErro').textContent = 'Na demonstração entra com o código DEMOANAPEDRO.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return $('lErro').textContent = 'Este email não parece certo.';
+  const b = $('lBtn'); b.disabled = true;
+  try { await A.iniciar(true); await A.auth.sendSignInLinkToEmail(v, { url: location.origin + location.pathname, handleCodeInApp: true }); try { localStorage.setItem('email-entrada', v); } catch (x) { }
+    aviso('Link enviado.'); $('lTxt').textContent = `Enviei um link para ${v}. Abre o email neste aparelho e carrega no link para entrares. Se não o vires, procura no spam.`; }
+  catch (x) { $('lErro').textContent = 'Não consegui enviar o link. Confirma o email e tenta outra vez.'; }
+  b.disabled = false; });
+$('lGoogle').onclick = async () => { $('lErro').textContent = ''; if (A.DEMO) return $('lErro').textContent = 'Na demonstração entra com o código DEMOANAPEDRO.';
+  try { await A.iniciar(true); await A.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (x) { if (x && x.code !== 'auth/popup-closed-by-user') $('lErro').textContent = 'Não foi possível entrar com Google.'; } };
+async function porEmail(u) {
+  if (COD || !u || !u.email) return;
+  let codes = [];
+  try { const s = await A.db.ref('clientes/' + A.chaveEmail(u.email)).once('value'); codes = Object.keys(s.val() || {}); } catch (x) { }
+  if (!codes.length) { if (location.pathname.endsWith('cliente.html')) $('lErro').textContent = `O email ${u.email} ainda não tem nenhuma área de cliente. Confirma com ${M.donoNome || 'o dono do site'} que email ficou registado.`; return; }
+  if (codes.length === 1) return entrar(codes[0]);
+  const infos = await Promise.all(codes.map(c => A.db.ref('projetos/' + c + '/info').once('value').then(s => ({ c, i: s.val() || {} })).catch(() => ({ c, i: {} }))));
+  $('lEscolha').hidden = false; $('lEscolha').innerHTML = '<p class="s">Tens mais do que uma área. Escolhe:</p>' + infos.map(x => `<button type="button" class="btn btn-linha btn-pq" data-cod="${esc(x.c)}">${esc(x.i.nome || x.c)}${x.i.data ? ' · ' + esc(A.dataLonga(x.i.data)) : ''}</button>`).join(' ');
+  $('lEscolha').querySelectorAll('[data-cod]').forEach(b => b.onclick = () => entrar(b.dataset.cod));
+}
+(async () => { if (A.DEMO) return; try { await A.iniciar(true); } catch (x) { return; }
+  if (A.auth.isSignInWithEmailLink(location.href)) {
+    let em = null; try { em = localStorage.getItem('email-entrada'); } catch (x) { }
+    if (!em) em = prompt('Para confirmar, escreve o email onde recebeste o link:');
+    if (em) { try { await A.auth.signInWithEmailLink(em, location.href); try { localStorage.removeItem('email-entrada'); } catch (x) { } } catch (x) { $('lErro').textContent = 'Este link já não é válido. Pede um novo.'; } }
+    history.replaceState(null, '', location.pathname);
+  }
+  A.auth.onAuthStateChanged(u => { if (u) porEmail(u); });
+})();
 $('dCli').onclick = () => entrar('DEMOANAPEDRO');
 $('dDono').onclick = () => entrarDono(DEMO_EMAIL, 'demo123');
-function sair() { if (ref) ref.off(); ref = null; COD = null; P = null; try { localStorage.removeItem(GUARDA); } catch (e) { } $('app').hidden = true; $('login').hidden = false; $('sair').hidden = true; $('codigo').value = ''; $('codigo').classList.remove('email'); $('lPass').hidden = true; }
+function sair() { if (ref) ref.off(); ref = null; COD = null; P = null; if (!A.DEMO && A.auth) A.auth.signOut().catch(() => { }); try { localStorage.removeItem(GUARDA); } catch (e) { } $('app').hidden = true; $('login').hidden = false; $('sair').hidden = true; $('codigo').value = ''; $('codigo').classList.remove('email'); $('lPass').hidden = true; $('lEscolha').hidden = true; }
 $('sair').onclick = sair;
 const q = new URLSearchParams(location.search).get('c'); let guardado = null; try { guardado = localStorage.getItem(GUARDA); } catch (e) { }
 if (q) entrar(q); else if (guardado) entrar(guardado, true);

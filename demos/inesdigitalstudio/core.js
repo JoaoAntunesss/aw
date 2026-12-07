@@ -117,5 +117,7 @@
     return { admins: { demo: true }, pedidos, projetos };
   }
 
-  window.APP = { M, DEMO, esc, enfase, tpl, telInt, telFmt, dataLonga, dataCurta, hora, ha, diasAte, tamanho, gerarCodigo, limparCodigo, linkCliente, aplicarTema, logoHtml, iniciar, agora, get db() { return _db; }, get auth() { return _auth; } };
+  const emailsDe = s => String(s || '').split(/[,;\s]+/).map(x => x.trim().toLowerCase()).filter(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+  const chaveEmail = e => String(e || '').trim().toLowerCase().replace(/\./g, ',');
+  window.APP = { M, DEMO, emailsDe, chaveEmail, esc, enfase, tpl, telInt, telFmt, dataLonga, dataCurta, hora, ha, diasAte, tamanho, gerarCodigo, limparCodigo, linkCliente, aplicarTema, logoHtml, iniciar, agora, get db() { return _db; }, get auth() { return _auth; } };
 })();
