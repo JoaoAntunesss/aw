@@ -105,7 +105,7 @@ body{background:var(--fundo2)}
     <div class="seg"><button id="sProj" aria-pressed="true">Projetos <span class="bolinha" id="nProj" hidden></span></button><button id="sPed" aria-pressed="false">Pedidos <span class="bolinha" id="nPed" hidden></span></button></div>
     <input class="inp procura" id="procura" placeholder="Procurar por nome" aria-label="Procurar">
     <div class="lista" id="lista"></div>
-    <div class="lado-fim"><button class="btn btn-escuro btn-pq" id="novo">+ Novo projeto</button><a class="btn btn-linha btn-pq" href="cliente.html" target="_blank">Ver área de cliente</a></div>
+    <div class="lado-fim"><button class="btn btn-escuro btn-pq" id="novo">+ Novo projeto</button><a class="btn btn-linha btn-pq" href="cliente.html" target="_blank">Ver área de cliente</a><a class="btn btn-linha btn-pq" id="ajudaAW" target="_blank" rel="noopener" hidden>Ajuda e suporte</a></div>
   </aside>
   <main class="main"><div class="dentro" id="dentro"></div></main>
 </div>
@@ -251,6 +251,8 @@ function formInfo(I, novo, onde) {
     if (novo) criarProjeto(o); else A.db.ref(`projetos/${sel}/info`).update(o).then(() => acessos(sel, o.email)).then(() => aviso('Guardado.')); };
   if ($('apP')) $('apP').onclick = async () => { if (!confirm(`Apagar o projeto de ${I.nome}? O cliente perde o acesso e as mensagens e ficheiros são apagados.`)) return; const c = sel; sel = null; await acessos(c, ''); await A.db.ref('acessos/' + c).remove(); await A.db.ref('anexos/' + c).remove(); await A.db.ref('projetos/' + c).remove(); vazio(); aviso('Projeto apagado.'); };
 }
+
+{ const s = (window.MARCA || {}).suporteUrl, b = document.getElementById('ajudaAW'); if (s && b) { b.href = s; b.hidden = false; } }
 </script>
 </body>
 </html>
