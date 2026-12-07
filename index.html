@@ -36,6 +36,15 @@
 .prox{margin:.2rem 0 .9rem;padding:.7rem .9rem;border-radius:12px;background:var(--sunk,rgba(127,127,127,.1));border-left:3px solid var(--brand,#2547F5);font-size:.95rem}
 details.orcEdit{margin-top:.8rem;border:1px solid var(--line);border-radius:12px;padding:.2rem .9rem .6rem}
 details.orcEdit>summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+.pv2 .client{font-size:.92rem;color:var(--muted);line-height:1.5}
+.etapas{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.2rem 0 .9rem}
+.etapas>span{font-size:.85rem;margin-right:.2rem}
+.etapas button{all:unset;cursor:pointer;font-size:.85rem;padding:.42rem .75rem;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.etapas button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+.etapas button:focus-visible{outline:2px solid var(--brand,#2547F5);outline-offset:2px}
+.etapas button:disabled{opacity:.5}
+.pv-sec{margin:.4rem 0 .6rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px}
+details.orcEdit>summary .muted{font-weight:400;font-size:.85rem;margin-left:.4rem}
 </style>
 <script>try{const t=localStorage.getItem("aw-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script>/* Estatísticas sem cookies (Cloudflare Web Analytics). Cola aqui o token para ativar; vazio = desligado. */
@@ -2472,17 +2481,22 @@ function bindProjeto(a,list){
   a.querySelectorAll("[data-dcheck]").forEach(b=>b.addEventListener("click",async()=>{ const p=byId(b.dataset.dcheck), out=a.querySelector(`[data-dres="${p.id}"]`); out.textContent="A verificar…";
     try{ const r=await verificarDominio(b.dataset.dom,(p.dominio||{}).registos); out.textContent=r.txt; out.className=r.ok?"ok":"muted"; }catch(e){ out.textContent="Não consegui verificar agora. Tenta daqui a pouco."; } }));
 }
+const ETAPAS=[["recebido","Por responder"],["proposta","Proposta enviada"],["aceite","Aceite"],["a-fazer","A fazer o site"],["revisao","Em revisão"],["publicado","Publicado"],["recusado","Recusado"]];
+let gCli=null;
+const montDe=p=>Number((p.orcamento||{}).valor??p.respostas?.budgetMontagem??0)||0;
+const pagoOK=p=>!!(p.pagamento||{}).montagemPaga||montDe(p)===0;
+function etapaDe(p){ if(p.estado==="recusado") return "recusado"; if(p.estado==="orcamento-enviado") return "proposta"; if(p.estado!=="aceite") return "recebido";
+  return {"a-fazer":"a-fazer",revisao:"revisao",publicado:"publicado"}[p.fase]||"aceite"; }
 function passosHTML(p,admin){
   const o=p.orcamento||{}, g=p.pagamento||{}, est=p.estado;
   if(est==="recusado") return `<div class="prox"><b>${admin?"Pedido recusado.":"Este pedido não avançou."}</b>${admin?"":" Podes fazer um novo ou falar connosco."}</div>`;
-  const mont=Number(o.valor??p.respostas?.budgetMontagem??0)||0;
-  const itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length;
+    const itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length;
   let i=1, txt="";
   if(est==="recebido"||est==="em-analise"){ i=1; txt=admin?"Responde ao pedido: aceita o valor do cliente ou envia outro valor.":"Estamos a ver o teu pedido. A nossa resposta aparece aqui."; }
   else if(est==="orcamento-enviado"){ i=1; txt=admin?"Proposta enviada. À espera que o cliente aceite.":"Enviámos-te uma proposta. Vê em baixo e carrega em Aceitar ou Recusar."; }
-  else if(mont>0&&!g.montagemPaga){ i=3; txt=admin?"Aceite. À espera do pagamento da montagem.":"Falta só pagar a montagem, em baixo, para começarmos."; }
+  else if(!pagoOK(p)){ i=3; txt=admin?"Aceite. À espera do pagamento da montagem.":"Falta só pagar a montagem, em baixo, para começarmos."; }
   else if(p.fase==="publicado"){ i=6; txt=admin?"Site publicado.":"O teu site está no ar!"; }
-  else if(feitos<itens.length&&(!p.fase||p.fase==="conteudos")){ i=4; txt=admin?`À espera dos conteúdos do cliente (${feitos} de ${itens.length}).`:`Agora envia-nos o que precisamos, em "O que precisamos de ti" (${feitos} de ${itens.length} feito).`; }
+  else if(!p.fase||p.fase==="conteudos"){ i=4; txt=admin?`À espera dos conteúdos do cliente (${feitos} de ${itens.length}).`:`Agora envia-nos o que precisamos, em "O que precisamos de ti" (${feitos} de ${itens.length} feito).`; }
   else { i=5; txt=admin?"Conteúdos recebidos: faz o site e muda a fase para Publicado.":"Estamos a fazer o teu site. Avisamos-te aqui quando estiver pronto."; }
   const P=["Pedido","Proposta","Aceite","Pagamento","Conteúdos","No ar"];
   return `<ol class="passos">${P.map((t,k)=>`<li class="${k<i?"ok":k===i?"agora":""}">${t}</li>`).join("")}</ol><div class="prox"><b>${admin?"Próximo passo":"O que falta"}:</b> ${txt}</div>`;
@@ -2546,16 +2560,14 @@ function adminProjHTML(p){
   const d=p.dominio||{}, dc=p.dominioCliente||{};
   const opcTxt={tenho:"Já tem domínio",comprar:"Vai comprar domínio",gratis:"Endereço grátis por agora"}[dc.opcao]||"Ainda não escolheu";
   return `<form class="orcForm projForm" data-proj="${p.id}">
-    <h4 class="full" style="margin:0">Projeto</h4>
-    <div class="full"><div class="list-head" style="margin:0"><b>O que o cliente já enviou (${itensDe(p).filter(it=>itemFeito(p,it)).length} de ${itensDe(p).length})</b><button class="btn small" type="button" data-json="${p.id}">Descarregar tudo (JSON)</button></div><ul class="chk" style="margin-top:.4rem">${itensDe(p).map(it=>itemHTML(p,it,false)).join("")}</ul></div>
-    <label class="f"><span>Fase</span><select name="fase">${FASES.map(([k,l])=>`<option value="${k}"${(p.fase||"conteudos")===k?" selected":""}>${l}</option>`).join("")}</select></label>
+    <input type="hidden" name="fase" value="${esc(p.fase||"conteudos")}">
     <label class="f"><span>Endereço do site publicado</span><input type="url" name="siteUrl" placeholder="https://" value="${esc(p.siteUrl||"")}"></label>
     <p class="full" style="margin:.3rem 0 0"><b>Domínio:</b> ${opcTxt}${dc.nome?`: <code>${esc(dc.nome)}</code>`:""}</p>
     <label class="f"><span>Estado do domínio</span><select name="domEstado">${Object.entries(DOM_EST).map(([k,l])=>`<option value="${k}"${(d.estado||"por-escolher")===k?" selected":""}>${l}</option>`).join("")}</select></label>
     <label class="f"><span>Renovação do domínio</span><input type="date" name="domRenovacao" value="${esc(d.renovacao||"")}"></label>
     <label class="f full"><span>Registos DNS para o cliente (um por linha: TIPO NOME VALOR)</span><textarea name="domRegistos" placeholder="A @ 199.36.158.100&#10;TXT @ hosting-site=…&#10;CNAME www onomedoteunegocio.pt">${esc(d.registos||"")}</textarea></label>
     <p class="err full" role="alert"></p>
-    <div class="ctas full"><button class="btn solid small" type="submit">Guardar projeto</button></div>
+    <div class="ctas full"><button class="btn solid small" type="submit">Guardar site e domínio</button></div>
   </form>`;
 }
 function renderAdmin(all){
@@ -2564,16 +2576,17 @@ function renderAdmin(all){
   a.innerHTML=`<div class="list-head"><h2>Pedidos recebidos</h2>
     <label class="f" style="margin:0"><span class="muted" style="font-weight:500">Mostrar</span><select id="filt"><option value="todos">Todos (${all.length})</option>
     ${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${adminFilter===k?" selected":""}>${v} (${all.filter(p=>p.estado===k).length})</option>`).join("")}</select></label></div>
-    ${list.length?list.map(p=>{const o=p.orcamento||{};return `<article class="pedido">
-      <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ESTADOS[p.estado]||esc(p.estado)}</span></div>
-      <p class="client">${esc(p.nome)}, ${esc(p.email)}${p.telefone?`, ${esc(p.telefone)}`:""}. Contacto preferido: ${esc(p.respostas?.contacto||"Email")}. Pedido de ${fmtDate(p.criadoEm)}.</p>
-      ${passosHTML(p,true)}${p.estado==="aceite"?`<p><button class="btn solid small" type="button" data-cli="${p.id}">Criar ficha de cliente</button> <span class="muted">Se ainda não criaste.</span></p>`:""}
-      <p><strong>Proposta do cliente:</strong> montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}
-      <details><summary>Respostas do cliente</summary>${answersHTML(p)}</details>
-      ${orcHTML(p,false)}
-      <details class="orcEdit"${p.estado==="recebido"||p.estado==="em-analise"?" open":""}><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Alterar valores, estado ou pagamentos"}</summary>
+    ${list.length?list.map(p=>{const o=p.orcamento||{}, et=etapaDe(p), itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length, temCli=(gCli||[]).some(c=>c.pedidoId===p.id||(c.email&&c.email===p.email));return `<article class="pedido pv2">
+      <div class="ph"><h3>${esc(p.respostas?.negocio||p.nome||"Pedido")}</h3><span class="estado e-${p.estado}">${ETAPAS.find(x=>x[0]===et)[1]}</span></div>
+      <p class="client">${esc(p.nome)} · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.telefone?` · <a href="tel:${esc(String(p.telefone).replace(/\s/g,""))}">${esc(p.telefone)}</a>`:""} · prefere ${esc(p.respostas?.contacto||"email")} · ${esc(tplOf(p.template).nome)} · ${fmtDate(p.criadoEm)}</p>
+      ${passosHTML(p,true)}
+      <div class="etapas" role="group" aria-label="Mudar a fase do pedido"><span class="muted">Fase:</span>${ETAPAS.map(([k,l])=>`<button type="button" class="${k===et?"on":""}" data-etapa="${k}" data-id="${p.id}"${k===et?' aria-pressed="true"':""}>${l}</button>`).join("")}</div>
+      ${p.estado==="aceite"&&!temCli?`<p><button class="btn solid small" type="button" data-cli="${p.id}">Criar ficha de cliente</button></p>`:""}
+      ${p.estado==="aceite"?`<section class="pv-sec"><div class="list-head" style="margin:0"><h4 style="margin:0">O que o cliente enviou <span class="muted">${feitos} de ${itens.length}</span></h4><button class="btn small" type="button" data-json="${p.id}">Descarregar tudo</button></div><ul class="chk">${itens.map(it=>itemHTML(p,it,false)).join("")}</ul></section>`:""}
+      <details class="orcEdit"${p.estado==="recebido"||p.estado==="em-analise"?" open":""}><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Valores e pagamento"} <span class="muted">${o.valor!==undefined&&o.valor!==null?`combinado: ${eur(o.valor)} + ${eur(o.mensal||0)}/mês`:`proposta do cliente: ${eur(p.respostas?.budgetMontagem)} + ${eur(p.respostas?.budgetMensal||0)}/mês`}</span></summary>
+      ${o.mensagem?`<p class="muted">Última mensagem enviada: «${esc(o.mensagem)}»</p>`:""}
       <form class="orcForm" data-id="${p.id}">
-        <label class="f"><span>Estado</span><select name="estado">${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${p.estado===k?" selected":""}>${v}</option>`).join("")}</select></label>
+        <input type="hidden" name="estado" value="${esc(p.estado)}">
         <label class="f"><span>Montagem (€)</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??"")}"></label>
         <label class="f"><span>Manutenção por mês (€)</span><input type="number" name="mensal" min="0" step="1" value="${esc(o.mensal??"")}"></label>
         <label class="f full"><span>Prazo</span><input type="text" name="prazo" placeholder="Por exemplo: 2 semanas depois de recebermos os textos…" value="${esc(o.prazo??"")}"></label>
@@ -2586,8 +2599,18 @@ function renderAdmin(all){
         <p class="err full" role="alert"></p>
         <p class="muted full">Aceitar: o cliente fica com o valor que propôs. Enviar outro valor: o cliente recebe a tua proposta e aceita ou recusa na área dele. Guardar: só muda os dados, sem avisar.</p>
         <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar o valor do cliente</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button><button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
-      </form></details>${p.estado==="aceite"?adminProjHTML(p):""}</article>`;}).join(""):`<p class="empty">Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.</p>`}`;
+      </form></details>
+      ${p.estado==="aceite"?`<details class="orcEdit"><summary>Site e domínio <span class="muted">${p.siteUrl?esc(p.siteUrl.replace(/^https?:\/\//,"")):"sem endereço"}</span></summary>${adminProjHTML(p)}</details>`:""}
+      <details class="orcEdit"><summary>Respostas do pedido</summary>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details>
+    </article>`;}).join(""):`<p class="empty">Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.</p>`}`;
   $("filt").addEventListener("change",e=>{adminFilter=e.target.value;renderAdmin(all);});
+  a.querySelectorAll("[data-etapa]").forEach(b=>b.addEventListener("click",async()=>{
+    const p=all.find(x=>x.id===b.dataset.id), k=b.dataset.etapa; if(!p||b.classList.contains("on")) return;
+    if(k==="proposta"&&!(p.orcamento&&p.orcamento.valor!==undefined&&p.orcamento.valor!==null)){ const d=b.closest("article").querySelector("details.orcEdit"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); alert("Escreve primeiro o valor em \"Responder ao pedido\" e carrega em \"Enviar outro valor\"."); return; }
+    const patch={recebido:{estado:"recebido"},proposta:{estado:"orcamento-enviado"},aceite:{estado:"aceite",fase:"conteudos"},"a-fazer":{estado:"aceite",fase:"a-fazer"},revisao:{estado:"aceite",fase:"revisao"},publicado:{estado:"aceite",fase:"publicado"},recusado:{estado:"recusado"}}[k];
+    b.closest(".etapas").querySelectorAll("button").forEach(x=>x.disabled=true);
+    try{ await store.updatePedido(p.id,patch); renderApp(); }catch(ex){ alert(errMsg(ex)); b.closest(".etapas").querySelectorAll("button").forEach(x=>x.disabled=false); }
+  }));
   a.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",async e=>{ e.preventDefault(); try{ window.open(await store.ficheiroUrl(l.dataset.file),"_blank","noopener"); }catch(x){ alert(errMsg(x)); } }));
   a.querySelectorAll("[data-csv]").forEach(b=>b.addEventListener("click",async()=>{ const p=all.find(x=>x.id===b.dataset.id), it=itensDe(p).find(x=>x.k===b.dataset.csv), c=(p.conteudo||{})[it.k]||{};
     const tsv=[it.cols.join("\t"),...(c.linhas||[]).map(l=>it.cols.map((_,i)=>String(l["c"+i]||"").replace(/\s+/g," ")).join("\t"))].join("\n");
@@ -2635,6 +2658,7 @@ async function renderGestao(root){
   root.innerHTML=`<p class="muted">A carregar…</p>`;
   let P,S,C;
   try{ [P,S,C]=await Promise.all([store.allPedidos(),store.allSuporte(),store.allClientes().catch(()=>null)]); }
+  gCli=C||[];
   catch(e){ root.innerHTML=`<p class="err">${esc(errMsg(e))}</p>`; return; }
   const novos=P.filter(p=>p.estado==="recebido").length, andamento=P.filter(p=>p.estado==="em-analise"||p.estado==="orcamento-enviado").length;
   const sup=S.filter(p=>p.estado==="aberto").length, curso=S.filter(p=>p.estado==="em-curso").length;
@@ -2977,9 +3001,9 @@ function renderResumo(P,S,C){
   const A=P.filter(p=>p.estado==="aceite"), dDias=d=>d?Math.ceil((new Date(d)-agora)/DIA):null;
   const hoje=[
     {n:P.filter(p=>p.estado==="recebido").length,t:"orçamentos por responder",g:"pedidos",f:"recebido"},
-    {n:A.filter(p=>!(p.pagamento||{}).montagemPaga).length,t:"aceites à espera de pagamento",g:"pedidos",f:"aceite"},
-    {n:A.filter(p=>(p.pagamento||{}).montagemPaga&&(p.fase||"conteudos")==="conteudos"&&!conteudoCompleto(p)).length,t:"à espera de conteúdos do cliente",g:"pedidos",f:"aceite"},
-    {n:A.filter(p=>(p.pagamento||{}).montagemPaga&&(p.dominioCliente||{}).opcao!=="gratis"&&!DOM_OK(p.dominio)).length,t:"domínios por ligar",g:"pedidos",f:"aceite"},
+    {n:A.filter(p=>!pagoOK(p)).length,t:"aceites à espera de pagamento",g:"pedidos",f:"aceite"},
+    {n:A.filter(p=>pagoOK(p)&&(p.fase||"conteudos")==="conteudos"&&!conteudoCompleto(p)).length,t:"à espera de conteúdos do cliente",g:"pedidos",f:"aceite"},
+    {n:A.filter(p=>pagoOK(p)&&(p.dominioCliente||{}).opcao!=="gratis"&&!DOM_OK(p.dominio)).length,t:"domínios por ligar",g:"pedidos",f:"aceite"},
     {n:A.filter(p=>{const x=dDias((p.dominio||{}).renovacao);return x!==null&&x<=30;}).length,t:"domínios a renovar em 30 dias",g:"pedidos",f:"aceite"},
     {n:A.filter(p=>{const g=p.pagamento||{};return g.mensalFalhou||(g.mensalAtiva&&g.mensalCancelada);}).length,t:"manutenções canceladas ou com falha",g:"pedidos",f:"aceite"},
     {n:S.filter(x=>x.estado==="aberto").length,t:"pedidos de suporte por abrir",g:"suporte"}];
