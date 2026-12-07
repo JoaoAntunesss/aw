@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; upgrade-insecure-requests https://firestore.googleapis.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Onyx · o teu dinheiro, em privado</title>
+<meta name="description" content="Onyx: faturas, contas, subscrições, créditos e orçamento num só sítio. Lê o código QR das faturas, avisa antes de pagar e guarda tudo no teu telemóvel. Grátis.">
+<link rel="canonical" href="https://awdigital.pt/onyx/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230a0a0a'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23c9a96a' stroke-width='2'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Onyx · o teu dinheiro, em privado">
+<meta property="og:description" content="Faturas, contas, orçamento e créditos num só sítio, com o estilo de um cartão preto. Grátis.">
+<meta property="og:url" content="https://awdigital.pt/onyx/">
+<meta property="og:image" content="https://awdigital.pt/onyx/img/home.webp">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+@font-face{font-family:"Bricolage";src:url(../fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --night:#0a0a0a;--panel:#121212;--panel2:#171717;--line:rgba(255,255,255,.09);
+  --ink:#efe9dd;--muted:#9a9384;--blue:#c9a96a;--cyan:#e9d3a1;--deep:#8f7140;
+  --grad:linear-gradient(110deg,#e9d3a1,#c9a96a 45%,#8f7140 80%,#d9bf86);
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--night);color:var(--ink);font:400 1.06rem/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:72rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Bricolage,Figtree,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.02;text-wrap:balance;margin:0}
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glow i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.42}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:18px;position:relative;z-index:2}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.3rem Bricolage,sans-serif;letter-spacing:-.03em}
+.mark svg{width:30px;height:30px}
+.top nav{display:flex;gap:22px;font-size:.95rem;color:var(--muted)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav{display:none}}
+.hero{position:relative;padding-block:clamp(1.5rem,5vw,4rem) clamp(3rem,7vw,6rem)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.7rem,7vw,5.2rem);font-weight:800}
+.hero h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.lede{font-size:clamp(1.1rem,2vw,1.3rem);color:#d6cfc1;max-width:34rem;margin:1.2rem 0 1.8rem}
+.dl{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:16px;text-decoration:none;font-weight:700;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.btn svg{width:26px;height:26px;flex:none}
+.btn small{display:block;font-weight:500;font-size:.8rem;color:var(--muted);line-height:1.2}
+.btn b{display:block;line-height:1.2}
+.btn.main{background:var(--grad);color:#17120a;box-shadow:0 18px 50px rgba(201,169,106,.25)}
+.btn.main small{color:rgba(23,18,10,.72)}
+.also{margin-top:1rem;font-size:.95rem;color:var(--muted)}
+.also a{color:var(--ink)}
+.dlc{margin:0 0 .4rem;color:#e7e0d2;font-weight:600}
+.trial{display:inline-flex;gap:8px;align-items:center;margin-bottom:1.2rem;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem;color:#e2dbcd}
+.trial i{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 12px #3ee08f}
+.shots{position:relative;min-height:30rem}
+.phone{position:absolute;right:4%;top:0;width:min(56%,300px);aspect-ratio:9/20;border-radius:38px;padding:9px;background:#0c0c0c;box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.7),0 0 120px rgba(53,192,240,.2)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:30px}
+.land{position:absolute;left:0;bottom:0;width:min(72%,330px);aspect-ratio:9/20;border-radius:34px;padding:8px;background:#0c0c0c;box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.75)}
+.land img{width:100%;height:100%;object-fit:cover;border-radius:28px}
+@media (max-width:880px){.shots{min-height:0;aspect-ratio:1/1.1;max-width:30rem;margin:0 auto;width:100%}}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+.kicker{color:var(--muted);font-size:1rem;margin:0 0 .6rem}
+.sec-h{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;max-width:40rem}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;margin-top:clamp(2.5rem,6vw,4.5rem)}
+.feat:nth-of-type(even) .media{order:2}
+@media (max-width:820px){.feat{grid-template-columns:1fr}.feat:nth-of-type(even) .media{order:0}}
+.feat h3{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;margin-bottom:.7rem}
+.feat p{color:#c9c1b2;margin:0 0 .9rem;max-width:32rem}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#e2dbcd}
+.feat li{display:flex;gap:10px;align-items:baseline}
+.feat li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--grad);transform:translateY(-2px)}
+.media{min-width:0}
+.media .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frame{border-radius:20px;overflow:hidden;background:#0c0c0c;box-shadow:0 0 0 1.5px rgba(255,255,255,.1),0 30px 70px rgba(0,0,0,.55)}
+.frame.tall{border-radius:28px;padding:7px}
+.frame.tall img{border-radius:22px;width:100%;height:auto}
+.price{background:linear-gradient(180deg,transparent,rgba(201,169,106,.04) 30%,rgba(201,169,106,.06));border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2.2rem}
+@media (max-width:820px){.plans{grid-template-columns:1fr}}
+.plan{border-radius:24px;padding:26px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line)}
+.plan.best{border:2px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--grad) border-box}
+.plan h3{font-size:1.15rem;font-weight:700;color:#e2dbcd}
+.plan .amt{font:800 3.2rem/1 Bricolage,sans-serif;letter-spacing:-.04em;margin:.9rem 0 .2rem}
+.plan .amt small{font:500 1rem Figtree,sans-serif;color:var(--muted);letter-spacing:0}
+.plan p{color:var(--muted);margin:.3rem 0 0;font-size:.95rem}
+.rules{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:1.6rem;color:#c9c1b2;font-size:.97rem}
+.steps{display:grid;grid-template-columns:1fr;max-width:34rem;gap:16px;margin-top:2.2rem}
+.step{border-radius:24px;padding:26px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line)}
+.step ol{margin:1rem 0 1.2rem;padding-left:1.2rem;display:grid;gap:8px;color:#c9c1b2}
+.step .btn{width:100%;justify-content:center}
+.faq{max-width:46rem}
+details{border-bottom:1px solid var(--line);padding-block:4px}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:700;font-size:1.1rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:12px;font:400 1.8rem/1 Figtree,sans-serif;color:var(--muted);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:#c9c1b2}
+footer{padding-block:2.5rem 3rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none;color:#e2dbcd}
+.mark .o{width:30px;height:30px;border-radius:8px;background:#0a0a0a;box-shadow:inset 0 0 0 1px rgba(201,169,106,.35);display:grid;place-items:center}
+.mark .o i{width:14px;height:14px;border-radius:50%;border:2.5px solid #c9a96a}
+.mark b{letter-spacing:.32em;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blackcard{margin-top:1.6rem;max-width:24rem;aspect-ratio:1.586;border-radius:20px;position:relative;padding:22px 24px;border:1px solid rgba(201,169,106,.35);
+ background:radial-gradient(140% 120% at 0% 0%,rgba(255,255,255,.08),transparent 45%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.05) 46%,transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px),linear-gradient(160deg,#1e1e1e,#0b0b0b 55%,#161616);
+ box-shadow:0 40px 80px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:space-between}
+.blackcard small{color:#a39b8c;font-size:.8rem;letter-spacing:.04em}
+.blackcard .v{font:600 2rem/1 Bricolage,sans-serif;color:#f6f1e6;margin-top:6px}
+.blackcard .chip{position:absolute;right:24px;top:22px;width:44px;height:34px;border-radius:7px;background:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.22) 31% 33%,transparent 34% 66%,rgba(0,0,0,.22) 67% 69%,transparent 70%),linear-gradient(0deg,transparent 45%,rgba(0,0,0,.22) 46% 54%,transparent 55%),var(--grad)}
+.blackcard .row{display:flex;justify-content:space-between;align-items:flex-end;color:#a39b8c;font-size:.85rem;letter-spacing:.18em}
+.blackcard .row b{font:600 .85rem Bricolage,sans-serif;letter-spacing:.45em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:880px){.blackcard{display:none}}
+.plans.two{grid-template-columns:repeat(2,1fr);max-width:46rem}@media (max-width:820px){.plans.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="glow" aria-hidden="true"><i style="width:620px;height:620px;background:#3a2f1c;left:-240px;top:-240px"></i><i style="width:520px;height:520px;background:#1c1a16;right:-200px;top:120px"></i></div>
+  <div class="wrap top">
+    <a class="mark" href="./"><span class="o" aria-hidden="true"><i></i></span><b>ONYX</b></a>
+    <nav aria-label="Secções"><a href="#funcoes">Funções</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a><a href="#instalar">Instalar</a></nav>
+  </div>
+  <div class="wrap">
+    <div>
+      <p class="trial"><i></i>Grátis · sem conta · sem anúncios</p>
+      <h1>O teu dinheiro, <span>em privado.</span></h1>
+      <p class="lede">Faturas, contas da casa, subscrições, créditos e orçamento num só sítio. Tiras uma foto à fatura, o Onyx lê o código QR e avisa-te antes de teres de pagar. Tudo fica no teu telemóvel.</p>
+      <div class="dl">
+        <a class="btn main" href="https://github.com/JoaoAntunesss/ledgerly/releases/latest/download/Onyx.apk">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25z"/></svg>
+          <span><small>Android</small><b>Descarregar APK</b></span></a>
+        <a class="btn" href="https://joaoantunesss.github.io/ledgerly/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><small>iPhone e computador</small><b>Abrir no browser</b></span></a>
+      </div>
+      <p class="also dlc" id="dlc" hidden></p>
+      <div class="blackcard" aria-hidden="true"><span class="chip"></span><div><small>Sobra este mês</small><div class="v">1682,75 €</div></div><div class="row"><span>•••• 2026</span><b>ONYX</b></div></div>
+    </div>
+    <div class="shots" aria-hidden="true">
+      <div class="phone"><img src="img/home.webp" alt="" width="540" height="1168"></div>
+      <div class="land"><img src="img/docs.webp" alt="" width="540" height="1168"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="funcoes">
+  <div class="wrap">
+    <p class="kicker">O que faz</p>
+    <h2 class="sec-h">Sabes sempre quanto sobra até ao fim do mês.</h2>
+    <div class="feat">
+      <div class="media"><div class="pair">
+        <figure class="frame tall" style="margin:0"><img src="img/docs.webp" alt="Faturas e contas por pagar, com a referência Multibanco e o botão Já paguei" width="540" height="1168" loading="lazy"></figure>
+        <figure class="frame tall" style="margin:0"><img src="img/home.webp" alt="Resumo do mês em forma de cartão preto, com o que sobra e quanto podes gastar por dia" width="540" height="1168" loading="lazy"></figure>
+      </div></div>
+      <div>
+        <h3>Uma foto e a fatura está tratada</h3>
+        <p>Tiras uma foto ou escolhes o PDF. O código QR das faturas portuguesas é lido no próprio telemóvel: empresa, NIF, data, IVA e total. As que faltam pagar ficam à espera, com os dias que faltam.</p>
+        <ul><li>Referência Multibanco pronta a copiar</li><li>Já paguei, pagamentos parciais e débitos diretos</li><li>Faturas por setor do IRS e garantias dos produtos</li><li>Avisos antes do prazo, mesmo com a app fechada</li></ul>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="media"><div class="pair">
+        <figure class="frame tall" style="margin:0"><img src="img/budget.webp" alt="Orçamento do mês por categoria, com o que falta distribuir" width="540" height="1168" loading="lazy"></figure>
+        <figure class="frame tall" style="margin:0"><img src="img/loans.webp" alt="Créditos com o valor em dívida, a prestação e os juros que faltam pagar" width="540" height="1168" loading="lazy"></figure>
+      </div></div>
+      <div>
+        <h3>Orçamento e créditos sob controlo</h3>
+        <p>Dás uma função a cada euro do mês e vês o que já gastaste em cada categoria. Nos créditos, vês quanto deves, quando acabam e quanto poupas se meteres um pouco mais por mês.</p>
+        <ul><li>Orçamento por categoria, com o que sobra a passar para o mês seguinte</li><li>Bola de neve ou avalanche: o caminho mais rápido para ficares sem dívidas</li><li>Luz, água, gás e internet com a evolução dos preços</li><li>Subscrições, metas de poupança e despesas partilhadas</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="preco" class="price">
+  <div class="wrap">
+    <p class="kicker">Preço</p>
+    <h2 class="sec-h">Grátis. Sem anúncios e sem conta.</h2>
+    <div class="plans two">
+      <div class="plan best"><h3>Onyx</h3><div class="amt">0 €</div><p>Todas as funções. Os teus dados ficam no teu telemóvel e nunca são vendidos.</p></div>
+      <div class="plan"><h3>Partilhar com a família</h3><div class="amt">0 €</div><p>Opcional: entras com a conta Google e partilhas as contas da casa, cifradas no teu telemóvel antes de saírem.</p></div>
+    </div>
+    <div class="rules"><span>Bloqueio com PIN</span><span>Cópia de segurança quando quiseres</span><span>Português e inglês</span></div>
+  </div>
+</section>
+<section id="instalar">
+  <div class="wrap">
+    <p class="kicker">Instalar</p>
+    <h2 class="sec-h">Em menos de um minuto.</h2>
+    <div class="steps">
+      <div class="step">
+        <ol><li>Descarrega o APK no telemóvel Android.</li><li>Abre o ficheiro. Se o Android pedir, autoriza instalar apps desta origem.</li><li>Abre o Onyx e tira uma foto à primeira fatura.</li></ol>
+        <a class="btn main" href="https://github.com/JoaoAntunesss/ledgerly/releases/latest/download/Onyx.apk"><span><b>Descarregar APK</b></span></a>
+      </div>
+      <div class="step">
+        <ol><li>No iPhone, abre o Onyx no Safari.</li><li>Carrega em Partilhar e depois em Adicionar ao ecrã principal.</li><li>Fica com ícone próprio e funciona sem internet.</li></ol>
+        <a class="btn" href="https://joaoantunesss.github.io/ledgerly/" rel="noopener"><span><b>Abrir no browser</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="perguntas">
+  <div class="wrap faq">
+    <p class="kicker">Perguntas</p>
+    <h2 class="sec-h">Antes de instalares</h2>
+    <details><summary>Quanto custa?</summary><p>Nada. O Onyx é grátis, sem anúncios e sem conta.</p></details>
+    <details><summary>Onde ficam os meus dados?</summary><p>No teu telemóvel. Só saem se ligares a partilha com a família, e mesmo aí vão cifrados com o código da família antes de saírem.</p></details>
+    <details><summary>Como lê as faturas?</summary><p>O código QR das faturas portuguesas é lido no próprio telemóvel. Para o resto (tipo de conta, kWh, referência Multibanco) podes ligar a leitura por IA nas Definições.</p></details>
+    <details><summary>Funciona no iPhone?</summary><p>Sim, pelo browser: abre no Safari e adiciona ao ecrã principal. Fica como uma app e funciona sem internet.</p></details>
+    <details><summary>Como recebo as atualizações?</summary><p>Descarregas o APK outra vez: a versão nova instala-se por cima, sem perderes dados. No browser atualiza sozinho.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Onyx é feito pela <a href="../">AW</a></span>
+    <span><a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a></span>
+  </div>
+</footer>
+<script>
+/* Contador de downloads: conta so os cliques no botao de descarregar deste site (Firestore), e mostra sempre. */
+(() => {
+  const PROJ="aw-sites-e31c3", KEY="AIzaSyBERdxp6p3bx_ADEOeoBgx80A-r4pZcnco", APP="onyx";
+  const base="https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents";
+  const path=base+"/downloads/"+APP, name="projects/"+PROJ+"/databases/(default)/documents/downloads/"+APP;
+  const e=document.getElementById("dlc");
+  const show=n=>{e.textContent=n<1?"Ainda sem transferências pelo site":("Já descarregado "+n.toLocaleString("pt-PT")+(n===1?" vez":" vezes")+" pelo site");e.hidden=false;};
+  show(0);
+  fetch(path+"?key="+KEY,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{show(j&&j.fields&&j.fields.count?+j.fields.count.integerValue:0);}).catch(()=>{});
+  const body=JSON.stringify({writes:[{transform:{document:name,fieldTransforms:[{fieldPath:"count",increment:{integerValue:"1"}}]}}]});
+  const inc=()=>{try{
+    if(navigator.sendBeacon) navigator.sendBeacon(base+":commit?key="+KEY, new Blob([body],{type:"application/json"}));
+    else fetch(base+":commit?key="+KEY,{method:"POST",body:body,keepalive:true});
+  }catch(e){}};
+  document.querySelectorAll('a[href*="releases/latest/download"]').forEach(a=>a.addEventListener("click",inc));
+})();
+</script>
+</body>
+</html>
