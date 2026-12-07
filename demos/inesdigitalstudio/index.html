@@ -175,6 +175,7 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
   .topo .btn-escuro{display:none}
 }
 @media (prefers-reduced-motion:reduce){ .pilha,.cartao,.nota,.selo,.mock{transition:none} .h-in{opacity:1;transform:none} .faixa .corre,.selo svg{animation:none} }
+.serv li.pac{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}.serv li.pac span{display:flex;flex-direction:column;flex:1;text-align:left}.serv li.pac::before{display:none}.serv li.pac{padding-left:0}.serv li.pac small{opacity:.75;font-size:.85em}.serv li.pac em{font-style:normal;white-space:nowrap;font-weight:600}
 </style>
 </head>
 <body>
@@ -341,7 +342,7 @@ const fx = (M.faixa || []).map(t => `<span>${esc(t)}<b>✳</b></span>`).join('')
 const S = M.sobre;
 $('sFoto').src = S.foto; $('sFoto').alt = S.legenda; $('sLeg').textContent = S.legenda; $('sEtq').textContent = S.etiqueta; $('sTit').innerHTML = A.enfase(S.titulo);
 $('sDest').textContent = S.destaque; $('sTxt').innerHTML = S.texto.map(t => `<p class="t r3">${esc(t)}</p>`).join(''); $('sAss').textContent = S.assinatura;
-$('servGrid').innerHTML = M.servicos.map(s => `<article class="serv r3" data-incl="6"><span class="simb" aria-hidden="true">${esc(s.simbolo)}</span><span class="tipo">${esc(s.tipo)}</span><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p><ul>${(s.itens || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul><a class="ir" href="#orcamento" data-tipo="${esc(s.nome)}">Pedir orçamento →</a></article>`).join('');
+$('servGrid').innerHTML = M.servicos.map(s => `<article class="serv r3" data-incl="6"><span class="simb" aria-hidden="true">${esc(s.simbolo)}</span><span class="tipo">${esc(s.tipo)}</span><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p><ul>${(s.itens || []).map(i => Array.isArray(i) ? `<li class="pac"><span><b>${esc(i[0])}</b><small>${esc(i[1])}</small></span><em>${esc(i[2])}</em></li>` : `<li>${esc(i)}</li>`).join('')}</ul><a class="ir" href="#orcamento" data-tipo="${esc(s.nome)}">Pedir orçamento →</a></article>`).join('');
 $('passos').innerHTML = M.passos.map(p => `<li class="r3"><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('');
 if ((M.testemunhos || []).length) $('testGrid').innerHTML = M.testemunhos.map(t => `<blockquote class="r3">“${esc(t.texto)}”<cite>${esc(t.autor)}</cite></blockquote>`).join(''); else $('testemunhos').remove();
 $('oLead').textContent = `Conta-me a data, o local e a tua ideia. Respondo em menos de ${M.respostaEmHoras || 48} horas, com uma proposta à medida.`;

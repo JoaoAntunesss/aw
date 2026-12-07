@@ -6,7 +6,7 @@ window.MARCA = {
   donoNome: "Inês",
   slogan: "Social Media & Creative Studio",
   descricao: "Gestão de redes sociais, conteúdo para marcas, casamentos e eventos.",
-  site: "https://awdigital.pt/demos/inesdigitalstudio",   // quando o domínio estiver ativo: "https://inesdigitalstudio.pt"
+  site: "https://awdigital.pt/demos/inesdigitalstudio",
   logo: "img/logo.png",
   icone: "img/logo.png",
   cores: { fundo: "#F6F1EA", fundo2: "#ECE3D6", texto: "#2E2621", suave: "#7C6D61", destaque: "#C3A173", destaqueEscuro: "#5E4E43", linha: "#DCCFBD" },
@@ -35,9 +35,9 @@ window.MARCA = {
     assinatura: "Com carinho, Inês"
   },
   servicos: [
-    { simbolo: "✳", tipo: "Estratégia", nome: "Gestão de Redes Sociais", texto: "Planeamento e criação de conteúdos, publicações, stories e reels alinhados com a identidade da tua marca.", itens: ["Calendário de publicações", "Stories e reels", "Relatório mensal"] },
-    { simbolo: "✿", tipo: "Criação", nome: "Criação de Conteúdo para Marcas", texto: "Fotografia e vídeo com intenção, para comunicar a personalidade da tua marca de forma autêntica.", itens: ["Sessões de produto e espaço", "Vídeo curto", "Conteúdo pronto a publicar"] },
-    { simbolo: "♡", tipo: "Celebração", nome: "Casamentos e Eventos", texto: "Captação de momentos especiais e conteúdo pronto a partilhar, sem perder a emoção do instante.", itens: ["Fotografia e vídeo do dia", "Conteúdo para as redes", "Área de cliente com notas para o dia"] }
+    { simbolo: "♡", tipo: "Weddings", nome: "Casamentos", texto: "O vosso dia contado com emoção, em vídeo e conteúdo pronto a partilhar.", itens: [["The Moments", "2 horas de cobertura", "50 €"], ["The Story", "4 horas de cobertura", "100 €"], ["The Wedding Edit", "6 horas de cobertura", "180 €"], ["Cobertura personalizada", "Adaptada às necessidades dos noivos", "Sob consulta"]] },
+    { simbolo: "✿", tipo: "Brands", nome: "Conteúdo para marcas", texto: "Reels e conteúdos com intenção, para comunicar a personalidade da tua marca de forma autêntica.", itens: [["Single Reel", "Captação e edição de 1 reel", "20 €"], ["Brand Essentials", "Captação e edição de 4 reels", "60 €"], ["Brand Premium", "Criação de conteúdos personalizados", "Sob consulta"]] },
+    { simbolo: "✳", tipo: "Events", nome: "Eventos e bastidores", texto: "Batizados, aniversários, eventos de empresa e os bastidores que mostram o que acontece por trás.", itens: [["Events", "Adaptada às necessidades dos clientes", "Sob consulta"], ["Behind the Scenes", "Captação de bastidores profissionais", "Sob consulta"]] }
   ],
   portefolio: [
     { img: "img/portfolio-fotografia.jpg", categoria: "Casamentos", titulo: "Um dia para recordar" },
@@ -53,12 +53,12 @@ window.MARCA = {
     { titulo: "Recebes o conteúdo", texto: "As fotografias e vídeos chegam à tua área de cliente, com um guia para os descarregar." }
   ],
   testemunhos: [],
-  tiposEvento: ["Casamento", "Evento", "Conteúdo para marca", "Redes sociais", "Outro"],
+  tiposEvento: ["Casamento", "Conteúdo para marca", "Evento", "Bastidores", "Outro"],
   respostaEmHoras: 48,
   etapas: ["Proposta aceite", "Preparação", "O grande dia", "Seleção e edição", "Entrega"],
   boasVindas: "Olá {nome}! Bem-vindos à vossa área. Aqui podemos falar sobre tudo, deixar notas para o dia e partilhar ficheiros sem se perder nada.",
   ficheiroMaxMB: 3,
-  contactos: { email: "inescarneirorocha@gmail.com", telefone: "917801077", instagram: "inesdigitalstudio_", cidade: "" },
+  contactos: { email: "inescarneirorocha@gmail.com", telefone: "917801077", instagram: "inesdigitalstudio_", cidade: "Porto" },
   indicativo: "351",
   dominio: "inesdigitalstudio.pt",
   firebase: { apiKey: "AIzaSyCpZKh8NAD7ni3qSxsqBY4CD1ekW6TSFMA", authDomain: "ines-bacelo.firebaseapp.com", databaseURL: "https://ines-bacelo-default-rtdb.europe-west1.firebasedatabase.app", projectId: "ines-bacelo", appId: "1:229496335139:web:cb3a0c143de8289ea3ba96" },
