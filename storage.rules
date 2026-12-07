@@ -2,6 +2,14 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     // Ficheiros que o cliente envia para o site (logótipo, fotos, textos). Só ele e o admin os veem.
+    // Documentos que a AW envia ao cliente (manual, faturas, cartazes). O cliente só lê.
+    match /docs/{uid}/{pedido}/{ficheiro} {
+      allow read: if request.auth != null && (request.auth.uid == uid
+        || firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)));
+      allow create, delete: if request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+        && (request.resource == null || request.resource.size < 25 * 1024 * 1024);
+    }
     match /uploads/{uid}/{pedido}/{ficheiro} {
       allow read: if request.auth != null && (request.auth.uid == uid
         || firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)));

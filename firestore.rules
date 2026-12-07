@@ -47,6 +47,19 @@ service cloud.firestore {
       ));
     }
 
+    // mensagens e documentos entre a AW e o cliente, dentro de cada pedido
+    match /pedidos/{id}/mensagens/{m} {
+      function donoPedido() { return signedIn() && get(/databases/$(database)/documents/pedidos/$(id)).data.uid == request.auth.uid; }
+      allow read: if isAdmin() || donoPedido();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['de','texto','anexos','em'])
+        && txt(request.resource.data.texto, 4000)
+        && request.resource.data.anexos is list && request.resource.data.anexos.size() <= 10
+        && request.resource.data.em == request.time
+        && ((isAdmin() && request.resource.data.de == 'aw') || (donoPedido() && request.resource.data.de == 'cliente'));
+      allow update, delete: if isAdmin();
+    }
+
     match /suporte/{id} {
       allow create: if meu()
         && request.resource.data.keys().hasOnly(['uid','nome','email','telefone','site','tipo','descricao','estado','criadoEm','atualizadoEm'])

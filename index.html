@@ -44,6 +44,7 @@ details.orcEdit>summary{cursor:pointer;font-weight:600;padding:.6rem 0}
 .etapas button:focus-visible{outline:2px solid var(--brand,#2547F5);outline-offset:2px}
 .etapas button:disabled{opacity:.5}
 .pv-sec{margin:.4rem 0 .6rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px}
+.conv{display:grid;gap:.6rem;margin:.6rem 0}.conv .msg{max-width:85%;padding:.6rem .8rem;border-radius:12px;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.conv .msg.eu{justify-self:end;background:rgba(127,127,127,.14)}.conv .msg small{display:block;color:var(--muted);font-size:.78rem;margin-top:.3rem}.conv .anx{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}.conv .anx a{font-size:.85rem}.conv-form{display:grid;gap:.5rem}.conv-form textarea{min-height:5rem}.docs-lista{display:grid;gap:.3rem;margin:.4rem 0 .8rem;padding-left:1.1rem}
 details.orcEdit>summary .muted{font-weight:400;font-size:.85rem;margin-left:.4rem}
 </style>
 <script>try{const t=localStorage.getItem("aw-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -2062,6 +2063,8 @@ function demoStore(){
     async updatePedido(id,patch){ const p=mem.pedidos.find(x=>x.id===id); if(p){Object.assign(p,patch,{atualizadoEm:Date.now()}); save();} },
     async upload(){ throw new Error("No modo demonstração não dá para enviar ficheiros."); },
     async ficheiroUrl(){ return "#"; }, async eventos(){ return []; },
+    async mensagens(pid){ return ((mem.msgs||{})[pid]||[]).slice(); },
+    async enviarMensagem(pid,uidCli,de,texto,files){ if(files&&files.length) throw new Error("No modo demonstração não dá para enviar ficheiros."); mem.msgs=mem.msgs||{}; (mem.msgs[pid]=mem.msgs[pid]||[]).push({id:"m"+Date.now(),de,texto,anexos:[],em:Date.now()}); save(); },
     async createSuporte(d){ mem.suporte=mem.suporte||[]; mem.suporte.push({...d,id:"s"+Date.now(),estado:"aberto",criadoEm:Date.now(),atualizadoEm:Date.now()}); save(); },
     async mySuporte(){ const u=cur(); return (mem.suporte||[]).filter(p=>p.uid===u?.uid).sort(byDate); },
     async allSuporte(){ return [...(mem.suporte||[])].sort(byDate); },
@@ -2111,6 +2114,13 @@ async function firebaseStore(cfg){
       const f={item,nome:file.name.slice(0,120),path,tamanho:file.size,em:Date.now()};
       await F.updateDoc(F.doc(db,"pedidos",pedidoId),{ficheiros:F.arrayUnion(f),atualizadoEm:F.serverTimestamp()}); return f; },
     async ficheiroUrl(path){ const S=await import(base+"firebase-storage.js"); return S.getDownloadURL(S.ref(S.getStorage(app),path)); },
+    async mensagens(pid){ const q=F.query(F.collection(db,"pedidos",pid,"mensagens"),F.orderBy("em","asc"),F.limit(200)); return (await F.getDocs(q)).docs.map(s=>{const d=s.data(); return {id:s.id,...d,em:ms(d.em)};}); },
+    async enviarMensagem(pid,uidCli,de,texto,files){
+      const anexos=[];
+      if(files&&files.length){ const S=await import(base+"firebase-storage.js"); const st=S.getStorage(app);
+        for(const file of files){ const nome=file.name.replace(/[^\w.\-]+/g,"_").slice(-80), path=de==="aw"?`docs/${uidCli}/${pid}/${Date.now()}-${nome}`:`uploads/${auth.currentUser.uid}/${pid}/${Date.now()}-${nome}`;
+          await S.uploadBytes(S.ref(st,path),file,{contentType:file.type||"application/octet-stream"}); anexos.push({nome:file.name.slice(0,120),path,tamanho:file.size}); } }
+      await F.addDoc(F.collection(db,"pedidos",pid,"mensagens"),{de,texto:String(texto||"").slice(0,4000),anexos,em:F.serverTimestamp()}); },
     async eventos(){ try{ const q=F.query(F.collection(db,"eventos"),F.orderBy("criadoEm","desc"),F.limit(15)); return (await F.getDocs(q)).docs.map(norm); }catch(e){ return []; } },
     async cancelarManut(pedidoId){ const Fn=await import(base+"firebase-functions.js"); const fn=Fn.httpsCallable(Fn.getFunctions(app,"europe-west1"),"cancelarManutencao"); return (await fn({pedidoId})).data; },
     async pagConfirmar(sessionId){ const Fn=await import(base+"firebase-functions.js"); const fn=Fn.httpsCallable(Fn.getFunctions(app,"europe-west1"),"pagamentoConfirmar"); return (await fn({sessionId})).data; },
@@ -2438,6 +2448,41 @@ function domTratamosHTML(p,dc){
       <div class="ctas full"><button class="btn solid small" type="submit">Enviar dados</button></div>
     </form>`;
 }
+/* ---- Mensagens e documentos (cliente <-> AW), dentro de cada pedido ---- */
+function convHTML(p,admin){
+  return `<section class="pv-sec" data-conv="${esc(p.id)}" data-uid="${esc(p.uid||"")}">
+    <h4>${admin?"Mensagens e documentos para o cliente":"Mensagens e documentos"}</h4>
+    <div data-convdocs></div>
+    <div class="conv" data-convlist><p class="muted">A carregar…</p></div>
+    <form class="conv-form" data-convform>
+      <label class="f"><span>${admin?"Mensagem para o cliente":"Escreve-nos"}</span><textarea name="texto" maxlength="4000" placeholder="${admin?"Por exemplo: o teu site está pronto. Deixo-te aqui o manual.":"Escreve a tua mensagem"}"></textarea></label>
+      <label class="f"><span>Anexar ficheiros (opcional, até 25 MB cada)</span><input type="file" name="ficheiros" multiple></label>
+      <p class="muted" role="status" data-convmsg></p>
+      <div class="ctas"><button class="btn solid small" type="submit">Enviar</button></div>
+    </form></section>`;
+}
+async function montarConversas(root,admin){
+  const fmtHora=ms=>new Date(ms).toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  for(const s of root.querySelectorAll("[data-conv]")){
+    const pid=s.dataset.conv, uidCli=s.dataset.uid, lista=s.querySelector("[data-convlist]"), docs=s.querySelector("[data-convdocs]"), f=s.querySelector("[data-convform]"), st=s.querySelector("[data-convmsg]");
+    const eu=admin?"aw":"cliente";
+    const carregar=async()=>{
+      let ms=[]; try{ ms=await store.mensagens(pid); }catch(e){ lista.innerHTML=`<p class="err">${esc(errMsg(e))}</p>`; return; }
+      const anx=m=>(m.anexos||[]).length?`<span class="anx">${m.anexos.map(a=>`<a href="#" data-file="${esc(a.path)}">${esc(a.nome)}</a>`).join("")}</span>`:"";
+      lista.innerHTML=ms.length?ms.map(m=>`<div class="msg${m.de===eu?" eu":""}">${esc(m.texto)}${anx(m)}<small>${m.de==="aw"?"AW":"Cliente"} · ${fmtHora(m.em)}</small></div>`).join(""):`<p class="muted">${admin?"Ainda não há mensagens. Escreve ao cliente quando o site estiver pronto, com o manual em anexo.":"Ainda não há mensagens."}</p>`;
+      const dAW=ms.filter(m=>m.de==="aw").flatMap(m=>m.anexos||[]);
+      docs.innerHTML=dAW.length?`<p style="margin:.2rem 0"><b>Documentos da AW</b></p><ul class="docs-lista">${dAW.map(a=>`<li><a href="#" data-file="${esc(a.path)}">${esc(a.nome)}</a></li>`).join("")}</ul>`:"";
+      s.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",async e=>{ e.preventDefault(); try{ window.open(await store.ficheiroUrl(l.dataset.file),"_blank","noopener"); }catch(x){ alert(errMsg(x)); } }));
+    };
+    f.addEventListener("submit",async e=>{ e.preventDefault(); const texto=f.texto.value.trim(), files=[...f.ficheiros.files];
+      if(!texto&&!files.length){ st.textContent="Escreve uma mensagem ou junta um ficheiro."; return; }
+      if(files.some(x=>x.size>25*1048576)){ st.textContent="Há um ficheiro com mais de 25 MB."; return; }
+      const b=f.querySelector("button"); b.disabled=true; st.textContent=files.length?"A enviar os ficheiros…":"A enviar…";
+      try{ await store.enviarMensagem(pid,uidCli,eu,texto,files); f.reset(); st.textContent=admin?"Enviada. O cliente recebe um email com o aviso.":"Enviada. Respondemos em 1 dia útil."; await carregar(); }
+      catch(x){ st.textContent=errMsg(x); } b.disabled=false; });
+    carregar();
+  }
+}
 function projetoHTML(p){
   if(p.estado!=="aceite") return "";
   const g=p.pagamento||{}, d=p.dominio||{}, dc=p.dominioCliente||{};
@@ -2551,9 +2596,11 @@ function renderMine(list){
       ${orcHTML(p,true)}
       ${pagHTML(p)}
       ${projetoHTML(p)}
+      ${convHTML(p,false)}
       <details><summary>Ver as minhas respostas</summary>${answersHTML(p)}</details>
     </article>`).join(""):`<p class="empty">Ainda não fizeste nenhum pedido. Escolhe um modelo e conta-nos como é o teu negócio.</p>`);
   $("newReq").addEventListener("click",()=>{ pendingTpl=PANELS[current].t; renderApp(); });
+  montarConversas(a,false);
   a.querySelectorAll("[data-cancel]").forEach(b=>b.addEventListener("click",async()=>{
     if(!confirm("Cancelar a manutenção? Fica ativa até ao fim do mês que já pagaste e depois deixa de ser cobrada.")) return;
     b.disabled=true; b.textContent="A cancelar…";
@@ -2628,9 +2675,11 @@ function renderAdmin(all){
         <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar o valor do cliente</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button><button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
       </form></details>
       ${p.estado==="aceite"?`<details class="orcEdit"><summary>Site e domínio <span class="muted">${p.siteUrl?esc(p.siteUrl.replace(/^https?:\/\//,"")):"sem endereço"}</span></summary>${adminProjHTML(p)}</details>`:""}
+      <details class="orcEdit" data-convwrap><summary>Mensagens e documentos</summary>${convHTML(p,true)}</details>
       <details class="orcEdit"><summary>Respostas do pedido</summary>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details>
     </article>`;}).join(""):`<p class="empty">Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.</p>`}`;
   $("filt").addEventListener("change",e=>{adminFilter=e.target.value;renderAdmin(all);});
+  a.querySelectorAll("details[data-convwrap]").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open&&!d.dataset.ok){ d.dataset.ok="1"; montarConversas(d,true); } },{once:false}));
   a.querySelectorAll("[data-etapa]").forEach(b=>b.addEventListener("click",async()=>{
     const p=all.find(x=>x.id===b.dataset.id), k=b.dataset.etapa; if(!p||b.classList.contains("on")) return;
     if(k==="proposta"&&!(p.orcamento&&p.orcamento.valor!==undefined&&p.orcamento.valor!==null)){ const d=b.closest("article").querySelector("details.orcEdit"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); alert("Escreve primeiro o valor em \"Responder ao pedido\" e carrega em \"Enviar outro valor\"."); return; }

@@ -53,6 +53,21 @@ exports.respostaSuporte = onDocumentUpdated({ ...mailOpts, document: "suporte/{i
   await enviarEmail(d.email, "AW: respondi ao teu pedido de suporte", linhas, "Ver na minha conta");
 });
 
+/* ---- Mensagens dentro do pedido: cliente -> Telegram do João; AW -> email ao cliente ---- */
+exports.novaMensagem = onDocumentCreated({ secrets: [TG_TOKEN, TG_CHAT, MAIL_USER, MAIL_PASS], region: "europe-west1", document: "pedidos/{id}/mensagens/{m}" }, async (ev) => {
+  const m = ev.data?.data() || {};
+  const ps = await ev.data.ref.parent.parent.get(); const p = ps.data() || {}, r = p.respostas || {};
+  const anexos = (m.anexos || []).map((a) => a.nome).join(", ");
+  if (m.de === "cliente") {
+    await avisar(`AW: mensagem de ${cortar(p.nome, 40)} (${cortar(r.negocio, 60)})\n${cortar(m.texto, 600)}${anexos ? `\nAnexos: ${cortar(anexos, 200)}` : ""}\nhttps://awdigital.pt/#gestao`);
+  } else if (m.de === "aw") {
+    const ola = `Olá ${cortar(p.nome, 40) || ""}`.trim() + ",";
+    const linhas = [ola, `Tens uma mensagem nova da AW sobre o teu site${r.negocio ? ` (${cortar(r.negocio, 60)})` : ""}:`, cortar(m.texto, 1500)];
+    if (anexos) linhas.push(`Documentos em anexo na tua área de cliente: ${cortar(anexos, 300)}`);
+    await enviarEmail(p.email, "AW: tens uma mensagem nova", linhas, "Ver na minha conta");
+  }
+});
+
 exports.respostaOrcamento = onDocumentUpdated({ ...mailOpts, document: "pedidos/{id}" }, async (ev) => {
   const a = ev.data?.before?.data() || {}, d = ev.data?.after?.data() || {};
   if (d.estado === a.estado) return;
