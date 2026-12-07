@@ -58,7 +58,7 @@ window.MARCA = {
   etapas: ["Proposta aceite", "Preparação", "O grande dia", "Seleção e edição", "Entrega"],
   boasVindas: "Olá {nome}! Bem-vindos à vossa área. Aqui podemos falar sobre tudo, deixar notas para o dia e partilhar ficheiros sem se perder nada.",
   ficheiroMaxMB: 3,
-  contactos: { email: "ola@inesdigitalstudio.pt", telefone: "917801077", instagram: "inesdigitalstudio_", cidade: "" },
+  contactos: { email: "inescarneirorocha@gmail.com", telefone: "917801077", instagram: "inesdigitalstudio_", cidade: "" },
   indicativo: "351",
   dominio: "inesdigitalstudio.pt",
   firebase: { apiKey: "AIzaSyCpZKh8NAD7ni3qSxsqBY4CD1ekW6TSFMA", authDomain: "ines-bacelo.firebaseapp.com", databaseURL: "https://ines-bacelo-default-rtdb.europe-west1.firebasedatabase.app", projectId: "ines-bacelo", appId: "1:229496335139:web:cb3a0c143de8289ea3ba96" },
