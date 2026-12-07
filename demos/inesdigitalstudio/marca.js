@@ -61,7 +61,7 @@ window.MARCA = {
   contactos: { email: "ola@inesdigitalstudio.pt", telefone: "917801077", instagram: "inesdigitalstudio_", cidade: "" },
   indicativo: "351",
   dominio: "inesdigitalstudio.pt",
-  firebase: { apiKey: "__FIREBASE_API_KEY__", authDomain: "ines-bacelo.firebaseapp.com", databaseURL: "https://ines-bacelo-default-rtdb.europe-west1.firebasedatabase.app", projectId: "ines-bacelo", appId: "1:229496335139:web:cb3a0c143de8289ea3ba96" },
+  firebase: { apiKey: "AIzaSyCpZKh8NAD7ni3qSxsqBY4CD1ekW6TSFMA", authDomain: "ines-bacelo.firebaseapp.com", databaseURL: "https://ines-bacelo-default-rtdb.europe-west1.firebasedatabase.app", projectId: "ines-bacelo", appId: "1:229496335139:web:cb3a0c143de8289ea3ba96" },
   regiaoBD: "europe-west1",
   fuso: "Europe/Lisbon",
   suporteUrl: ""
