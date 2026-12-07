@@ -2499,7 +2499,7 @@ function passosHTML(p,admin){
   else if(!p.fase||p.fase==="conteudos"){ i=4; txt=admin?`À espera dos conteúdos do cliente (${feitos} de ${itens.length}).`:`Agora envia-nos o que precisamos, em "O que precisamos de ti" (${feitos} de ${itens.length} feito).`; }
   else { i=5; txt=admin?"Conteúdos recebidos: faz o site e muda a fase para Publicado.":"Estamos a fazer o teu site. Avisamos-te aqui quando estiver pronto."; }
   const P=["Pedido","Proposta","Aceite","Pagamento","Conteúdos","No ar"];
-  return `<ol class="passos">${P.map((t,k)=>`<li class="${k<i?"ok":k===i?"agora":""}">${t}</li>`).join("")}</ol><div class="prox"><b>${admin?"Próximo passo":"O que falta"}:</b> ${txt}</div>`;
+  return `${admin?"":`<ol class="passos">${P.map((t,k)=>`<li class="${k<i?"ok":k===i?"agora":""}">${t}</li>`).join("")}</ol>`}<div class="prox"><b>${admin?"Próximo passo":"O que falta"}:</b> ${txt}</div>`;
 }
 function orcHTML(p,canAnswer){
   const o=p.orcamento; if(!o) return "";
