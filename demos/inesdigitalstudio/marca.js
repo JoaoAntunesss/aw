@@ -2,10 +2,10 @@
 window.MARCA = {
   id: "inesdigitalstudio",
   nome: "Inês Digital Studio",
-  nomeCompleto: "Inês Digital Studio · Social Media & Creative Studio",
+  nomeCompleto: "Inês Digital Studio · Content Creation & Events",
   donoNome: "Inês",
-  slogan: "Social Media & Creative Studio",
-  descricao: "Gestão de redes sociais, conteúdo para marcas, casamentos e eventos.",
+  slogan: "Content Creation & Events",
+  descricao: "Casamentos, eventos e conteúdo para marcas, em vídeo e reels, no Porto.",
   site: "https://awdigital.pt/demos/inesdigitalstudio",
   logo: "img/logo.png",
   icone: "img/logo.png",
@@ -13,10 +13,10 @@ window.MARCA = {
   fontes: { titulo: "Cormorant Garamond", texto: "DM Sans" },
   fontesLocais: ["Cormorant Garamond", "DM Sans"],
   hero: {
-    etiqueta: "Social Media & Creative Studio",
+    etiqueta: "Content Creation & Events",
     titulo: "Conteúdo com intenção. *Memórias com emoção.*",
     subtitulo: "Ideias, imagens e histórias que aproximam marcas e pessoas, com um olhar atento ao que torna cada projeto especial.",
-    imagens: { principal: "img/inicio-fotografia.jpg", fundo: "img/portfolio-cerimonia.jpg", frente: "img/inicio-flores.jpg" },
+    imagens: { principal: "img/casamento-beijo.jpg", fundo: "img/casamento-jardim.jpg", frente: "img/evento-mesa.jpg" },
     nota: ["Estratégia com sensibilidade.", "Conteúdo feito para sentir."],
     selo: "FEITO COM INTENÇÃO E CARINHO · HISTÓRIAS QUE FICAM · "
   },
@@ -40,11 +40,14 @@ window.MARCA = {
     { simbolo: "✳", tipo: "Events", nome: "Eventos e bastidores", texto: "Batizados, aniversários, eventos de empresa e os bastidores que mostram o que acontece por trás.", itens: [["Events", "Adaptada às necessidades dos clientes", "Sob consulta"], ["Behind the Scenes", "Captação de bastidores profissionais", "Sob consulta"]] }
   ],
   portefolio: [
-    { img: "img/portfolio-fotografia.jpg", categoria: "Casamentos", titulo: "Um dia para recordar" },
-    { img: "img/portfolio-flores.jpg", categoria: "Marcas", titulo: "Flores com identidade" },
-    { img: "img/portfolio-mesa.jpg", categoria: "Eventos", titulo: "À volta da mesa" },
-    { img: "img/portfolio-cerimonia.jpg", categoria: "Casamentos", titulo: "Instantes felizes" },
-    { img: "img/inicio-flores.jpg", categoria: "Pormenores", titulo: "Pequenos detalhes" }
+    { img: "img/casamento-beijo.jpg", categoria: "Casamentos", titulo: "O primeiro beijo" },
+    { img: "img/marca-unhas.jpg", categoria: "Marcas", titulo: "Detalhe a detalhe" },
+    { img: "img/evento-mesa.jpg", categoria: "Eventos", titulo: "À volta da mesa" },
+    { img: "img/casamento-entrada.jpg", categoria: "Casamentos", titulo: "A caminho do altar" },
+    { img: "img/marca-unique-beauty.jpg", categoria: "Marcas", titulo: "Unique Beauty" },
+    { img: "img/evento-bolo.jpg", categoria: "Eventos", titulo: "Um batizado com carinho" },
+    { img: "img/casamento-jardim.jpg", categoria: "Casamentos", titulo: "Instantes felizes" },
+    { img: "img/marca-bastidores.jpg", categoria: "Bastidores", titulo: "Por trás das câmaras" }
   ],
   passos: [
     { titulo: "Pedes um orçamento", texto: "Contas-me a tua ideia, a data e o local. Respondo em menos de 48 horas." },
