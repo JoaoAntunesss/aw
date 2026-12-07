@@ -2657,8 +2657,7 @@ function renderAdmin(all){
 async function renderGestao(root){
   root.innerHTML=`<p class="muted">A carregar…</p>`;
   let P,S,C;
-  try{ [P,S,C]=await Promise.all([store.allPedidos(),store.allSuporte(),store.allClientes().catch(()=>null)]); }
-  gCli=C||[];
+  try{ [P,S,C]=await Promise.all([store.allPedidos(),store.allSuporte(),store.allClientes().catch(()=>null)]); gCli=C||[]; }
   catch(e){ root.innerHTML=`<p class="err">${esc(errMsg(e))}</p>`; return; }
   const novos=P.filter(p=>p.estado==="recebido").length, andamento=P.filter(p=>p.estado==="em-analise"||p.estado==="orcamento-enviado").length;
   const sup=S.filter(p=>p.estado==="aberto").length, curso=S.filter(p=>p.estado==="em-curso").length;
