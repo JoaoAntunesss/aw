@@ -1,0 +1,17 @@
+{
+  "name": "Julia Sofia Beauty Studio",
+  "short_name": "Julia Sofia Beauty Studio",
+  "description": "Julia Sofia Beauty Studio, no espaço Lurealce em Pinhal Novo: extensão de pestanas, sobrancelhas e unhas. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF4F6",
+  "theme_color": "#B23A6E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

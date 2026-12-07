@@ -1,0 +1,16 @@
+{
+  "name": "Painel Julia Sofia Beauty Studio",
+  "short_name": "Painel Julia Sofia Beauty Studio",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F3E6EB",
+  "theme_color": "#2A1E22",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
