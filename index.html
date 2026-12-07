@@ -1203,7 +1203,7 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
   <div id="pagBox"><p class="muted">A preparar o pagamento seguro…</p></div>
 </dialog>
 <a class="skip" href="#templates">Saltar para os templates</a>
-<a class="bf-strip" id="bfStrip" href="#planos" hidden>Promoção de fim de ano: o teu site por <b>50 €</b> em vez de 100 € e 3 meses de manutenção grátis, até 31 de dezembro. Código <code>BLACK50</code></a>
+<a class="bf-strip" id="bfStrip" href="#planos" hidden>Promoção de fim de ano: o teu site por <b>50 €</b> em vez de 100 € e 3 meses de manutenção grátis, até 31 de dezembro. Código <code>FIMDEANO</code></a>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#topo" aria-label="AW, início" translate="no">AW</a>
@@ -1313,7 +1313,7 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
     <div class="wrap">
       <div class="head-row">
         <h2 class="title">Como funciona</h2>
-        <p class="intro">Um preço igual para todos: 100 € para pôr o site no ar e 15 € por mês com tudo incluído. O primeiro mês é grátis.<span class="bf-only" hidden> Até 31 de dezembro, com o código BLACK50, a montagem fica a 50 € e são 3 meses de manutenção grátis.</span></p>
+        <p class="intro">Um preço igual para todos: 100 € para pôr o site no ar e 15 € por mês com tudo incluído. O primeiro mês é grátis.<span class="bf-only" hidden> Até 31 de dezembro, com o código FIMDEANO, a montagem fica a 50 € e são 3 meses de manutenção grátis.</span></p>
       </div>
       <ol class="timeline">
         <li><h3>Escolhes um modelo</h3><p>O que mais se aproxima do teu trabalho: restaurante, salão, fotografia e eventos, babysitter ou explicações.</p></li>
@@ -1572,7 +1572,7 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
         <h2 class="title">Preço</h2>
         <p class="intro">O mesmo para todos os modelos: restaurante, salão, fotografia e eventos, babysitter ou explicações. Sem fidelização: cancelas quando quiseres.</p>
       </div>
-      <div class="bf-box" id="bfBox" hidden><strong>Promoção de fim de ano: site por 50 € em vez de 100 € e 3 meses de manutenção grátis</strong>Para pedidos feitos até 31 de dezembro, inclusive, com o código <code>BLACK50</code>. Depois dos 3 meses, a manutenção é 15 €/mês.</div>
+      <div class="bf-box" id="bfBox" hidden><strong>Promoção de fim de ano: site por 50 € em vez de 100 € e 3 meses de manutenção grátis</strong>Para pedidos feitos até 31 de dezembro, inclusive, com o código <code>FIMDEANO</code>. Depois dos 3 meses, a manutenção é 15 €/mês.</div>
       <div class="plans">
         <article class="plan featured">
           <h3>O teu site</h3><p class="who">Tudo o que precisas para começar.</p>
@@ -1591,9 +1591,9 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
   </section>
 <script>
 /* Campanhas com código. Fora das datas o código deixa de valer e os avisos desaparecem. */
-var CUPOES = { BLACK50: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano" } };
+var CUPOES = { FIMDEANO: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano", srv: "BLACK50" }, BLACK50: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano" } };
 var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CUPOES[k]; return x && Date.now() <= Date.parse(x.ate) ? {codigo:k,...x} : null; };
-(function(){ const bf=cupaoValido("BLACK50"); if(!bf) return;
+(function(){ const bf=cupaoValido("FIMDEANO"); if(!bf) return;
   ["bfStrip","bfBox"].forEach(id=>{ const e=document.getElementById(id); if(e) e.hidden=false; });
   const bfOn=()=>document.querySelectorAll(".bf-only").forEach(e=>e.hidden=false); bfOn(); document.addEventListener("DOMContentLoaded",bfOn);
   const pm=document.getElementById("precoMont"); if(pm) pm.innerHTML=`<s>${100} €</s> ${bf.montagem} €`;
@@ -1608,7 +1608,7 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
       </div>
       <div class="faq">
         <details><summary>Preciso de perceber de informática?</summary><p>Não. Nós montamos tudo. O dia a dia (mudar um preço, um texto ou um horário) fazes num painel simples, e se ficares com dúvidas abres um pedido de suporte.</p></details>
-        <details><summary>Quanto custa?</summary><p>100 € para pôr o site no ar e 15 € por mês, com o domínio, o alojamento, as cópias de segurança e pequenas alterações incluídos. O primeiro mês é grátis e só pagas os 100 € depois de veres o site pronto.<span class="bf-only" hidden> Até 31 de dezembro, com o código BLACK50, a montagem fica a 50 € e são 3 meses de manutenção grátis.</span> Os extras pagam-se uma vez.</p></details>
+        <details><summary>Quanto custa?</summary><p>100 € para pôr o site no ar e 15 € por mês, com o domínio, o alojamento, as cópias de segurança e pequenas alterações incluídos. O primeiro mês é grátis e só pagas os 100 € depois de veres o site pronto.<span class="bf-only" hidden> Até 31 de dezembro, com o código FIMDEANO, a montagem fica a 50 € e são 3 meses de manutenção grátis.</span> Os extras pagam-se uma vez.</p></details>
         <details><summary>O que é um “modelo”?</summary><p>É um site já pronto para um tipo de negócio (restaurante, salão, fotografia e eventos, babysitter ou explicações). Nós adaptamo-lo às tuas cores, fotos, preços e serviços, e fica com o teu nome.</p></details>
         <details><summary>O que preciso de vos dar?</summary><p>Fotografias, textos, preços e horários. Se ainda não tiveres tudo, começamos com o que existe e acrescentamos depois.</p></details>
         <details><summary>O site é meu?</summary><p>Sim. O endereço (domínio) fica registado em teu nome e, se um dia quiseres sair, entregamos-te o projeto.</p></details>
@@ -2254,8 +2254,8 @@ function briefHTML(ti){
     <h3>Sobre o teu negócio</h3>${NEGOCIO.map(field).join("")}
     <h3>Sobre o teu trabalho: ${t.para.toLowerCase()}</h3>${t.perguntas.map(field).join("")}
     <h3>O que precisas</h3>${PRECISAS.map(field).join("")}
-    <h3>Preço</h3><p class="muted"><b>${PRECO.montagem} €</b> para pôr o site no ar e <b>${PRECO.mensal} €/mês</b>, com o primeiro mês grátis.${cupaoValido("BLACK50")?" Até 31 de dezembro, com o código BLACK50, a montagem fica a 50 € e são 3 meses de manutenção grátis.":""} Só pagas depois de veres o site pronto.</p>${PROPOSTA.map(field).join("")}
-    <label class="f"><span>Código de desconto</span><div class="cup-row"><input name="cupao" id="cupIn" autocomplete="off" placeholder="Por exemplo, BLACK50"></div><p class="cup-msg" id="cupMsg" aria-live="polite"></p></label>
+    <h3>Preço</h3><p class="muted"><b>${PRECO.montagem} €</b> para pôr o site no ar e <b>${PRECO.mensal} €/mês</b>, com o primeiro mês grátis.${cupaoValido("FIMDEANO")?" Até 31 de dezembro, com o código FIMDEANO, a montagem fica a 50 € e são 3 meses de manutenção grátis.":""} Só pagas depois de veres o site pronto.</p>${PROPOSTA.map(field).join("")}
+    <label class="f"><span>Código de desconto</span><div class="cup-row"><input name="cupao" id="cupIn" autocomplete="off" placeholder="Por exemplo, FIMDEANO"></div><p class="cup-msg" id="cupMsg" aria-live="polite"></p></label>
     <p class="total-box" id="totalBox" aria-live="polite"></p>
     <h3>Notas</h3>${NOTAS.map(field).join("")}
     <label class="consent"><input type="checkbox" name="consent" required><span>Aceito que estes dados sejam usados para prepararem o meu site, conforme a <a href="#contacto">política de privacidade</a>.</span></label>
@@ -2292,7 +2292,7 @@ function bindBrief(){
     const ex=(respostas.extras||[]).map(l=>(EXTRAS.find(e=>extraLabel(e)===l)||[0,0])[1]);
     const cup=cupaoValido(f.cupao?.value);
     respostas.budgetMontagem=String((cup?cup.montagem:PRECO.montagem)+ex.reduce((a,b)=>a+b,0)); respostas.budgetMensal=String(PRECO.mensal);
-    if(cup) respostas.cupao=`${cup.codigo} (${cup.nome}: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} €${cup.mesesGratis?`, ${cup.mesesGratis} meses de manutenção grátis`:""})`;
+    if(cup) respostas.cupao=`${cup.srv||cup.codigo} (${cup.nome}: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} €${cup.mesesGratis?`, ${cup.mesesGratis} meses de manutenção grátis`:""})`;
     const falta=qs.find(q=>q.req&&!respostas[q.id]);
     if(falta){ err.textContent=`Falta responder: ${falta.label}.`; f.querySelector(`[name="${falta.id}"]`)?.focus(); return; }
     if(!f.consent.checked){ err.textContent="Para enviarmos o orçamento, precisamos que aceites o uso destes dados."; return; }
