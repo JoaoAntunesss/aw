@@ -56,12 +56,15 @@ window.MARCA = {
     { titulo: "Recebes o conteúdo", texto: "As fotografias e vídeos chegam à tua área de cliente, com um guia para os descarregar." }
   ],
   instagramPosts: [
-    "https://www.instagram.com/reel/Df5WXpNqLBd/",
-    "https://www.instagram.com/p/Dft99VSqVqY/",
-    "https://www.instagram.com/p/DfPV6sTIzvt/",
-    "https://www.instagram.com/reel/Df-fNItqlJB/",
-    "https://www.instagram.com/p/DfPtAcECCfM/",
-    "https://www.instagram.com/reel/DgOEd7DIFag/"
+    { url: "https://www.instagram.com/reel/Df5WXpNqLBd/", img: "img/ig/Df5WXpNqLBd.jpg", reel: true },
+    { url: "https://www.instagram.com/p/Dft99VSqVqY/", img: "img/ig/Dft99VSqVqY.jpg" },
+    { url: "https://www.instagram.com/p/DfPV6sTIzvt/", img: "img/ig/DfPV6sTIzvt.jpg" },
+    { url: "https://www.instagram.com/reel/Df-fNItqlJB/", img: "img/ig/Df-fNItqlJB.jpg", reel: true },
+    { url: "https://www.instagram.com/p/DfPtAcECCfM/", img: "img/ig/DfPtAcECCfM.jpg" },
+    { url: "https://www.instagram.com/reel/DgOEd7DIFag/", img: "img/ig/DgOEd7DIFag.jpg", reel: true },
+    { url: "https://www.instagram.com/reel/DfRyGWXobDI/", img: "img/ig/DfRyGWXobDI.jpg", reel: true },
+    { url: "https://www.instagram.com/p/DfSZVsujYi4/", img: "img/ig/DfSZVsujYi4.jpg" },
+    { url: "https://www.instagram.com/reel/Dfrpl0Tq1MC/", img: "img/ig/Dfrpl0Tq1MC.jpg", reel: true }
   ],
   testemunhos: [],
   tiposEvento: ["Casamento", "Conteúdo para marca", "Evento", "Bastidores", "Outro"],
