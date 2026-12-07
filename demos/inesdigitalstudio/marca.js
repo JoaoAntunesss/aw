@@ -55,6 +55,14 @@ window.MARCA = {
     { titulo: "O grande dia", texto: "Estou lá do princípio ao fim, com atenção aos pequenos detalhes." },
     { titulo: "Recebes o conteúdo", texto: "As fotografias e vídeos chegam à tua área de cliente, com um guia para os descarregar." }
   ],
+  instagramPosts: [
+    "https://www.instagram.com/reel/Df5WXpNqLBd/",
+    "https://www.instagram.com/p/Dft99VSqVqY/",
+    "https://www.instagram.com/p/DfPV6sTIzvt/",
+    "https://www.instagram.com/reel/Df-fNItqlJB/",
+    "https://www.instagram.com/p/DfPtAcECCfM/",
+    "https://www.instagram.com/reel/DgOEd7DIFag/"
+  ],
   testemunhos: [],
   tiposEvento: ["Casamento", "Conteúdo para marca", "Evento", "Bastidores", "Outro"],
   respostaEmHoras: 48,

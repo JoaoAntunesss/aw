@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.instagram.com; frame-src https://www.instagram.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#F6F1EA">
 <title>Fotografia e eventos</title>
@@ -177,6 +177,7 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
 }
 @media (prefers-reduced-motion:reduce){ .pilha,.cartao,.nota,.selo,.mock{transition:none} .h-in{opacity:1;transform:none} .faixa .corre,.selo svg{animation:none} }
 .serv li.pac{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}.serv li.pac span{display:flex;flex-direction:column;flex:1;text-align:left}.serv li.pac::before{display:none}.serv li.pac{padding-left:0}.serv li.pac small{opacity:.75;font-size:.85em}.serv li.pac em{font-style:normal;white-space:nowrap;font-weight:600}
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}.ig-grid .instagram-media{min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important;border-radius:6px!important}.ig-mais{margin-top:40px;text-align:center}@media (max-width:900px){.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.ig-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -184,7 +185,7 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
 <header class="topo" id="topo">
   <div class="wrap barra">
     <a class="logo" href="#inicio" id="logo"></a>
-    <nav class="menu" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#portefolio">Portefólio</a><a href="#como">Como funciona</a><a href="#orcamento">Contactos</a></nav>
+    <nav class="menu" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#portefolio">Portefólio</a><a href="#instagram">Instagram</a><a href="#como">Como funciona</a><a href="#orcamento">Contactos</a></nav>
     <div class="topo-acoes"><a class="btn btn-linha btn-pq" href="cliente.html">Área de cliente</a><a class="btn btn-escuro btn-pq" href="#orcamento">Pedir orçamento</a></div>
   </div>
 </header>
@@ -241,6 +242,14 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
       <div class="c-nav"><button id="ant" aria-label="Anterior">←</button><span id="conta"></span><button id="seg" aria-label="Seguinte">→</button></div>
     </div>
     <p class="dica">Arrasta para os lados ou usa as setas. Clica na imagem da frente para a ver em tamanho maior.</p>
+  </div>
+</section>
+
+<section class="bloco insta" id="instagram">
+  <div class="wrap">
+    <div class="cab"><span class="etq r3">Instagram</span><h2 class="r3">O que ando a <em>criar</em>.</h2><p class="r3" id="igLead"></p></div>
+    <div class="ig-grid" id="igGrid"></div>
+    <p class="ig-mais"><a class="btn btn-linha" id="igSeguir" target="_blank" rel="noopener">Ver mais no Instagram <span class="seta">→</span></a></p>
   </div>
 </section>
 
@@ -472,6 +481,18 @@ async function iniciar3d(THREE) {
   new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis) { vai = true; acorda(); } }, { threshold: .2 }).observe(canvas);
   tam(); dispor(); R.render(cena, cam);
 }
+</script>
+<script>
+(function(){ const M=window.MARCA, P=(M.instagramPosts||[]), u=(M.contactos||{}).instagram, s=document.getElementById('instagram');
+  if(!u||!P.length){ s&&s.remove(); document.querySelector('a[href="#instagram"]')?.remove(); return; }
+  const url='https://www.instagram.com/'+u+'/';
+  document.getElementById('igLead').textContent='Os trabalhos mais recentes, em @'+u+'.';
+  const b=document.getElementById('igSeguir'); b.href=url;
+  const g=document.getElementById('igGrid');
+  g.innerHTML=P.map(p=>'<blockquote class="instagram-media" data-instgrm-permalink="'+p+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+p+'" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>').join('');
+  const carregar=()=>{ if(window.instgrm){ window.instgrm.Embeds.process(); return; } const sc=document.createElement('script'); sc.async=true; sc.src='https://www.instagram.com/embed.js'; document.body.appendChild(sc); };
+  if('IntersectionObserver' in window){ const o=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ o.disconnect(); carregar(); } },{rootMargin:'600px'}); o.observe(s); } else carregar();
+})();
 </script>
 </body>
 </html>
