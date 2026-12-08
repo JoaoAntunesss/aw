@@ -1,0 +1,16 @@
+{
+  "name": "Painel Mariana Amorim",
+  "short_name": "Painel Mariana Amorim",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#EDE5DF",
+  "theme_color": "#2F2826",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

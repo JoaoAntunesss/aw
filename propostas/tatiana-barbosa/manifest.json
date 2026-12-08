@@ -1,0 +1,17 @@
+{
+  "name": "Tatiana Barbosa Centro de Estética",
+  "short_name": "Tatiana Barbosa",
+  "description": "Tatiana Barbosa Centro de Estética, em Arcozelo, Barcelos: unhas de gel e verniz gel com nivelamento. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#A8873F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
