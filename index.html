@@ -2393,10 +2393,12 @@ const STRIPE={
   montagem:"", montMin:150, montMax:500,
   mensal:{}
 };
+const querDominio=p=>(p.dominioCliente||{}).opcao==="tratamos"||/tratem/i.test(p.respostas?.dominio||"");
+const diasGratisCli=p=>/^(BLACK50|FIMDEANO)\b/.test(String(p.respostas?.cupao||""))?90:30;
 const pagLink=(u,p)=>{ if(!u) return ""; try{ const x=new URL(u); x.searchParams.set("client_reference_id",p.id); if(p.email) x.searchParams.set("prefilled_email",p.email); return x.toString(); }catch(e){ return u; } };
 function pagLinks(p){
   const g=p.pagamento||{}, o=p.orcamento||{}, r=p.respostas||{};
-  const mont=Number(o.valor??r.budgetMontagem)||0, mens=Number(o.mensal??r.budgetMensal)||0;
+  const mont=(Number(o.valor??r.budgetMontagem)||0)+(Number(o.dominio)||0), mens=Number(o.mensal??r.budgetMensal)||0;
   const geralM=!pagUrl(g.montagem)&&mont>=STRIPE.montMin&&mont<=STRIPE.montMax;
   return { mont, mens, geralM,
     lm:pagLink(pagUrl(g.montagem)||(geralM?STRIPE.montagem:""),p),
@@ -2411,7 +2413,8 @@ function pagHTML(p){
   const row=(ok,okTxt,link,btn,tipo,val)=>ok?`<p class="ok">${okTxt}</p>`
     :inSite&&val>0?`<button class="btn solid small" type="button" data-pag="${tipo}" data-id="${esc(p.id)}" data-link="${esc(link)}">${btn}</button>`
     :link?`<a class="btn solid small" href="${esc(link)}" target="_blank" rel="noopener">${btn}</a>`:"";
-  const ctas=`${row(g.montagemPaga,"Montagem paga. Obrigado!",lm,`Pagar a montagem (${eur(mont)})`,"montagem",mont)}
+  const dom=Number((p.orcamento||{}).dominio)||0;
+  const ctas=`${row(g.montagemPaga,dom?"Montagem e domínio pagos. Obrigado!":"Montagem paga. Obrigado!",lm,dom?`Pagar a montagem e o domínio (${eur(mont)})`:`Pagar a montagem (${eur(mont)})`,"montagem",mont)}
     ${g.mensalAtiva&&g.mensalCancelada?`<p class="muted">Manutenção cancelada: fica ativa até ${g.mensalFim?fmtDate(g.mensalFim):"ao fim do mês já pago"} e não voltas a ser cobrado.</p>`
       :g.mensalAtiva?`<p class="ok">Manutenção ativa: é cobrada automaticamente todos os meses.</p>${inSite&&g.stripeSubscricao?`<button class="btn small" type="button" data-cancel="${esc(p.id)}">Cancelar a manutenção</button>`:""}`
       :!g.mensalAtiva&&g.mensalCancelada&&g.mensalFim?`<p class="muted">A manutenção terminou a ${fmtDate(g.mensalFim)}.</p>${row(false,"",ln,`Voltar a ativar a manutenção (${eur(mens)} por mês)`,"mensal",mens)}`
@@ -2635,7 +2638,7 @@ function renderMine(list){
       <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ESTADOS[p.estado]||esc(p.estado)}</span></div>
       <p class="muted">Pedido feito a ${fmtDate(p.criadoEm)}</p>
       ${passosHTML(p,false)}
-      ${p.orcamento?`<p><b>Valor combinado:</b> montagem ${eur(p.orcamento.valor)}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:`<p>A tua proposta: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>`}
+      ${p.orcamento?`<p><b>Valor combinado:</b> montagem ${eur(p.orcamento.valor)}${Number(p.orcamento.dominio)>0?`, domínio ${eur(p.orcamento.dominio)} (1.º ano)`:""}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:`<p>A tua proposta: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>`}
       ${p.estado==="aceite"&&!p.orcamento?`<p class="ok">Pedido aceite. Vamos entrar em contacto para começar.</p>`:""}
       ${p.estado==="recusado"&&!p.orcamento?`<p class="muted">Desta vez não conseguimos avançar com este pedido. Podes fazer um novo ou falar connosco.</p>`:""}
       ${orcHTML(p,true)}
@@ -2729,18 +2732,21 @@ function renderAdmin(all){
       ${o.mensagem?`<p class="muted">Última mensagem enviada: «${esc(o.mensagem)}»</p>`:""}
       <form class="orcForm" data-id="${p.id}">
         <input type="hidden" name="estado" value="${esc(p.estado)}">
-        <label class="f"><span>Montagem (€)</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??"")}"></label>
-        <label class="f"><span>Manutenção por mês (€)</span><input type="number" name="mensal" min="0" step="1" value="${esc(o.mensal??"")}"></label>
+        <label class="f"><span>Montagem (€)</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??p.respostas?.budgetMontagem??PRECO.montagem)}"></label>
+        <label class="f"><span>Manutenção por mês (€) <span class="muted" style="font-weight:400">opcional</span></span><input type="number" name="mensal" min="0" step="1" value="${esc(o.mensal??(/não preciso/i.test(p.respostas?.manutencao||"")?"":(p.respostas?.budgetMensal??PRECO.mensal)))}"></label>
+        <label class="f"><span>Domínio, 1.º ano (€) <span class="muted" style="font-weight:400">${querDominio(p)?"a cliente quer que tratemos":"vazio se ela o registar"}</span></span><input type="number" name="dominio" min="0" step="1" value="${esc(o.dominio??"")}"${querDominio(p)?' placeholder="Escreve o valor"':""}></label>
         <label class="f full"><span>Prazo</span><input type="text" name="prazo" placeholder="Por exemplo: 2 semanas depois de recebermos os textos…" value="${esc(o.prazo??"")}"></label>
         <label class="f full"><span>Mensagem para o cliente</span><textarea name="mensagem">${esc(o.mensagem??"")}</textarea></label>
-        <p class="muted full">Pagamentos: se deixares os links vazios, o cliente recebe o link geral do Stripe para o valor da montagem (${STRIPE.montMin} € a ${STRIPE.montMax} €) e o da mensalidade, se houver link para esse valor (${Object.keys(STRIPE.mensal).map(v=>v+" €").join(", ")}).</p>
-        <label class="f"><span>Link de pagamento da montagem (Stripe)</span><input type="url" name="pagMontagem" placeholder="https://buy.stripe.com/… (opcional)" value="${esc((p.pagamento||{}).montagem??"")}"></label>
-        <label class="f"><span>Link da mensalidade (Stripe)</span><input type="url" name="pagMensal" placeholder="https://buy.stripe.com/… (opcional)" value="${esc((p.pagamento||{}).mensal??"")}"></label>
+        <p class="muted full">Pagamento: depois de aceitares, a cliente paga na área dela, num formulário seguro do Stripe. A montagem e o domínio vão juntos num só pagamento. A manutenção é à parte: ela ativa-a se quiser, como subscrição mensal, com ${Math.round(diasGratisCli(p)/30)} ${diasGratisCli(p)>30?"meses":"mês"} grátis.</p>
+        <details class="full" style="margin:0 0 .8rem"><summary class="muted" style="cursor:pointer">Links do Stripe feitos à mão (opcional)</summary>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;margin-top:.6rem">
+        <label class="f"><span>Link de pagamento da montagem</span><input type="url" name="pagMontagem" placeholder="https://buy.stripe.com/…" value="${esc((p.pagamento||{}).montagem??"")}"></label>
+        <label class="f"><span>Link da mensalidade</span><input type="url" name="pagMensal" placeholder="https://buy.stripe.com/…" value="${esc((p.pagamento||{}).mensal??"")}"></label></div></details>
         <label class="f"><span><input type="checkbox" name="montagemPaga"${(p.pagamento||{}).montagemPaga?" checked":""}> Montagem paga</span></label>
         <label class="f"><span><input type="checkbox" name="mensalAtiva"${(p.pagamento||{}).mensalAtiva?" checked":""}> Mensalidade ativa${(p.pagamento||{}).mensalCancelada?` <b class="err">(cancelada${(p.pagamento||{}).mensalFim?", até "+fmtDate((p.pagamento||{}).mensalFim):""})</b>`:""}</span></label>
         <p class="err full" role="alert"></p>
-        <p class="muted full">Aceitar: o cliente fica com o valor que propôs. Enviar outro valor: o cliente recebe a tua proposta e aceita ou recusa na área dele. Guardar: só muda os dados, sem avisar.</p>
-        <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar o valor do cliente</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button><button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
+        <p class="muted full">Aceitar: a cliente passa a ver estes valores e o botão para pagar. Enviar outro valor: ela recebe a proposta e aceita ou recusa. Guardar: só muda os valores, sem avisar.</p>
+        <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar e pedir o pagamento</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button><button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
       </form></details></div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="site" data-pid="${p.id}"><details class="orcEdit" open><summary>Site e domínio <span class="muted">${p.siteUrl?esc(p.siteUrl.replace(/^https?:\/\//,"")):"sem endereço"}</span></summary>${adminProjHTML(p)}</details></div>`:""}
       <div class="pvp" data-pvp="respostas" data-pid="${p.id}"><details class="orcEdit" open><summary>Respostas do pedido</summary>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details></div>
@@ -2778,19 +2784,19 @@ function renderAdmin(all){
   a.querySelectorAll("[data-cli]").forEach(b=>b.addEventListener("click",()=>{ const p=all.find(x=>x.id===b.dataset.cli), o=p.orcamento||{}, r=p.respostas||{};
     cliDraft={nome:r.negocio||"",contacto:p.nome||"",email:p.email||"",telefone:p.telefone||"",template:p.template,montagem:o.valor??r.budgetMontagem??"",mensal:o.mensal??r.budgetMensal??"",estado:"ativo",pedidoId:p.id};
     gtab="clientes"; renderApp(); }));
-  a.querySelectorAll(".orcForm").forEach(f=>f.addEventListener("submit",async e=>{
+  a.querySelectorAll("form.orcForm[data-id]:not(.projForm)").forEach(f=>f.addEventListener("submit",async e=>{
     e.preventDefault(); const er=f.querySelector(".err"); er.textContent="";
-    const d=Object.fromEntries(new FormData(f)), num=v=>v===""?null:Number(v);
+    const d=Object.fromEntries(new FormData(f)), num=v=>v===""||v==null?null:Number(v);
     let patch;
     if(e.submitter?.value==="aceitar"){
       patch={estado:"aceite"};
       const p0=all.find(x=>x.id===f.dataset.id)||{}, o0=p0.orcamento||{};
-      if(d.valor!==""||d.mensal!=="") patch.orcamento={...o0,valor:d.valor===""?(o0.valor??null):num(d.valor),mensal:d.mensal===""?(o0.mensal??null):num(d.mensal)};
+      patch.orcamento={...o0,valor:d.valor===""?(o0.valor??null):num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()};
     }
     else if(e.submitter?.value==="enviar"){
       if(d.valor===""){ er.textContent="Para a contraproposta, indica pelo menos o valor da montagem."; return; }
-      patch={estado:"orcamento-enviado",orcamento:{valor:num(d.valor),mensal:num(d.mensal),prazo:d.prazo.trim(),mensagem:d.mensagem.trim(),enviadoEm:Date.now()}};
-    } else patch={estado:d.estado};
+      patch={estado:"orcamento-enviado",orcamento:{valor:num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim(),enviadoEm:Date.now()}};
+    } else { const o0=(all.find(x=>x.id===f.dataset.id)||{}).orcamento||{}; patch={estado:d.estado,orcamento:{...o0,valor:num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()}}; }
     for(const k of ["pagMontagem","pagMensal"]) if(d[k]&&!pagUrl(d[k])){ er.textContent="O link de pagamento tem de começar por https://"; return; }
     { const g0=(all.find(x=>x.id===f.dataset.id)||{}).pagamento||{};
       patch.pagamento={...g0,montagem:pagUrl(d.pagMontagem||""),mensal:pagUrl(d.pagMensal||""),montagemPaga:!!d.montagemPaga,mensalAtiva:!!d.mensalAtiva}; }

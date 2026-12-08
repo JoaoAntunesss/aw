@@ -121,6 +121,7 @@ const valorDe = (p, tipo) => {
   return Number(tipo === "mensal" ? (o.mensal ?? r.budgetMensal) : (o.valor ?? r.budgetMontagem)) || 0;
 };
 
+const dominioValor = (p) => { const v = Number((p.orcamento || {}).dominio) || 0; return v > 0 && v <= 500 ? v : 0; };
 exports.pagamentoIniciar = onCall(payOpts, async (req) => {
   const { pedidoId, tipo } = req.data || {};
   if (tipo !== "montagem" && tipo !== "mensal") throw new HttpsError("invalid-argument", "Tipo de pagamento inválido.");
@@ -150,7 +151,10 @@ exports.pagamentoIniciar = onCall(payOpts, async (req) => {
         ...(mensal ? { recurring: { interval: "month" } } : {}),
         product_data: { name: mensal ? `Manutenção do site${negocio ? ": " + negocio : ""}` : `Montagem do site${negocio ? ": " + negocio : ""}` }
       }
-    }]
+    }].concat(!mensal && dominioValor(p) > 0 ? [{
+      quantity: 1,
+      price_data: { currency: "eur", unit_amount: Math.round(dominioValor(p) * 100), product_data: { name: `Domínio, primeiro ano${(p.dominioCliente || {}).nome ? ": " + cortar(p.dominioCliente.nome, 60) : ""}` } }
+    }] : [])
   });
   return { clientSecret: ses.client_secret, sessionId: ses.id };
 });
