@@ -837,14 +837,16 @@ exports.lembretesUAb = onSchedule({ schedule: "every day 09:00", timeZone: "Euro
 /* ---- Onyx: leitura de faturas com IA sem expor a chave do Groq ----
    A app manda o token da conta Google do projeto ledgerly-cb5ce; a chave fica no segredo ONYX_GROQ_KEY.
    Limite por pessoa e por dia, para ninguém gastar a quota toda. */
-const ONYX_GROQ = defineSecret("ONYX_GROQ_KEY");
+/* Só se publica quando existir o segredo ONYX_GROQ_KEY (firebase functions:secrets:set ONYX_GROQ_KEY) e a variável ONYX_IA=1 no deploy. */
+const ONYX_ATIVO = process.env.ONYX_IA === "1";
+const ONYX_GROQ = ONYX_ATIVO ? defineSecret("ONYX_GROQ_KEY") : null;
 const ONYX_ORIGENS = ["https://joaoantunesss.github.io", "https://localhost", "capacitor://localhost", "http://localhost"];
 const ONYX_MOD_V = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct", "qwen/qwen3.8-27b", "qwen/qwen3.6-27b"];
 const ONYX_MOD_T = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "meta-llama/llama-4-scout-17b-16e-instruct"];
 const ONYX_LIMITE = 80;
 let onyxAuthApp = null, onyxModelos = null, onyxModelosEm = 0;
 const onyxAuth = () => onyxAuthApp || (onyxAuthApp = admin.initializeApp({ projectId: "ledgerly-cb5ce" }, "onyx").auth());
-exports.onyxIA = onRequest({ region: "europe-west1", maxInstances: 5, memory: "256MiB", timeoutSeconds: 60, secrets: [ONYX_GROQ], cors: ONYX_ORIGENS }, async (req, res) => {
+if (ONYX_ATIVO) exports.onyxIA = onRequest({ region: "europe-west1", maxInstances: 5, memory: "256MiB", timeoutSeconds: 60, secrets: [ONYX_GROQ], cors: ONYX_ORIGENS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ erro: "método" });
   const tok = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
   let u; try { u = await onyxAuth().verifyIdToken(tok); } catch (e) { return res.status(401).json({ erro: "Entra com Google para usar a IA." }); }
