@@ -829,3 +829,35 @@ exports.lembretesUAb = onSchedule({ schedule: "every day 09:00", timeZone: "Euro
     for (const p of L) await col.doc(p.id).set({ enviadoEm: admin.firestore.FieldValue.serverTimestamp(), dia });
   }
 });
+
+/* ---- Onyx: leitura de faturas com IA sem expor a chave do Groq ----
+   A app manda o token da conta Google do projeto ledgerly-cb5ce; a chave fica no segredo ONYX_GROQ_KEY.
+   Limite por pessoa e por dia, para ninguém gastar a quota toda. */
+const ONYX_GROQ = defineSecret("ONYX_GROQ_KEY");
+const ONYX_ORIGENS = ["https://joaoantunesss.github.io", "https://localhost", "capacitor://localhost", "http://localhost"];
+const ONYX_MOD_V = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct", "qwen/qwen3.8-27b", "qwen/qwen3.6-27b"];
+const ONYX_MOD_T = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "meta-llama/llama-4-scout-17b-16e-instruct"];
+const ONYX_LIMITE = 80;
+let onyxAuthApp = null, onyxModelos = null, onyxModelosEm = 0;
+const onyxAuth = () => onyxAuthApp || (onyxAuthApp = admin.initializeApp({ projectId: "ledgerly-cb5ce" }, "onyx").auth());
+exports.onyxIA = onRequest({ region: "europe-west1", maxInstances: 5, memory: "256MiB", timeoutSeconds: 60, secrets: [ONYX_GROQ], cors: ONYX_ORIGENS }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).json({ erro: "método" });
+  const tok = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  let u; try { u = await onyxAuth().verifyIdToken(tok); } catch (e) { return res.status(401).json({ erro: "Entra com Google para usar a IA." }); }
+  const { content, vision } = req.body || {};
+  if (!content || (typeof content !== "string" && !Array.isArray(content))) return res.status(400).json({ erro: "pedido inválido" });
+  if (JSON.stringify(content).length > 12e6) return res.status(413).json({ erro: "ficheiro demasiado grande" });
+  const dia = new Date().toISOString().slice(0, 10), ref = admin.firestore().doc(`onyx_ia/${u.uid}_${dia}`);
+  const usado = await admin.firestore().runTransaction(async (t) => { const s = await t.get(ref), n = (s.exists ? s.data().n : 0) + 1; if (n <= ONYX_LIMITE) t.set(ref, { n, uid: u.uid, dia }, { merge: true }); return n; });
+  if (usado > ONYX_LIMITE) return res.status(429).json({ erro: "Chegaste ao limite de leituras com IA de hoje. Amanhã volta a funcionar." });
+  const key = ONYX_GROQ.value();
+  if (!onyxModelos || Date.now() - onyxModelosEm > 6 * 3600e3) {
+    try { const j = await (await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + key } })).json(); onyxModelos = (j.data || []).map((m) => m.id); onyxModelosEm = Date.now(); } catch (e) { onyxModelos = []; }
+  }
+  const lista = vision ? ONYX_MOD_V : ONYX_MOD_T, model = lista.find((m) => onyxModelos.includes(m)) || lista[0];
+  const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+    body: JSON.stringify({ model, temperature: 0.1, messages: [{ role: "user", content }] }) });
+  if (!r.ok) { console.error("Groq", r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ erro: "A IA não respondeu. Tenta outra vez." }); }
+  const j = await r.json();
+  res.json({ texto: String(j.choices?.[0]?.message?.content || "") });
+});
