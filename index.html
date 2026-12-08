@@ -2484,6 +2484,12 @@ function domTratamosHTML(p,dc){
       <div class="ctas full"><button class="btn solid small" type="submit">Enviar dados</button></div>
     </form>`;
 }
+/* Abre um ficheiro guardado: a janela abre-se logo no toque (senão o telemóvel bloqueia-a) e recebe o link depois */
+function abrirFicheiro(path){
+  let w=null; try{ w=window.open("","_blank"); }catch(e){}
+  if(w){ try{ w.document.title="A abrir…"; w.document.body.innerHTML='<p style="font:16px system-ui;padding:2rem">A abrir o ficheiro…</p>'; }catch(e){} }
+  store.ficheiroUrl(path).then(u=>{ if(w&&!w.closed) w.location.href=u; else location.href=u; }).catch(x=>{ if(w) w.close(); alert(errMsg(x)); });
+}
 /* ---- Mensagens e documentos (cliente <-> AW), dentro de cada pedido ---- */
 function convHTML(p,admin){
   return `<section class="${admin?"":"pv-sec "}conv-sec" data-conv="${esc(p.id)}" data-uid="${esc(p.uid||"")}">
@@ -2511,7 +2517,7 @@ async function montarConversas(root,admin){
       lista.scrollTop=lista.scrollHeight;
       const dAW=ms.filter(m=>m.de==="aw").flatMap(m=>m.anexos||[]);
       docs.innerHTML=dAW.length?`<ul class="docs-lista" aria-label="Documentos">${dAW.map(a=>`<li><a href="#" data-file="${esc(a.path)}">&#128196; ${esc(a.nome)}</a></li>`).join("")}</ul>`:"";
-      s.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",async e=>{ e.preventDefault(); try{ window.open(await store.ficheiroUrl(l.dataset.file),"_blank","noopener"); }catch(x){ alert(errMsg(x)); } }));
+      s.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",e=>{ e.preventDefault(); abrirFicheiro(l.dataset.file); }));
     };
     f.ficheiros.addEventListener("change",()=>{ const n=f.ficheiros.files.length; st.textContent=n?`${n} ficheiro${n>1?"s":""} para enviar: ${[...f.ficheiros.files].map(x=>x.name).join(", ")}`:""; });
     f.texto.addEventListener("keydown",e=>{ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)) f.requestSubmit(); });
@@ -2579,7 +2585,7 @@ function bindProjeto(a,list){
       m.textContent=`A enviar ${i+1} de ${files.length}: ${f.name}…`;
       try{ await store.upload(p.id,inp.dataset.up,f); }catch(e){ m.textContent=errMsg(e); return; } }
     m.textContent="Ficheiros enviados. Obrigado!"; renderApp(); }));
-  a.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",async e=>{ e.preventDefault(); try{ window.open(await store.ficheiroUrl(l.dataset.file),"_blank","noopener"); }catch(x){ alert(errMsg(x)); } }));
+  a.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",e=>{ e.preventDefault(); abrirFicheiro(l.dataset.file); }));
   a.querySelectorAll("[data-dopc]").forEach(r=>r.addEventListener("change",async()=>{ const p=byId(r.dataset.dopc); await salvar(p.id,{dominioCliente:{...(p.dominioCliente||{}),opcao:r.value}}); renderApp(); }));
   a.querySelectorAll("[data-dsave]").forEach(b=>b.addEventListener("click",async()=>{ const p=byId(b.dataset.dsave), v=normDom(a.querySelector(`[data-dnome="${p.id}"]`).value);
     if(v&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v)){ alert("Escreve só o domínio, por exemplo onomedoteunegocio.pt"); return; }
@@ -2754,7 +2760,7 @@ function renderAdmin(all){
     b.closest(".etapas").querySelectorAll("button").forEach(x=>x.disabled=true);
     try{ await store.updatePedido(p.id,patch); renderApp(); }catch(ex){ alert(errMsg(ex)); b.closest(".etapas").querySelectorAll("button").forEach(x=>x.disabled=false); }
   }));
-  a.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",async e=>{ e.preventDefault(); try{ window.open(await store.ficheiroUrl(l.dataset.file),"_blank","noopener"); }catch(x){ alert(errMsg(x)); } }));
+  a.querySelectorAll("[data-file]").forEach(l=>l.addEventListener("click",e=>{ e.preventDefault(); abrirFicheiro(l.dataset.file); }));
   a.querySelectorAll("[data-csv]").forEach(b=>b.addEventListener("click",async()=>{ const p=all.find(x=>x.id===b.dataset.id), it=itensDe(p).find(x=>x.k===b.dataset.csv), c=(p.conteudo||{})[it.k]||{};
     const tsv=[it.cols.join("\t"),...(c.linhas||[]).map(l=>it.cols.map((_,i)=>String(l["c"+i]||"").replace(/\s+/g," ")).join("\t"))].join("\n");
     try{ await navigator.clipboard.writeText(tsv); b.textContent="Copiado ✓"; setTimeout(()=>b.textContent="Copiar para Excel",1500); }catch(e){ alert(tsv); } }));
