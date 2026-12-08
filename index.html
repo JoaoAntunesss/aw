@@ -598,6 +598,7 @@ nav a[aria-current]{color:var(--ink)}
 .case blockquote{margin:1.3rem 0 1.4rem;padding-left:1.1rem;border-left:3px solid var(--brand);font-size:1.15rem;line-height:1.5}
 .case cite{display:block;margin-top:.5rem;color:var(--muted);font-style:normal;font-size:.95rem}
 .tag{display:inline-block;padding:.2rem .75rem;border-radius:999px;background:var(--butter);font-weight:600;font-size:.85rem}
+.case+.case{margin-top:1.2rem}
 @media (max-width:860px){.case{grid-template-columns:1fr}}
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;list-style:none;padding:0;margin:1.4rem 0 0}
 .work{background:var(--surface);border-radius:18px;padding:1.25rem 1.35rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem}
@@ -1719,6 +1720,16 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
           <a class="btn solid" href="https://beautystudio.pt" target="_blank" rel="noopener">Ver o site</a>
         </div>
       </article>
+      <article class="case">
+        <div class="case-img"><img src="img/ines-digital-studio.jpg" alt="Página inicial do site da Inês Digital Studio, com fotografias de casamentos e o botão Pedir orçamento" width="1267" height="676" loading="lazy" decoding="async"></div>
+        <div>
+          <span class="tag">Cliente</span>
+          <h3 translate="no">Inês Digital Studio</h3>
+          <p class="muted" style="margin:0 0 1rem">Casamentos, eventos e conteúdo para marcas, no Porto</p>
+          <p>Site com portefólio, pacotes e preços, pedidos de orçamento e uma área privada para cada cliente, com mensagens, notas para o dia e entregas. Feito a partir do modelo Momento, com domínio próprio.</p>
+          <a class="btn solid" href="https://inesdigitalstudio.pt" target="_blank" rel="noopener">Ver o site</a>
+        </div>
+      </article>
       <ul class="chips" id="wf" aria-label="Filtrar projetos">
         <li><button type="button" data-f="todos" aria-pressed="true">Todos</button></li>
         <li><button type="button" data-f="site" aria-pressed="false">Sites</button></li>
@@ -1895,7 +1906,7 @@ const TEMPLATES = [
       { id:"reservas", label:"Como recebes reservas?", type:"radio", opts:["Telefone","WhatsApp","Não aceito reservas"] },
       { id:"pratoDia", label:"Tens prato do dia?", type:"radio", opts:["Todos os dias","Às vezes","Não"] }
     ]},
-  { id:"studio", nome:"Studio", exemplo:"Studio Aurora", para:"Salões de beleza e estéticas", demo:"https://studio.awdigital.pt/",
+  { id:"studio", nome:"Studio", exemplo:"Studio Aurora", para:"Salões de beleza e estéticas", demo:"https://studio.awdigital.pt/", cliente:{ nome:"AT Beauty Studio", url:"https://beautystudio.pt" },
     desc:"Site com marcações online em três passos e a próxima vaga em tempo real. O painel junta agenda, clientes, faturação e vouchers, e cada nova marcação chega por mensagem ao telemóvel da dona.",
     funcoes:["Marcações online em três passos","Agenda por profissional","Clientes, faturação e vouchers","Aviso no telemóvel a cada marcação"],
     perguntas:[
@@ -1906,7 +1917,7 @@ const TEMPLATES = [
       { id:"vouchers", label:"Vendes vouchers ou cartões de oferta?", type:"radio", opts:["Sim","Não","Gostava de começar"] },
       { id:"google", label:"Link da tua página no Google, para mostrar as avaliações", type:"text" }
     ]},
-  { id:"momento", nome:"Momento", exemplo:"Lume, fotografia e eventos", para:"Fotógrafos, criadores de conteúdo e eventos", demo:"demos/momento/",
+  { id:"momento", nome:"Momento", exemplo:"Lume, fotografia e eventos", para:"Fotógrafos, criadores de conteúdo e eventos", demo:"demos/momento/", cliente:{ nome:"Inês Digital Studio", url:"https://inesdigitalstudio.pt" },
     desc:"Site com portefólio em 3D e pedido de orçamento. Cada cliente recebe uma área privada para falar contigo, deixar as notas para o dia (horários, fotos de grupo, pedidos especiais) e receber as fotografias por WeTransfer.",
     funcoes:["Portefólio num carrossel 3D","Pedido de orçamento com data, local e convidados","Área de cliente com mensagens, notas e ficheiros","Fases do trabalho e contagem de dias até ao evento","Entregas por WeTransfer, com aviso por email"],
     perguntas:[
@@ -2043,7 +2054,8 @@ function renderDetail(i){
     <ul class="views" aria-label="Vistas deste modelo">${views}</ul>
     <div class="ctas"><button class="btn solid" type="button" id="askQuote">Pedir o meu site</button>
     ${VIDEOS[t.id]?`<button class="btn" type="button" id="watchVid">Ver vídeo</button>`:""}
-    ${t.demo?`<a class="btn" href="${t.demo}" target="_blank" rel="noopener">Experimentar</a>`:""}</div>`;
+    ${t.demo?`<a class="btn" href="${t.demo}" target="_blank" rel="noopener">Experimentar</a>`:""}</div>
+    ${t.cliente?`<p class="muted" style="margin-top:.8rem">Exemplo de uma cliente: <a href="${t.cliente.url}" target="_blank" rel="noopener" translate="no">${t.cliente.nome}</a></p>`:""}`;
   detail.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>select(+b.dataset.k)));
   $("askQuote").addEventListener("click",()=>{ pendingTpl=pnl.t; location.hash="conta"; });
   $("watchVid")?.addEventListener("click",()=>openVideo(t));
