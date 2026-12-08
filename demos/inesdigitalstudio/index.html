@@ -398,9 +398,9 @@ $('pedido').addEventListener('submit', async e => {
   erro(''); const b = $('fEnviar'); b.disabled = true; b.textContent = 'A enviar…';
   const p = { nome: nome.slice(0, 80), email: email.slice(0, 120), telemovel: tel.slice(0, 20), tipo: (document.querySelector('#tipos input:checked') || {}).value || 'Outro',
     data: $('fData').value || '', local: $('fLocal').value.trim().slice(0, 120), convidados: Math.max(0, Math.min(2000, parseInt($('fConv').value, 10) || 0)),
-    mensagem: $('fMsg').value.trim().slice(0, 1500), criadoEm: A.agora(), estado: 'novo' };
+    mensagem: $('fMsg').value.trim().slice(0, 1500), estado: 'novo' };
   try {
-    await A.iniciar(); const r = A.db.ref('pedidos').push(); await r.set(p);
+    await A.iniciar(); p.criadoEm = A.agora(); const r = A.db.ref('pedidos').push(); await r.set(p);
     $('pedido').innerHTML = `<div class="enviado"><h3>Obrigada, ${esc(nome.split(' ')[0])}!</h3><p>Recebi o teu pedido e respondo em menos de ${M.respostaEmHoras || 48} horas, para ${esc(email)}.</p></div>`;
   } catch (x) { b.disabled = false; b.innerHTML = 'Enviar pedido <span class="seta">→</span>'; erro('Não foi possível enviar. Tenta outra vez ou fala comigo pelo WhatsApp.'); }
 });
