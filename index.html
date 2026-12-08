@@ -2487,9 +2487,14 @@ function domTratamosHTML(p,dc){
       <div class="ctas full"><button class="btn solid small" type="submit">Enviar dados</button></div>
     </form>`;
 }
-/* Descarrega um ficheiro guardado: o servidor manda-o como anexo, por isso o toque transfere-o logo, sem abrir separadores */
-function abrirFicheiro(path,nome){
-  store.ficheiroUrl(path).then(u=>{ const a=document.createElement("a"); a.href=u; a.download=nome||""; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); }).catch(x=>alert(errMsg(x)));
+/* Descarrega um ficheiro guardado: vai buscá-lo e entrega-o como transferência, com o nome certo, sem abrir o link do Firebase */
+async function abrirFicheiro(path,nome){
+  try{
+    const u=await store.ficheiroUrl(path), r=await fetch(u); if(!r.ok) throw new Error("Não foi possível descarregar o ficheiro.");
+    const b=URL.createObjectURL(await r.blob()), a=document.createElement("a");
+    a.href=b; a.download=nome||path.split("/").pop().replace(/^\d+-/,""); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(b),60000);
+  }catch(x){ alert(errMsg(x)); }
 }
 /* ---- Mensagens e documentos (cliente <-> AW), dentro de cada pedido ---- */
 function convHTML(p,admin){
