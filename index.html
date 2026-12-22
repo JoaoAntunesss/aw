@@ -1310,7 +1310,6 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 @media (max-width:760px){.ih-gr li,.ih-gr li:nth-child(-n+2){grid-column:1/-1}}
 
 /* experimentar com o próprio negócio */
-.ih-exp{padding-top:0!important}
 .ih p.ih-sub{margin-top:14px;font-size:19px}
 .bl-more[hidden]{display:none}.ih-exp .bl-dock{gap:18px}.ih-exp .bl-more{gap:12px;padding:0;border:0;background:none}.ih-exp #blMoreBtn{justify-self:start;border:0;padding:0;min-height:44px;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;border-radius:0}
 .ih-exp .bl-more .bl-lbl{margin-top:8px}.ih-exp #blMoreBtn::after{content:"+";font-size:20px;line-height:1}.ih-exp #blMoreBtn[aria-expanded=true]::after{content:"–"}
@@ -1325,14 +1324,16 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 .ih-r{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .ih-mais{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:40px!important}
 
-/* as nossas apps */
-.ih-apps{padding-block:0!important}
-.ih-al{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,56px)!important}
-.ih-al a{display:grid;gap:16px;align-content:start;height:100%;padding:22px;border:1px solid var(--linha);border-radius:14px;text-decoration:none;transition:border-color .2s}
-.ih-al img{width:52px;height:52px;border-radius:12px;display:block}.ih-al b{font-size:19px;letter-spacing:-.01em;display:block}.ih-al span{font-size:16px;color:var(--suave);line-height:1.4}
-@media (hover:hover){.ih-al a:hover{border-color:var(--tinta)}}
-@media (max-width:1000px){.ih-al{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.ih-al{grid-template-columns:minmax(0,1fr);gap:0}.ih-al a{grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border:0;border-top:1px solid var(--linha);border-radius:0}.ih-al li:last-child a{border-bottom:1px solid var(--linha)}}
+/* as nossas apps: ecrãs verdadeiros, a sair do fundo da secção */
+.ih-apps{background:#050a16 radial-gradient(70% 60% at 50% 100%,#12389c 0,#0b1f5c 38%,transparent 100%);color:#fff;color-scheme:dark;padding-top:clamp(64px,8vw,120px);overflow:hidden}
+.ih-apps .ih-sub{color:#c9d3e6}
+.ih-al{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4vw,60px)!important}
+.ih-al a{display:grid;height:100%;grid-template-rows:1fr auto;gap:clamp(24px,2.4vw,36px);text-decoration:none;color:inherit}
+.ih-al b{font-size:21px;letter-spacing:-.015em;display:block}.ih-al span{font-size:16px;color:#c9d3e6;line-height:1.4;display:block;margin-top:2px}
+.ih-al .ih-tl{display:block;margin:0;height:clamp(250px,25vw,372px);overflow:hidden;border:5px solid #020409;border-bottom:0;border-radius:30px 30px 0 0;background:#020409;box-shadow:0 0 0 1px #46557a;transition:transform .5s cubic-bezier(.23,1,.32,1);transform:translateY(12px)}
+.ih-tl img{width:100%;height:auto;display:block;border-radius:24px 24px 0 0}
+@media (hover:hover){.ih-al a:hover .ih-tl{transform:none}.ih-al a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+@media (max-width:900px){.ih-al{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(max(4vw,16px)*-1)!important;padding-inline:max(4vw,16px)!important;scroll-padding-inline:max(4vw,16px);scrollbar-width:none}.ih-al::-webkit-scrollbar{display:none}.ih-al li{flex:0 0 min(62vw,260px);scroll-snap-align:start}.ih-tl{height:min(94vw,390px)}}
 
 /* passos */
 .ih-pa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin-top:clamp(32px,4vw,56px)!important}
@@ -1462,6 +1463,14 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
     <li><a class="ih-card" href="demos/quadro/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/quadro.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Ardósia com uma equação, livros, maçã e lápis"></div><div class="ih-c"><h3 translate="no">Quadro</h3><span>Ver demo</span></div><p class="ih-su">Explicações. Turmas, vagas e inscrições no mesmo sítio.</p></a><p class="ih-ac"><a href="#conta" data-pedir="quadro">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="quadro" aria-label="Ver o vídeo do modelo Quadro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
   </ul></section>
 
+  <section class="ih-apps" id="apps"><div class="ih-m"><h2>Também fazemos apps</h2><p class="ih-su ih-sub">Para a casa, o carro, as contas e a televisão.</p><ul class="ih-al">
+    <li><a href="awplayer/"><div><b translate="no">AWplayer</b><span>TV, filmes e séries</span></div><span class="ih-tl"><img src="img/apps/awplayer-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app AWplayer: menu com TV em direto, filmes e séries"></span></a></li>
+    <li><a href="onyx/"><div><b translate="no">Onyx</b><span>As contas da casa</span></div><span class="ih-tl"><img src="img/apps/onyx-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app Onyx: quanto sobra este mês e quanto dá para gastar por dia"></span></a></li>
+    <li><a href="cockpit/"><div><b translate="no">Cockpit</b><span>O diário do teu carro</span></div><span class="ih-tl"><img src="img/apps/cockpit-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app Cockpit: consumo, quilómetros e avisos do carro"></span></a></li>
+    <li><a href="freezer/"><div><b translate="no">Freezer</b><span>O que tens na arca</span></div><span class="ih-tl"><img src="img/apps/freezer-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app Freezer: lista do que está na arca, com as validades"></span></a></li>
+    <li><a href="tv-remote/"><div><b translate="no">Comando TV</b><span>A TV no telemóvel</span></div><span class="ih-tl"><img src="img/apps/comando-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app Comando TV: comando com setas, volume e atalhos para apps"></span></a></li>
+  </ul></div></section>
+
   <section class="ih-m ih-s ih-exp" id="experimentar"><h2>Experimenta com o teu negócio</h2><p class="ih-su ih-sub">Escreve o nome, escolhe o tipo e a cor.</p>
       <div class="builder" id="builder">
         <div class="bl-stage">
@@ -1504,14 +1513,6 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
   </section>
 
   <section class="ih-caso ih-s" id="caso"><figure class="ih-m"><blockquote>“Ajuda muito a gerir, tanto a nível financeiro como a agilizar as marcações. Foi um passo em frente para o negócio.”</blockquote><figcaption class="ih-r"><span><b>Xana</b><br><span translate="no">AT Beauty Studio &amp; Estética</span></span><a class="ih-b ih-l" href="https://beautystudio.pt" target="_blank" rel="noopener">Ver o site dela</a></figcaption></figure><p class="ih-m ih-mais"><span>Também no ar: <a href="https://inesdigitalstudio.pt" target="_blank" rel="noopener" translate="no">Inês Digital Studio</a></span><a href="#trabalho">Ver todo o trabalho</a></p></section>
-
-  <section class="ih-m ih-s ih-apps" id="apps"><h2>Também fazemos apps</h2><ul class="ih-al">
-    <li><a href="awplayer/"><img src="img/apps/awplayer.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">AWplayer</b><span>TV, filmes e séries</span></div></a></li>
-    <li><a href="onyx/"><img src="img/apps/onyx.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">Onyx</b><span>As contas da casa</span></div></a></li>
-    <li><a href="cockpit/"><img src="img/apps/cockpit.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">Cockpit</b><span>O diário do teu carro</span></div></a></li>
-    <li><a href="freezer/"><img src="img/apps/freezer.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">Freezer</b><span>O que tens na arca</span></div></a></li>
-    <li><a href="tv-remote/"><img src="img/apps/comando.svg" width="52" height="52" alt="" loading="lazy"><div><b>Comando TV</b><span>A TV no telemóvel</span></div></a></li>
-  </ul></section>
 
   <section class="ih-m ih-s" id="como"><h2>Só pagas depois de ver</h2><ol class="ih-pa"><li><h3>Escolhes um modelo</h3><p class="ih-su">O que mais se aproxima do teu trabalho.</p></li><li><h3>Contas-nos o teu negócio</h3><p class="ih-su">Respondes a umas perguntas e escolhes os extras.</p></li><li><h3>Vês o site antes de pagar</h3><p class="ih-su">Montamos com os teus dados. Se não gostares, não pagas nada.</p></li><li><h3>Publicamos e cuidamos</h3><p class="ih-su">O dia a dia mudas tu, num painel simples.</p></li></ol></section>
 
