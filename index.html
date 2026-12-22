@@ -1327,6 +1327,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 /* as nossas apps: ecrãs verdadeiros, a sair do fundo da secção */
 .ih-apps{background:#050a16 radial-gradient(70% 60% at 50% 100%,#12389c 0,#0b1f5c 38%,transparent 100%);color:#fff;color-scheme:dark;padding-top:clamp(64px,8vw,120px);overflow:hidden}
 .ih-apps .ih-sub{color:#c9d3e6}
+.ih-at{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}.ih-ap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.ih-ap p{font-size:19px}.ih-ap .ih-b{background:#fff;color:#0b1220}@media (hover:hover){.ih-ap .ih-b:hover{background:#dfe6fb;color:#0b1220}}
 .ih-al{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4vw,60px)!important}
 .ih-al a{display:grid;height:100%;grid-template-rows:1fr auto;gap:clamp(24px,2.4vw,36px);text-decoration:none;color:inherit}
 .ih-al b{font-size:21px;letter-spacing:-.015em;display:block}.ih-al span{font-size:16px;color:#c9d3e6;line-height:1.4;display:block;margin-top:2px}
@@ -1463,7 +1464,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
     <li><a class="ih-card" href="demos/quadro/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/quadro.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Ardósia com uma equação, livros, maçã e lápis"></div><div class="ih-c"><h3 translate="no">Quadro</h3><span>Ver demo</span></div><p class="ih-su">Explicações. Turmas, vagas e inscrições no mesmo sítio.</p></a><p class="ih-ac"><a href="#conta" data-pedir="quadro">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="quadro" aria-label="Ver o vídeo do modelo Quadro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
   </ul></section>
 
-  <section class="ih-apps" id="apps"><div class="ih-m"><h2>Também fazemos apps</h2><p class="ih-su ih-sub">Para a casa, o carro, as contas e a televisão.</p><ul class="ih-al">
+  <section class="ih-apps" id="apps"><div class="ih-m"><div class="ih-at"><div><h2>Também fazemos apps</h2><p class="ih-su ih-sub">Para a casa, o carro, as contas e a televisão.</p></div><div class="ih-ap"><p>Precisas de uma à tua medida?</p><a class="ih-b" href="#conta" data-pedir="app">Pedir uma app</a></div></div><ul class="ih-al">
     <li><a href="awplayer/"><div><b translate="no">AWplayer</b><span>TV, filmes e séries</span></div><span class="ih-tl"><img src="img/apps/awplayer-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app AWplayer: menu com TV em direto, filmes e séries"></span></a></li>
     <li><a href="onyx/"><div><b translate="no">Onyx</b><span>As contas da casa</span></div><span class="ih-tl"><img src="img/apps/onyx-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app Onyx: quanto sobra este mês e quanto dá para gastar por dia"></span></a></li>
     <li><a href="cockpit/"><div><b translate="no">Cockpit</b><span>O diário do teu carro</span></div><span class="ih-tl"><img src="img/apps/cockpit-ecra.webp" width="540" height="960" loading="lazy" decoding="async" alt="Ecrã da app Cockpit: consumo, quilómetros e avisos do carro"></span></a></li>
@@ -1528,7 +1529,7 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
   document.getElementById("precoMens").innerHTML=`Em vez de <s>100 €</s>, com ${bf.mesesGratis} meses de manutenção grátis. Até 31 de dezembro, com o código <b>${bf.codigo}</b>.`; })();
 </script>
 
-  <section class="ih-m ih-s ih-du" id="duvidas"><h2>Dúvidas</h2><div><details open><summary>Preciso de perceber de informática?</summary><p class="ih-su">Não. Nós montamos tudo. Mudar um preço, um texto ou um horário fazes num painel simples, e se ficares com dúvidas abres um pedido de suporte.</p></details><details><summary>O que é um “modelo”?</summary><p class="ih-su">É um site já pronto para um tipo de negócio. Adaptamo-lo às tuas cores, fotos, preços e serviços, e fica com o teu nome.</p></details><details><summary>O que preciso de vos dar?</summary><p class="ih-su">Fotografias, textos, preços e horários. Se ainda não tiveres tudo, começamos com o que existe e acrescentamos depois.</p></details><details><summary>O site é meu?</summary><p class="ih-su">Sim. O domínio fica registado em teu nome e, se um dia quiseres sair, entregamos-te o projeto.</p></details><details><summary>Quem trata do domínio?</summary><p class="ih-su">Escolhes tu. Podes registá-lo em <a href="https://www.dominios.pt" target="_blank" rel="noopener">dominios.pt</a> e nós ligamo-lo ao site, ou tratamos nós do registo com os teus dados. Paga-se à parte, uma vez por ano.</p></details><details><summary>Como pago o site e a manutenção?</summary><p class="ih-su">Na tua área de cliente, numa página segura do Stripe, com cartão ou MB Way. Também podes pagar por transferência.</p></details><details><summary>Como é que os meus clientes me pagam?</summary><p class="ih-su">Mostramos no site como aceitas pagamentos: MB Way, transferência ou dinheiro. Se quiseres que paguem no próprio site, há o extra de pagamentos online.</p></details><details><summary>Posso cancelar a manutenção?</summary><p class="ih-su">Quando quiseres. Sem ela, o site continua online. Deixas só de ter as alterações e a ajuda incluídas.</p></details></div></section>
+  <section class="ih-m ih-s ih-du" id="duvidas"><h2>Dúvidas</h2><div><details open><summary>Preciso de perceber de informática?</summary><p class="ih-su">Não. Nós montamos tudo. Mudar um preço, um texto ou um horário fazes num painel simples, e se ficares com dúvidas abres um pedido de suporte.</p></details><details><summary>O que é um “modelo”?</summary><p class="ih-su">É um site já pronto para um tipo de negócio. Adaptamo-lo às tuas cores, fotos, preços e serviços, e fica com o teu nome.</p></details><details><summary>O que preciso de vos dar?</summary><p class="ih-su">Fotografias, textos, preços e horários. Se ainda não tiveres tudo, começamos com o que existe e acrescentamos depois.</p></details><details><summary>O site é meu?</summary><p class="ih-su">Sim. O domínio fica registado em teu nome e, se um dia quiseres sair, entregamos-te o projeto.</p></details><details><summary>Quem trata do domínio?</summary><p class="ih-su">Escolhes tu. Podes registá-lo em <a href="https://www.dominios.pt" target="_blank" rel="noopener">dominios.pt</a> e nós ligamo-lo ao site, ou tratamos nós do registo com os teus dados. Paga-se à parte, uma vez por ano.</p></details><details><summary>Como pago o site e a manutenção?</summary><p class="ih-su">Na tua área de cliente, numa página segura do Stripe, com cartão ou MB Way. Também podes pagar por transferência.</p></details><details><summary>Como é que os meus clientes me pagam?</summary><p class="ih-su">Mostramos no site como aceitas pagamentos: MB Way, transferência ou dinheiro. Se quiseres que paguem no próprio site, há o extra de pagamentos online.</p></details><details><summary>E quanto custa uma app?</summary><p class="ih-su">Depende do que ela faz. Contas-nos a ideia e respondemos com o valor e o prazo, ou dizemos-te se não conseguimos fazê-la. A promoção dos 50 € é só para sites.</p></details><details><summary>Posso cancelar a manutenção?</summary><p class="ih-su">Quando quiseres. Sem ela, o site continua online. Deixas só de ter as alterações e a ajuda incluídas.</p></details></div></section>
 </main>
 
 <div id="portfolio" hidden>
@@ -1659,6 +1660,17 @@ const PRECISAS = [
   { id:"prazo", label:"Para quando precisas do site?", type:"select", opts:["O mais cedo possível","Dentro de 1 mês","De 1 a 3 meses","Sem pressa"] },
   { id:"referencia", label:"Há algum site de que gostes? Deixa o link", type:"text" }
 ];
+/* Apps à medida: poucas perguntas e sem preço. O valor depende sempre da app e é dado na resposta ao pedido. */
+const APP_Q = [
+  { id:"negocio", label:"Que nome damos ao projeto?", type:"text", req:true, hint:"O nome da app, do teu negócio ou o teu." },
+  { id:"appFaz", label:"O que deve a app fazer?", type:"textarea", req:true },
+  { id:"appQuem", label:"Quem a vai usar?", type:"radio", opts:["Só eu","A minha equipa","Os meus clientes","Qualquer pessoa"], req:true },
+  { id:"appOnde", label:"Onde tem de funcionar?", type:"checks", opts:["Telemóvel Android","iPhone","Computador"], req:true },
+  { id:"prazo", label:"Para quando precisas dela?", type:"select", opts:["O mais cedo possível","Dentro de 1 mês","De 1 a 3 meses","Sem pressa"], req:true },
+  { id:"contacto", label:"Como preferes que te contactemos?", type:"radio", opts:["Email","Telefone","WhatsApp"], req:true }
+];
+const ehApp = (p) => (p?.template ?? p?.id) === "app";
+const perguntasDe = (t) => ehApp(t) ? APP_Q : [...NEGOCIO,...t.perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
 const NOTAS = [{ id:"notas", label:"Mais alguma coisa que devamos saber?", type:"textarea" }];
 /* Preço fixo: igual para todos os modelos */
 const PRECO = { montagem: 100, mensal: 15 };
@@ -1743,7 +1755,8 @@ const TEMPLATES = [
       { id:"pacotes", label:"Vendes pacotes de aulas?", type:"radio", opts:["Sim","Não"] },
       { id:"plataformaAulas", label:"Que plataforma usas nas aulas online?", type:"checks", opts:["Zoom","Teams","Google Meet","Ainda não dou aulas online"] },
       { id:"turmas", label:"Quantas turmas ou grupos tens?", type:"number" }
-    ]}
+    ]},
+  { id:"app", nome:"App à medida", para:"Por orçamento", perguntas:[] }
 ];
 
 /* ---------- miniaturas desenhadas para os templates novos ---------- */
@@ -1835,7 +1848,7 @@ async function firebaseStore(cfg){
     async reset(email){ await A.sendPasswordResetEmail(auth,email); },
     async signOut(){ await A.signOut(auth); },
     async isAdmin(){ try{ return (await F.getDoc(F.doc(db,"admins",auth.currentUser.uid))).exists(); }catch(e){ return false; } },
-    async createPedido(d){ await F.addDoc(F.collection(db,"pedidos"),{...d,criadoEm:F.serverTimestamp(),atualizadoEm:F.serverTimestamp()}); avisarEmail("AW: novo orçamento",`${d.respostas?.negocio||""} (${d.template})\n${d.nome||""} · ${d.telefone||d.email||""}\nProposta: ${d.respostas?.budgetMontagem??"?"} € + ${d.respostas?.budgetMensal??"?"} €/mês${d.respostas?.cupao?`\nCódigo: ${d.respostas.cupao}`:""}\nhttps://awdigital.pt/#gestao`); },
+    async createPedido(d){ await F.addDoc(F.collection(db,"pedidos"),{...d,criadoEm:F.serverTimestamp(),atualizadoEm:F.serverTimestamp()}); avisarEmail("AW: novo orçamento",`${d.respostas?.negocio||""} (${d.template})\n${d.nome||""} · ${d.telefone||d.email||""}\n${d.template==="app"?"App à medida, por orçamento":`Proposta: ${d.respostas?.budgetMontagem??"?"} € + ${d.respostas?.budgetMensal??"?"} €/mês`}${d.respostas?.cupao?`\nCódigo: ${d.respostas.cupao}`:""}\nhttps://awdigital.pt/#gestao`); },
     async myPedidos(){ const q=F.query(F.collection(db,"pedidos"),F.where("uid","==",auth.currentUser.uid)); return (await F.getDocs(q)).docs.map(norm).sort(byDate); },
     async allPedidos(){ return (await F.getDocs(F.collection(db,"pedidos"))).docs.map(norm).sort(byDate); },
     async updatePedido(id,patch){ await F.updateDoc(F.doc(db,"pedidos",id),{...patch,atualizadoEm:F.serverTimestamp()}); },
@@ -1900,6 +1913,7 @@ const CONTEUDO={
   quadro:[C_LOGO,{k:"disciplinas",t:"Disciplinas e preços",tipo:"lista",h:"Uma linha por disciplina e nível.",cols:["Disciplina","Nível","Formato","Preço (€)"],ex:["Matemática","Secundário","Individual, 60 min","20"]},
     {k:"turmas",t:"Turmas e horários",tipo:"lista",h:"As turmas que já tens, para criar as salas.",cols:["Turma","Dia e hora","Onde (presencial ou online)"],ex:["Mat 12.º A","Terça 18:00","Online"]},C_SOBRE,C_CONT]
 };
+CONTEUDO.app=[C_LOGO,{k:"materiais",t:"Materiais",tipo:"ficheiros",h:"Desenhos, exemplos, listas ou ficheiros que a app deva usar."},{k:"notas",t:"O que não pode faltar",tipo:"texto",h:"O que é mesmo essencial, por ordem de importância."}];
 const itensDe=p=>CONTEUDO[p.template]||[C_LOGO,{k:"fotos",t:"Fotografias",tipo:"ficheiros",h:"Do espaço, da equipa e dos trabalhos."},C_SOBRE,C_CONT];
 const itemFeito=(p,it)=>{ const c=(p.conteudo||{})[it.k]||{}, ck=(p.checklist||{})[it.k]||{};
   if(it.tipo==="ficheiros") return (p.ficheiros||[]).some(f=>f.item===it.k)||!!(c.nota||ck.nota)||!!ck.ok;
@@ -1971,7 +1985,7 @@ async function renderApp(){
 function authHTML(){
   const c=authMode==="criar", t=pendingTpl!==null?TEMPLATES[pendingTpl]:null;
   return `<div class="narrow">
-    ${isSupport()?`<p>Para abrir um pedido de suporte, cria a tua conta ou entra. Respondemos em 1 dia útil.</p>`:t?`<p>Vais pedir um site com o modelo <strong>${t.nome}</strong>. Primeiro, cria a tua conta ou entra.</p>`:`<p class="muted">Com a conta pedes o teu site e acompanhas o pedido.</p>`}
+    ${isSupport()?`<p>Para abrir um pedido de suporte, cria a tua conta ou entra. Respondemos em 1 dia útil.</p>`:t&&ehApp(t)?`<p>Vais pedir uma <strong>app à medida</strong>. Primeiro, cria a tua conta ou entra.</p>`:t?`<p>Vais pedir um site com o modelo <strong>${t.nome}</strong>. Primeiro, cria a tua conta ou entra.</p>`:`<p class="muted">Com a conta pedes o teu site ou a tua app e acompanhas o pedido.</p>`}
     <div class="seg" role="group" aria-label="Conta"><button type="button" data-m="criar" aria-pressed="${c}">Criar conta</button><button type="button" data-m="entrar" aria-pressed="${!c}">Entrar</button></div>
     <form id="authForm" novalidate>
       ${c?`<label class="f"><span>Nome</span><input type="text" name="nome" autocomplete="name" required></label>
@@ -2010,25 +2024,27 @@ function bindAuth(){
 function field(q){
   const n=`name="${q.id}"`, star=q.req?" *":"", hint=q.hint?`<small>${q.hint}</small>`:"";
   if(q.type==="text"||q.type==="number") return `<label class="f"><span>${q.label}${star}</span><input type="${q.type}" ${n} ${q.type==="number"?'min="0" inputmode="numeric"':""}${q.req?" required":""}>${hint}</label>`;
-  if(q.type==="textarea") return `<label class="f"><span>${q.label}</span><textarea ${n}></textarea></label>`;
+  if(q.type==="textarea") return `<label class="f"><span>${q.label}${star}</span><textarea ${n}${q.req?" required":""}></textarea>${hint}</label>`;
   if(q.type==="select") return `<label class="f"><span>${q.label}${star}</span><select ${n}${q.req?" required":""}><option value="">Escolhe uma opção</option>${q.opts.map(o=>`<option>${o}</option>`).join("")}</select></label>`;
   const type=q.type==="radio"?"radio":"checkbox";
   return `<fieldset class="f"><legend>${q.label}${star}</legend><div class="opts">${q.opts.map(o=>`<label class="opt"><input type="${type}" ${n} value="${esc(o)}"${type==="radio"&&q.req?" required":""}>${o}</label>`).join("")}</div>${hint}</fieldset>`;
 }
 function briefHTML(ti){
-  const t=TEMPLATES[ti];
+  const t=TEMPLATES[ti], app=ehApp(t);
   return `<div class="narrow"><form id="brief" novalidate>
-    <fieldset class="f tpl-pick"><legend>Template</legend><div class="opts">
+    <fieldset class="f tpl-pick"><legend>O que queres pedir?</legend><div class="opts">
       ${TEMPLATES.map((x,i)=>`<label class="opt"><input type="radio" name="template" value="${i}"${i===ti?" checked":""}><b>${x.nome}</b><small>${x.para}</small></label>`).join("")}
     </div></fieldset>
+    ${app?`<h3>Sobre a app</h3>${APP_Q.map(field).join("")}
+    <h3>Preço</h3><p class="muted">Cada app tem o seu preço, conforme o que faz. Lemos o teu pedido e dizemos-te se conseguimos fazê-la, quanto custa e quanto demora. Só avançamos se aceitares.</p>`:`
     <h3>Sobre o teu negócio</h3>${NEGOCIO.map(field).join("")}
     <h3>Sobre o teu trabalho: ${t.para.toLowerCase()}</h3>${t.perguntas.map(field).join("")}
     <h3>O que precisas</h3>${PRECISAS.map(field).join("")}
     <h3>Preço</h3><p class="muted"><b>${PRECO.montagem} €</b> para pôr o site no ar e <b>${PRECO.mensal} €/mês</b>, com o primeiro mês grátis.${cupaoValido("FIMDEANO")?" Até 31 de dezembro, com o código FIMDEANO, a montagem fica a 50 € e são 3 meses de manutenção grátis.":""} Só pagas depois de veres o site pronto.</p>${PROPOSTA.map(field).join("")}
     <label class="f"><span>Código de desconto</span><div class="cup-row"><input name="cupao" id="cupIn" autocomplete="off" placeholder="Por exemplo, FIMDEANO"></div><p class="cup-msg" id="cupMsg" aria-live="polite"></p></label>
     <p class="total-box" id="totalBox" aria-live="polite"></p>
-    <h3>Notas</h3>${NOTAS.map(field).join("")}
-    <label class="consent"><input type="checkbox" name="consent" required><span>Aceito que estes dados sejam usados para prepararem o meu site, conforme a <a href="#contacto">política de privacidade</a>.</span></label>
+    <h3>Notas</h3>${NOTAS.map(field).join("")}`}
+    <label class="consent"><input type="checkbox" name="consent" required><span>Aceito que estes dados sejam usados para prepararem ${app?"o meu orçamento":"o meu site"}, conforme a <a href="#contacto">política de privacidade</a>.</span></label>
     <p class="err" id="briefErr" role="alert"></p>
     <p class="muted" style="font-size:.9rem;margin:.4rem 0 1rem">Usamos estes dados só para responder ao teu pedido. Vê a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
     <div class="ctas"><button class="btn solid" type="submit">Enviar pedido</button><button class="btn" type="button" id="cancelBrief">Cancelar</button></div>
@@ -2039,46 +2055,46 @@ function collect(form,qs){
   qs.forEach(q=>{ if(q.type==="checks"){ const v=fd.getAll(q.id); if(v.length) out[q.id]=v; } else { const v=(fd.get(q.id)||"").toString().trim(); if(v) out[q.id]=v; } });
   return out;
 }
+let briefKeep={}; /* o que já foi escrito não se perde ao trocar de modelo */
 function bindBrief(){
   const f=$("brief"), err=$("briefErr");
   f.querySelectorAll("[name=template]").forEach(r=>r.addEventListener("change",()=>{
-    const keep=collect(f,[...NEGOCIO,...PRECISAS,...PROPOSTA,...NOTAS]); pendingTpl=+r.value; renderApp();
+    const keep=briefKeep={...briefKeep,...collect(f,perguntasDe(TEMPLATES[pendingTpl]))}; pendingTpl=+r.value; renderApp();
     const nf=$("brief"); Object.entries(keep).forEach(([k,v])=>{ const els=nf.querySelectorAll(`[name="${k}"]`);
       els.forEach(el=>{ if(el.type==="radio"||el.type==="checkbox") el.checked=[].concat(v).includes(el.value); else el.value=v; }); });
     nf.querySelector(`[name=template][value="${r.value}"]`).focus();
   }));
-  $("cancelBrief").addEventListener("click",()=>{ pendingTpl=null; renderApp(); });
+  $("cancelBrief").addEventListener("click",()=>{ pendingTpl=null; briefKeep={}; renderApp(); });
   const tot=()=>{ const cup=cupaoValido(f.cupao.value), raw=f.cupao.value.trim(), msg=$("cupMsg");
     const ex=[...f.querySelectorAll('[name="extras"]:checked')].map(i=>(EXTRAS.find(e=>extraLabel(e)===i.value)||[0,0])[1]).reduce((a,b)=>a+b,0);
     const m=(cup?cup.montagem:PRECO.montagem)+ex;
     msg.className="cup-msg"+(raw?(cup?" ok":" bad"):""); msg.textContent=raw?(cup?`Código ${cup.codigo} aplicado: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} € e ${cup.mesesGratis} meses de manutenção grátis.`:"Este código não é válido ou já terminou."):"";
     $("totalBox").textContent=`Total: ${m} € para pôr o site no ar + ${PRECO.mensal} €/mês (${cup&&cup.mesesGratis?cup.mesesGratis+" meses grátis":"primeiro mês grátis"}).`; };
-  f.cupao.addEventListener("input",tot); f.querySelectorAll('[name="extras"]').forEach(i=>i.addEventListener("change",tot));
-  tot();
+  if(f.cupao){ f.cupao.addEventListener("input",tot); f.querySelectorAll('[name="extras"]').forEach(i=>i.addEventListener("change",tot)); tot(); }
   f.addEventListener("submit",async e=>{
     e.preventDefault(); err.textContent="";
-    const t=TEMPLATES[pendingTpl], qs=[...NEGOCIO,...t.perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
+    const t=TEMPLATES[pendingTpl], qs=perguntasDe(t);
     const respostas=collect(f,qs);
     const ex=(respostas.extras||[]).map(l=>(EXTRAS.find(e=>extraLabel(e)===l)||[0,0])[1]);
-    const cup=cupaoValido(f.cupao?.value);
-    respostas.budgetMontagem=String((cup?cup.montagem:PRECO.montagem)+ex.reduce((a,b)=>a+b,0)); respostas.budgetMensal=String(PRECO.mensal);
+    const cup=ehApp(t)?null:cupaoValido(f.cupao?.value);
+    if(!ehApp(t)){ respostas.budgetMontagem=String((cup?cup.montagem:PRECO.montagem)+ex.reduce((a,b)=>a+b,0)); respostas.budgetMensal=String(PRECO.mensal); }
     if(cup) respostas.cupao=`${cup.srv||cup.codigo} (${cup.nome}: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} €${cup.mesesGratis?`, ${cup.mesesGratis} meses de manutenção grátis`:""})`;
     const falta=qs.find(q=>q.req&&!respostas[q.id]);
-    if(falta){ err.textContent=`Falta responder: ${falta.label}.`; f.querySelector(`[name="${falta.id}"]`)?.focus(); return; }
+    if(falta){ err.textContent=`Falta responder: ${falta.label.replace(/[?.]$/,"")}.`; f.querySelector(`[name="${falta.id}"]`)?.focus(); return; }
     if(!f.consent.checked){ err.textContent="Para enviarmos o orçamento, precisamos que aceites o uso destes dados."; return; }
     const btn=f.querySelector("[type=submit]"); btn.disabled=true;
     try{
       await store.createPedido({uid:user.uid,nome:user.nome||"",email:user.email||"",telefone:user.telefone||"",template:t.id,respostas,estado:"recebido"});
-      pendingTpl=null; tab="meus"; await renderApp();
-      $("listArea").insertAdjacentHTML("afterbegin",`<p class="ok" role="status">Proposta enviada. A nossa resposta aparece aqui na tua conta.</p>`);
+      pendingTpl=null; briefKeep={}; tab="meus"; await renderApp();
+      $("listArea").insertAdjacentHTML("afterbegin",`<p class="ok" role="status">${ehApp(t)?"Pedido enviado. Respondemos aqui, na tua conta, com o valor e o prazo.":"Proposta enviada. A nossa resposta aparece aqui na tua conta."}</p>`);
     }catch(ex){ err.textContent=errMsg(ex); btn.disabled=false; }
   });
 }
 
 /* ---- listas de pedidos ---- */
-const tplOf=id=>TEMPLATES.find(t=>t.id===id)||{nome:id,perguntas:[]};
+const tplOf=id=>TEMPLATES.find(t=>t.id===id)||{id,nome:id,perguntas:[]};
 function answersHTML(p){
-  const qs=[...NEGOCIO,...tplOf(p.template).perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
+  const qs=perguntasDe(tplOf(p.template));
   const rows=qs.filter(q=>p.respostas?.[q.id]).map(q=>`<dt>${q.label}</dt><dd>${esc([].concat(p.respostas[q.id]).join(", "))}</dd>`).join("");
   return `<dl class="answers">${rows}</dl>`;
 }
@@ -2111,7 +2127,7 @@ function pagHTML(p){
     :inSite&&val>0?`<button class="btn solid small" type="button" data-pag="${tipo}" data-id="${esc(p.id)}" data-link="${esc(link)}">${btn}</button>`
     :link?`<a class="btn solid small" href="${esc(link)}" target="_blank" rel="noopener">${btn}</a>`:"";
   const dom=Number((p.orcamento||{}).dominio)||0;
-  const ctas=`${row(g.montagemPaga,dom?"Montagem e domínio pagos. Obrigado!":"Montagem paga. Obrigado!",lm,dom?`Pagar a montagem e o domínio (${eur(mont)})`:`Pagar a montagem (${eur(mont)})`,"montagem",mont)}
+  const ctas=`${row(g.montagemPaga,ehApp(p)?"App paga. Obrigado!":dom?"Montagem e domínio pagos. Obrigado!":"Montagem paga. Obrigado!",lm,ehApp(p)?`Pagar a app (${eur(mont)})`:dom?`Pagar a montagem e o domínio (${eur(mont)})`:`Pagar a montagem (${eur(mont)})`,"montagem",mont)}
     ${g.mensalAtiva&&g.mensalCancelada?`<p class="muted">Manutenção cancelada: fica ativa até ${g.mensalFim?fmtDate(g.mensalFim):"ao fim do mês já pago"} e não voltas a ser cobrado.</p>`
       :g.mensalAtiva?`<p class="ok">Manutenção ativa: é cobrada automaticamente todos os meses.</p>${inSite&&g.stripeSubscricao?`<button class="btn small" type="button" data-cancel="${esc(p.id)}">Cancelar a manutenção</button>`:""}`
       :!g.mensalAtiva&&g.mensalCancelada&&g.mensalFim?`<p class="muted">A manutenção terminou a ${fmtDate(g.mensalFim)}.</p>${row(false,"",ln,`Voltar a ativar a manutenção (${eur(mens)} por mês)`,"mensal",mens)}`
@@ -2147,7 +2163,8 @@ async function abrirPagamento(id,tipo,link,titulo){
 $("pagDlg").addEventListener("close",()=>{ if(pagCheckout){ try{pagCheckout.destroy();}catch(e){} pagCheckout=null; } });
 /* ---- Projeto: fases, o meu site, o que preciso de ti, domínio ---- */
 const faseIdx=p=>Math.max(0,FASES.findIndex(f=>f[0]===(p.fase||"conteudos")));
-function fasesHTML(p){ const i=faseIdx(p); return `<ol class="fases">${FASES.map((f,k)=>`<li class="${k<i?"feito":k===i?"agora":""}"${k===i?' aria-current="step"':""}><b>${k<i?"Feito":k===i?"Agora":"Depois"}</b>${f[1]}</li>`).join("")}</ol>`; }
+const FASES_APP=[["conteudos","À espera dos teus materiais"],["a-fazer","A fazer a tua app"],["revisao","Em revisão contigo"],["publicado","Entregue"]];
+function fasesHTML(p){ const i=faseIdx(p); return `<ol class="fases">${(ehApp(p)?FASES_APP:FASES).map((f,k)=>`<li class="${k<i?"feito":k===i?"agora":""}"${k===i?' aria-current="step"':""}><b>${k<i?"Feito":k===i?"Agora":"Depois"}</b>${f[1]}</li>`).join("")}</ol>`; }
 const fmtTam=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
 function filesHTML(p,item){ const fs=(p.ficheiros||[]).filter(f=>f.item===item); return fs.length?`<span class="files">${fs.map(f=>`<a href="#" data-file="${esc(f.path)}">${esc(f.nome)}</a> <span class="muted">${fmtTam(f.tamanho||0)}</span>`).join("")}</span>`:""; }
 function registosHTML(txt,copy){
@@ -2239,6 +2256,12 @@ function projetoHTML(p){
   const site=p.siteUrl?`<p><a class="btn solid small" href="${esc(p.siteUrl)}" target="_blank" rel="noopener">Abrir o meu site</a> <span class="muted">${esc(p.siteUrl.replace(/^https?:\/\//,""))}</span></p>`:`<p class="muted">O endereço do teu site aparece aqui quando estiver publicado.</p>`;
   const manut=g.mensalAtiva?(g.mensalCancelada?`Manutenção cancelada, ativa até ${g.mensalFim?fmtDate(g.mensalFim):"ao fim do mês pago"}.`:`Manutenção ativa${g.mensalProxima?`, próxima cobrança a ${fmtDate(g.mensalProxima)}`:""}.`)+(g.mensalFalhou?` <b class="err">O último pagamento falhou: confirma o teu cartão.</b>`:""):"Manutenção ainda não ativada.";
   const itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length;
+  if(ehApp(p)) return `<div class="proj">
+    <section><h4>A minha app</h4>${fasesHTML(p)}<div style="margin-top:.8rem">${p.siteUrl?`<p><a class="btn solid small" href="${esc(p.siteUrl)}" target="_blank" rel="noopener">Abrir a minha app</a></p>`:`<p class="muted">O link para a tua app aparece aqui quando estiver pronta.</p>`}${p.manualUrl?`<p><a class="btn small" href="${esc(p.manualUrl)}" target="_blank" rel="noopener">Manual da app</a></p>`:""}${g.mensalAtiva||Number((p.orcamento||{}).mensal)>0?`<p class="muted">${manut}</p>`:""}</div></section>
+    <section><h4>O que precisamos de ti <span class="muted" style="font-weight:500">${feitos} de ${itens.length}</span></h4>
+      <p class="muted">Vai preenchendo; fica guardado e nós vemos logo no nosso painel.</p>
+      <ul class="chk">${itens.map(it=>itemHTML(p,it,true)).join("")}</ul>
+      <p class="muted" data-upmsg="${esc(p.id)}" role="status"></p></section></div>`;
   const opc=dc.opcao||"";
   return `<div class="proj">
     <section><h4>O meu site</h4>${fasesHTML(p)}<div style="margin-top:.8rem">${site}${p.manualUrl?`<p><a class="btn small" href="${esc(p.manualUrl)}" target="_blank" rel="noopener">Manual do meu site</a></p>`:""}<p class="muted">${manut}</p></div></section>
@@ -2302,10 +2325,12 @@ function bindProjeto(a,list){
   a.querySelectorAll("[data-dcheck]").forEach(b=>b.addEventListener("click",async()=>{ const p=byId(b.dataset.dcheck), out=a.querySelector(`[data-dres="${p.id}"]`); out.textContent="A verificar…";
     try{ const r=await verificarDominio(b.dataset.dom,(p.dominio||{}).registos); out.textContent=r.txt; out.className=r.ok?"ok":"muted"; }catch(e){ out.textContent="Não consegui verificar agora. Tenta daqui a pouco."; } }));
 }
-const ETAPAS=[["recebido","Por responder"],["proposta","Proposta enviada"],["aceite","Aceite"],["a-fazer","A fazer o site"],["revisao","Em revisão"],["publicado","Publicado"],["recusado","Recusado"]];
+const ETAPAS=[["recebido","Por responder"],["proposta","Proposta enviada"],["aceite","Aceite"],["a-fazer","A fazer"],["revisao","Em revisão"],["publicado","Publicado"],["recusado","Recusado"]];
 let gCli=null;
 const montDe=p=>Number((p.orcamento||{}).valor??p.respostas?.budgetMontagem??0)||0;
-const pagoOK=p=>!!(p.pagamento||{}).montagemPaga||montDe(p)===0;
+/* numa app sem valor combinado nada está pago: só conta como paga se houver um valor (0 € escrito à mão é oferta) */
+const temValor=p=>{ const v=(p.orcamento||{}).valor; return v!==undefined&&v!==null&&v!==""; };
+const pagoOK=p=>!!(p.pagamento||{}).montagemPaga||(montDe(p)===0&&(!ehApp(p)||temValor(p)));
 function etapaDe(p){ if(p.estado==="recusado") return "recusado"; if(p.estado==="orcamento-enviado") return "proposta"; if(p.estado!=="aceite") return "recebido";
   return {"a-fazer":"a-fazer",revisao:"revisao",publicado:"publicado"}[p.fase]||"aceite"; }
 function passosHTML(p,admin){
@@ -2313,42 +2338,42 @@ function passosHTML(p,admin){
   if(est==="recusado") return `<div class="prox"><b>${admin?"Pedido recusado.":"Este pedido não avançou."}</b>${admin?"":" Podes fazer um novo ou falar connosco."}</div>`;
     const itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length;
   let i=1, txt="";
-  if(est==="recebido"||est==="em-analise"){ i=1; txt=admin?"Responde ao pedido: aceita o valor do cliente ou envia outro valor.":"Estamos a ver o teu pedido. A nossa resposta aparece aqui."; }
-  else if(est==="orcamento-enviado"){ i=1; txt=admin?"Proposta enviada. À espera que o cliente aceite.":"Enviámos-te uma proposta. Vê em baixo e carrega em Aceitar ou Recusar."; }
-  else if(!pagoOK(p)){ i=3; txt=admin?"Aceite. À espera do pagamento da montagem.":"Falta só pagar a montagem, em baixo, para começarmos."; }
-  else if(p.fase==="publicado"){ i=6; txt=admin?"Site publicado.":"O teu site está no ar!"; }
+  if(est==="recebido"||est==="em-analise"){ i=1; txt=admin?(ehApp(p)?"Responde ao pedido: envia o orçamento, com o valor e o prazo.":"Responde ao pedido: aceita o valor do cliente ou envia outro valor."):"Estamos a ver o teu pedido. A nossa resposta aparece aqui."; }
+  else if(est==="orcamento-enviado"){ i=1; txt=admin?(ehApp(p)?"Orçamento enviado. À espera que o cliente aceite.":"Proposta enviada. À espera que o cliente aceite."):`Enviámos-te ${ehApp(p)?"o orçamento":"uma proposta"}. Vê em baixo e carrega em Aceitar ou Recusar.`; }
+  else if(!pagoOK(p)){ i=3; txt=admin?(ehApp(p)?"Aceite. À espera do pagamento da app.":"Aceite. À espera do pagamento da montagem."):ehApp(p)?"Falta só pagar a app, em baixo, para começarmos.":"Falta só pagar a montagem, em baixo, para começarmos."; }
+  else if(p.fase==="publicado"){ i=6; txt=ehApp(p)?(admin?"App entregue.":"A tua app está pronta!"):admin?"Site publicado.":"O teu site está no ar!"; }
   else if(!p.fase||p.fase==="conteudos"){ i=4; txt=admin?`À espera dos conteúdos do cliente (${feitos} de ${itens.length}).`:`Agora envia-nos o que precisamos, em "O que precisamos de ti" (${feitos} de ${itens.length} feito).`; }
-  else { i=5; txt=admin?"Conteúdos recebidos: faz o site e muda a fase para Publicado.":"Estamos a fazer o teu site. Avisamos-te aqui quando estiver pronto."; }
-  const P=["Pedido","Proposta","Aceite","Pagamento","Conteúdos","No ar"];
+  else { i=ehApp(p)?4:5; txt=ehApp(p)?(admin?"A fazer a app. Quando a entregares, muda a fase para Publicado.":"Estamos a fazer a tua app. Avisamos-te aqui quando estiver pronta."):admin?"Conteúdos recebidos: faz o site e muda a fase para Publicado.":"Estamos a fazer o teu site. Avisamos-te aqui quando estiver pronto."; }
+  const P=ehApp(p)?["Pedido","Orçamento","Aceite","Pagamento","A fazer","Entregue"]:["Pedido","Proposta","Aceite","Pagamento","Conteúdos","No ar"];
   return `${admin?"":`<ol class="passos">${P.map((t,k)=>`<li class="${k<i?"ok":k===i?"agora":""}">${t}</li>`).join("")}</ol>`}<div class="prox"><b>${admin?"Próximo passo":"O que falta"}:</b> ${txt}</div>`;
 }
 function orcHTML(p,canAnswer){
   const o=p.orcamento; if(!o) return "";
-  return `<div class="orc"><h4>${canAnswer?"A nossa proposta":"Proposta enviada"}</h4><dl>
-    <dt>Montagem do site</dt><dd>${eur(o.valor)}</dd>
+  return `<div class="orc"><h4>${ehApp(p)?"O nosso orçamento":canAnswer?"A nossa proposta":"Proposta enviada"}</h4><dl>
+    <dt>${ehApp(p)?"Fazer a app":"Montagem do site"}</dt><dd>${eur(o.valor)}</dd>
     <dt>Manutenção</dt><dd>${o.mensal!==undefined&&o.mensal!==null&&o.mensal!==""?eur(o.mensal)+" por mês":"Não incluída"}</dd>
     ${o.prazo?`<dt>Prazo</dt><dd>${esc(o.prazo)}</dd>`:""}</dl>
     ${o.mensagem?`<p>${esc(o.mensagem)}</p>`:""}
-    ${canAnswer&&p.estado==="orcamento-enviado"?`<div class="ctas"><button class="btn solid small" type="button" data-acc="${p.id}">Aceitar proposta</button><button class="btn small" type="button" data-rec="${p.id}">Recusar</button></div>`:""}
-    ${p.estado==="aceite"&&canAnswer?`<p class="ok">Aceitaste esta proposta.</p>`:""}
+    ${canAnswer&&p.estado==="orcamento-enviado"?`<div class="ctas"><button class="btn solid small" type="button" data-acc="${p.id}">${ehApp(p)?"Aceitar orçamento":"Aceitar proposta"}</button><button class="btn small" type="button" data-rec="${p.id}">Recusar</button></div>`:""}
+    ${p.estado==="aceite"&&canAnswer?`<p class="ok">Aceitaste ${ehApp(p)?"este orçamento":"esta proposta"}.</p>`:""}
   </div>`;
 }
 function renderMine(list){
   const a=$("listArea");
   const head=`<div class="list-head"><h2>Os meus pedidos</h2><button class="btn solid small" type="button" id="newReq">Novo pedido</button></div>`;
   a.innerHTML=head+(list.length?list.map(p=>`<article class="pedido">
-      <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ESTADOS[p.estado]||esc(p.estado)}</span></div>
+      <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ehApp(p)&&p.estado==="orcamento-enviado"?"Orçamento enviado":ESTADOS[p.estado]||esc(p.estado)}</span></div>
       <p class="muted">Pedido feito a ${fmtDate(p.criadoEm)}</p>
       ${passosHTML(p,false)}
-      ${p.orcamento?`<p><b>Valor combinado:</b> montagem ${eur(p.orcamento.valor)}${Number(p.orcamento.dominio)>0?`, domínio ${eur(p.orcamento.dominio)} (1.º ano)`:""}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:`<p>A tua proposta: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>`}
-      ${p.estado==="aceite"&&!p.orcamento?`<p class="ok">Pedido aceite. Vamos entrar em contacto para começar.</p>`:""}
+      ${p.orcamento?`<p><b>${ehApp(p)&&p.estado!=="aceite"?"Orçamento":"Valor combinado"}:</b> ${ehApp(p)?"app":"montagem"} ${eur(p.orcamento.valor)}${Number(p.orcamento.dominio)>0?`, domínio ${eur(p.orcamento.dominio)} (1.º ano)`:""}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:ehApp(p)?(p.estado==="recusado"?"":`<p>Preço por orçamento: respondemos aqui com o valor e o prazo.</p>`):`<p>A tua proposta: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>`}
+      ${p.estado==="aceite"&&!p.orcamento&&!ehApp(p)?`<p class="ok">Pedido aceite. Vamos entrar em contacto para começar.</p>`:""}
       ${p.estado==="recusado"&&!p.orcamento?`<p class="muted">Desta vez não conseguimos avançar com este pedido. Podes fazer um novo ou falar connosco.</p>`:""}
       ${orcHTML(p,true)}
       ${pagHTML(p)}
       ${projetoHTML(p)}
       ${convHTML(p,false)}
       <details><summary>Ver as minhas respostas</summary>${answersHTML(p)}</details>
-    </article>`).join(""):`<p class="empty">Ainda não fizeste nenhum pedido. Escolhe um modelo e conta-nos como é o teu negócio.</p>`);
+    </article>`).join(""):`<p class="empty">Ainda não fizeste nenhum pedido. Pede um site ou uma app e conta-nos o que precisas.</p>`);
   $("newReq").addEventListener("click",()=>{ pendingTpl=0; renderApp(); });
   montarConversas(a,false);
   a.querySelectorAll("[data-cancel]").forEach(b=>b.addEventListener("click",async()=>{
@@ -2430,25 +2455,25 @@ function renderAdmin(all){
       ${pvTabsHTML(p,feitos,itens.length)}
       <div class="pvp" data-pvp="conversa" data-pid="${p.id}">${convHTML(p,true)}</div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="conteudos" data-pid="${p.id}"><section class="pv-sec"><div class="list-head" style="margin:0"><h4 style="margin:0">O que o cliente enviou <span class="muted">${feitos} de ${itens.length}</span></h4><button class="btn small" type="button" data-json="${p.id}">Descarregar tudo</button></div><ul class="chk">${itens.map(it=>itemHTML(p,it,false)).join("")}</ul></section></div>`:""}
-      <div class="pvp" data-pvp="valores" data-pid="${p.id}"><details class="orcEdit" open><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Valores e pagamento"} <span class="muted">${o.valor!==undefined&&o.valor!==null?`combinado: ${eur(o.valor)} + ${eur(o.mensal||0)}/mês`:`proposta do cliente: ${eur(p.respostas?.budgetMontagem)} + ${eur(p.respostas?.budgetMensal||0)}/mês`}</span></summary>
+      <div class="pvp" data-pvp="valores" data-pid="${p.id}"><details class="orcEdit" open><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Valores e pagamento"} <span class="muted">${o.valor!==undefined&&o.valor!==null?`combinado: ${eur(o.valor)} + ${eur(o.mensal||0)}/mês`:ehApp(p)?"app à medida, falta o teu orçamento":`proposta do cliente: ${eur(p.respostas?.budgetMontagem)} + ${eur(p.respostas?.budgetMensal||0)}/mês`}</span></summary>
       ${o.mensagem?`<p class="muted">Última mensagem enviada: «${esc(o.mensagem)}»</p>`:""}
       <form class="orcForm" data-id="${p.id}">
         <input type="hidden" name="estado" value="${esc(p.estado)}">
-        <label class="f"><span>Montagem (€)</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??p.respostas?.budgetMontagem??PRECO.montagem)}"></label>
-        <label class="f"><span>Manutenção por mês (€) <span class="muted" style="font-weight:400">opcional</span></span><input type="number" name="mensal" min="0" step="1" value="${esc(o.mensal??(/não preciso/i.test(p.respostas?.manutencao||"")?"":(p.respostas?.budgetMensal??PRECO.mensal)))}"></label>
-        <label class="f"><span>Domínio, 1.º ano (€) <span class="muted" style="font-weight:400">${querDominio(p)?"a cliente quer que tratemos":"vazio se ela o registar"}</span></span><input type="number" name="dominio" min="0" step="1" value="${esc(o.dominio??"")}"${querDominio(p)?' placeholder="Escreve o valor"':""}></label>
+        <label class="f"><span>${ehApp(p)?"Valor da app (€)":"Montagem (€)"}</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??p.respostas?.budgetMontagem??(ehApp(p)?"":PRECO.montagem))}"${ehApp(p)?' placeholder="Depende da app"':""}></label>
+        <label class="f"><span>Manutenção por mês (€) <span class="muted" style="font-weight:400">opcional</span></span><input type="number" name="mensal" min="0" step="1" value="${esc(o.mensal??(/não preciso/i.test(p.respostas?.manutencao||"")?"":(p.respostas?.budgetMensal??(ehApp(p)?"":PRECO.mensal))))}"></label>
+        <label class="f"${ehApp(p)?' style="display:none"':""}><span>Domínio, 1.º ano (€) <span class="muted" style="font-weight:400">${querDominio(p)?"a cliente quer que tratemos":"vazio se ela o registar"}</span></span><input type="number" name="dominio" min="0" step="1" value="${esc(o.dominio??"")}"${querDominio(p)?' placeholder="Escreve o valor"':""}></label>
         <label class="f full"><span>Prazo</span><input type="text" name="prazo" placeholder="Por exemplo: 2 semanas depois de recebermos os textos…" value="${esc(o.prazo??"")}"></label>
         <label class="f full"><span>Mensagem para o cliente</span><textarea name="mensagem">${esc(o.mensagem??"")}</textarea></label>
-        <p class="muted full">Pagamento: depois de aceitares, a cliente paga na área dela, num formulário seguro do Stripe. A montagem e o domínio vão juntos num só pagamento. A manutenção é à parte: ela ativa-a se quiser, como subscrição mensal, com ${Math.round(diasGratisCli(p)/30)} ${diasGratisCli(p)>30?"meses":"mês"} grátis.</p>
+        <p class="muted full">${ehApp(p)?"Pagamento: depois de aceitar, o cliente paga o valor da app na área dele, num formulário seguro do Stripe.":"Pagamento: depois de aceitares, a cliente paga na área dela, num formulário seguro do Stripe. A montagem e o domínio vão juntos num só pagamento."} A manutenção é à parte: só a ativa se quiser, como subscrição mensal, com ${Math.round(diasGratisCli(p)/30)} ${diasGratisCli(p)>30?"meses":"mês"} grátis.</p>
         <details class="full" style="margin:0 0 .8rem"><summary class="muted" style="cursor:pointer">Links do Stripe feitos à mão (opcional)</summary>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;margin-top:.6rem">
         <label class="f"><span>Link de pagamento da montagem</span><input type="url" name="pagMontagem" placeholder="https://buy.stripe.com/…" value="${esc((p.pagamento||{}).montagem??"")}"></label>
         <label class="f"><span>Link da mensalidade</span><input type="url" name="pagMensal" placeholder="https://buy.stripe.com/…" value="${esc((p.pagamento||{}).mensal??"")}"></label></div></details>
-        <label class="f"><span><input type="checkbox" name="montagemPaga"${(p.pagamento||{}).montagemPaga?" checked":""}> Montagem paga</span></label>
+        <label class="f"><span><input type="checkbox" name="montagemPaga"${(p.pagamento||{}).montagemPaga?" checked":""}> ${ehApp(p)?"App paga":"Montagem paga"}</span></label>
         <label class="f"><span><input type="checkbox" name="mensalAtiva"${(p.pagamento||{}).mensalAtiva?" checked":""}> Mensalidade ativa${(p.pagamento||{}).mensalCancelada?` <b class="err">(cancelada${(p.pagamento||{}).mensalFim?", até "+fmtDate((p.pagamento||{}).mensalFim):""})</b>`:""}</span></label>
         <p class="err full" role="alert"></p>
-        <p class="muted full">Aceitar: a cliente passa a ver estes valores e o botão para pagar. Enviar outro valor: ela recebe a proposta e aceita ou recusa. Guardar: só muda os valores, sem avisar.</p>
-        <div class="ctas full"><button class="btn solid small" type="submit" value="aceitar">Aceitar e pedir o pagamento</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button><button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
+        <p class="muted full">${ehApp(p)?"Enviar orçamento: o cliente recebe o valor e o prazo, e aceita ou recusa. Só depois de aceitar é que aparece o botão para pagar. Se não conseguires fazer a app, explica na conversa e muda a fase para Recusado.":"Aceitar: a cliente passa a ver estes valores e o botão para pagar. Enviar outro valor: ela recebe a proposta e aceita ou recusa. Guardar: só muda os valores, sem avisar."}</p>
+        <div class="ctas full">${ehApp(p)?`<button class="btn solid small" type="submit" value="enviar">Enviar orçamento</button>`:`<button class="btn solid small" type="submit" value="aceitar">Aceitar e pedir o pagamento</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button>`}<button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
       </form></details></div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="site" data-pid="${p.id}"><details class="orcEdit" open><summary>Site e domínio <span class="muted">${p.siteUrl?esc(p.siteUrl.replace(/^https?:\/\//,"")):"sem endereço"}</span></summary>${adminProjHTML(p)}</details></div>`:""}
       <div class="pvp" data-pvp="respostas" data-pid="${p.id}"><details class="orcEdit" open><summary>Respostas do pedido</summary>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details></div>
@@ -2461,7 +2486,7 @@ function renderAdmin(all){
   a.querySelectorAll("[data-reabrir]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.updatePedido(b.dataset.reabrir,{fechado:false}); renderApp(); }catch(ex){ alert(errMsg(ex)); b.disabled=false; } }));
   a.querySelectorAll("[data-etapa]").forEach(b=>b.addEventListener("click",async()=>{
     const p=all.find(x=>x.id===b.dataset.id), k=b.dataset.etapa; if(!p||b.classList.contains("on")) return;
-    if(k==="proposta"&&!(p.orcamento&&p.orcamento.valor!==undefined&&p.orcamento.valor!==null)){ const d=b.closest("article").querySelector("details.orcEdit"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); alert("Escreve primeiro o valor em \"Responder ao pedido\" e carrega em \"Enviar outro valor\"."); return; }
+    if((k==="proposta"||(ehApp(p)&&!["recebido","recusado"].includes(k)))&&!(p.orcamento&&p.orcamento.valor!==undefined&&p.orcamento.valor!==null)){ const d=b.closest("article").querySelector("details.orcEdit"); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); alert(ehApp(p)?"Escreve primeiro o valor da app em \"Responder ao pedido\" e carrega em \"Enviar orçamento\".":"Escreve primeiro o valor em \"Responder ao pedido\" e carrega em \"Enviar outro valor\"."); return; }
     const patch={recebido:{estado:"recebido"},proposta:{estado:"orcamento-enviado"},aceite:{estado:"aceite",fase:"conteudos"},"a-fazer":{estado:"aceite",fase:"a-fazer"},revisao:{estado:"aceite",fase:"revisao"},publicado:{estado:"aceite",fase:"publicado"},recusado:{estado:"recusado"}}[k];
     b.closest(".etapas").querySelectorAll("button").forEach(x=>x.disabled=true);
     try{ await store.updatePedido(p.id,patch); renderApp(); }catch(ex){ alert(errMsg(ex)); b.closest(".etapas").querySelectorAll("button").forEach(x=>x.disabled=false); }
@@ -2496,7 +2521,7 @@ function renderAdmin(all){
       patch.orcamento={...o0,valor:d.valor===""?(o0.valor??null):num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()};
     }
     else if(e.submitter?.value==="enviar"){
-      if(d.valor===""){ er.textContent="Para a contraproposta, indica pelo menos o valor da montagem."; return; }
+      if(d.valor===""){ er.textContent=ehApp(all.find(x=>x.id===f.dataset.id))?"Escreve o valor da app.":"Para a contraproposta, indica pelo menos o valor da montagem."; return; }
       patch={estado:"orcamento-enviado",orcamento:{valor:num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim(),enviadoEm:Date.now()}};
     } else { const o0=(all.find(x=>x.id===f.dataset.id)||{}).orcamento||{}; patch={estado:d.estado,orcamento:{...o0,valor:num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()}}; }
     for(const k of ["pagMontagem","pagMensal"]) if(d[k]&&!pagUrl(d[k])){ er.textContent="O link de pagamento tem de começar por https://"; return; }
