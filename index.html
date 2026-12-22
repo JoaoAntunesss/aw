@@ -27,7 +27,7 @@
 <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}.passos{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.7rem 0 .5rem;padding:0;counter-reset:ps}
+<style>@font-face{font-family:"Geist Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-mono-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}.passos{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.7rem 0 .5rem;padding:0;counter-reset:ps}
 .passos li{counter-increment:ps;font-size:.78rem;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .passos li::before{content:counter(ps) ". "}
 .passos li.ok{color:var(--ink);border-color:transparent;background:var(--sunk,rgba(127,127,127,.12))}
@@ -528,7 +528,7 @@ p.intro{color:var(--muted);max-width:52ch;margin:0;font-size:1.1rem}
 
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(16,32,26,.04),0 12px 32px rgba(16,32,26,.06)}
 .bf-strip{display:block;background:#0B1220;color:#F2F5FA;text-align:center;font-size:.92rem;padding:.6rem 1rem;text-decoration:none;position:relative;z-index:5}
-.bf-strip b{color:#B9C8F2}.bf-strip code,.bf-box code{font-family:inherit;font-weight:700;letter-spacing:.04em;border:1px dashed currentColor;border-radius:6px;padding:.05rem .45rem}
+.bf-strip b{color:#B9C8F2}.bf-c{display:none}@media (max-width:900px){.bf-l{display:none}.bf-c{display:inline}}.bf-strip code,.bf-box code{font-family:inherit;font-weight:700;letter-spacing:.04em;border:1px dashed currentColor;border-radius:6px;padding:.05rem .45rem}
 .bf-box{margin:0 0 1.4rem;padding:1.1rem 1.3rem;border:1px solid var(--line);border-left:4px solid #2547F5;border-radius:10px;background:var(--surface)}
 .bf-box strong{display:block;font-size:1.15rem;margin-bottom:.25rem}
 .plan s{opacity:.6;font-weight:500}
@@ -1257,33 +1257,40 @@ body.console{scrollbar-color:rgba(232,236,244,.18) transparent}
 .apps-btn{text-align:left}.so-tlm{display:none}@media (max-width:860px){.so-tlm{display:block}}
 html:has(body.home){scroll-padding-top:0}
 body.home{background:#0b1220}
-body.home>header{position:absolute;left:0;right:0;top:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#0b1220;color-scheme:light;
-  --paper:#fff;--ink:#0b1220;--muted:#0b1220;--line:rgba(11,18,32,.28)}
+body.home>header{position:absolute;left:0;right:0;top:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#fff;color-scheme:dark;
+  --paper:#0b1220;--surface:#111a2d;--ink:#fff;--muted:#d3dbea;--line:rgba(255,255,255,.28)}
 body.home>header .wrap{max-width:1320px;padding-inline:max(4vw,16px)}
-body.home>header .btn{background:#0b1220;color:#fff;border-color:#0b1220}
-@media (hover:hover){body.home>header .btn:hover{background:#2f4be0;border-color:#2f4be0}}
+body.home>header .btn{background:#fff;color:#0b1220;border-color:#fff;border-radius:22px}
+.cli{color:inherit;text-decoration:none;font-size:.95rem;font-weight:500;white-space:nowrap}@media (hover:hover){.cli:hover{text-decoration:underline;text-underline-offset:4px}}@media (max-width:860px){.cli{display:none}}@media (max-width:360px){.bar-right{gap:.6rem}}
+@media (hover:hover){body.home>header .btn:hover{background:#dfe6fb;border-color:#dfe6fb}}
 
 /* topo */
-.ih-abre{position:relative;background:#d9dbe0;color:#0b1220;color-scheme:light;overflow:hidden}
-.ih-abre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 60%}
-.ih-abre .ih-m{position:relative;z-index:2;min-height:min(56.25vw,940px);display:flex;flex-direction:column;padding-top:72px!important}
+.ih-abre{position:relative;background:#050a16;color:#fff;color-scheme:dark;overflow:hidden}
+.ih-foto{position:absolute;inset:0}.ih-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 60%}
+.ih-abre .ih-b{background:#fff;color:#0b1220}.ih-abre .ih-b.ih-l{background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}
+.ih-abre .ih-t p{color:#c9d3e6}
+@media (hover:hover){.ih-abre .ih-b:hover{background:#dfe6fb;color:#0b1220}.ih-abre .ih-b.ih-l:hover{background:#ffffff1a;color:#fff}}
+/* o aviso da marcação aparece no telemóvel pouco depois de a página abrir */
+.ih-foto .ih-av{animation:ih-av .5s 1.5s cubic-bezier(.23,1,.32,1) both}.filme .ih-foto .ih-av{animation:none;opacity:0}@keyframes ih-av{from{opacity:0}}
+.ih-abre .ih-m{position:relative;z-index:2;min-height:max(500px,min(56.25vw,940px));display:flex;flex-direction:column;padding-top:72px!important}
 .ih-abre .ih-t{margin-block:clamp(36px,7vw,112px) auto;width:min(47%,640px);display:grid;gap:24px}
 .ih-abre .ih-t p{font-size:20px;max-width:34ch;line-height:1.45}
 .ih-bs{display:flex;flex-wrap:wrap;gap:10px}
 .ih-rever{background:none;border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:52px;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
 .ih-rever[hidden]{display:none}
 @media (max-width:760px){
-  .ih-abre{background:#d5d7dc}.ih-abre>img{position:static;height:auto;aspect-ratio:1/1;object-position:88% 100%;display:block}
+  .ih-foto{position:relative;inset:auto;aspect-ratio:1/1;overflow:hidden}.ih-foto img{inset:auto;right:0;bottom:0;width:auto;max-width:none;height:100%;aspect-ratio:16/9}
+  .ih-abre .ih-bs{gap:10px}.ih-abre .ih-b{padding-inline:20px}
   .ih-abre .ih-m{min-height:0;padding-bottom:28px}.ih-abre .ih-t{width:100%;margin-top:28px}
 }
 #filme{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;transition:opacity .7s;background:#04070f}
 #salta{position:fixed;right:max(4vw,16px);bottom:24px;z-index:4;font:600 16px var(--display);min-height:44px;padding:0 20px;border-radius:22px;border:1px solid #ffffff66;background:#0b122080;color:#fff;cursor:pointer}
-.filme .ih-abre{height:100svh}.filme .ih-abre>img{position:absolute;aspect-ratio:auto;height:100%}
+.filme .ih-abre{height:100svh}.filme .ih-foto{position:absolute;inset:0;aspect-ratio:auto}
 .filme body.home>header,.filme .ih-t>*{opacity:0;transform:translateY(18px)}
 .filme body.home>header{pointer-events:none}
 body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1,.32,1)}
 .ih-t>:nth-child(2){transition-delay:.12s}.ih-t>:nth-child(3){transition-delay:.24s}
-@media (max-aspect-ratio:4/5){#filme{inset:auto;left:0;top:50%;height:auto;aspect-ratio:1.04;transform:translateY(-52%)}.filme .ih-abre{background:#04070f}.filme .ih-abre>img{visibility:hidden}}
+@media (max-aspect-ratio:4/5){#filme{inset:auto;left:0;top:50%;height:auto;aspect-ratio:1.04;transform:translateY(-52%)}.filme .ih-abre{background:#04070f}.filme .ih-foto{visibility:hidden}}
 
 /* modelos */
 .ih-gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,4vw,56px) 20px;margin-top:clamp(32px,4vw,56px)!important}
@@ -1294,6 +1301,9 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 .ih-c{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:baseline}
 .ih-c span{font-size:16px;color:var(--azul);font-weight:600}
 @media (hover:hover){.ih-card:hover img{transform:scale(1.035)}.ih-card:hover .ih-c span{text-decoration:underline}}
+.ih-gr li{position:relative}
+.ih-play{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:#0b1220b8;color:#fff;cursor:pointer;transition:background .2s}.ih-play svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+@media (hover:hover){.ih-play:hover{background:#2f4be0}}
 .ih-ac{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}
 .ih-ac :is(a,button){min-height:44px;display:inline-flex;align-items:center;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--linha2);text-decoration-thickness:1px;text-underline-offset:4px}
 @media (hover:hover){.ih-ac :is(a,button):hover{text-decoration-color:currentColor}}
@@ -1301,25 +1311,39 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 
 /* experimentar com o próprio negócio */
 .ih-exp{padding-top:0!important}
-.ih-exp>.ih-su{margin-top:14px}
+.ih p.ih-sub{margin-top:14px;font-size:19px}
+.bl-more[hidden]{display:none}.ih-exp .bl-dock{gap:18px}.ih-exp .bl-more{gap:12px;padding:0;border:0;background:none}.ih-exp #blMoreBtn{justify-self:start;border:0;padding:0;min-height:44px;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;border-radius:0}
+.ih-exp .bl-more .bl-lbl{margin-top:8px}.ih-exp #blMoreBtn::after{content:"+";font-size:20px;line-height:1}.ih-exp #blMoreBtn[aria-expanded=true]::after{content:"–"}
 .ih-exp .builder{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,56px);align-items:start;font-size:1.0625rem;line-height:1.6;color:var(--ink)}
 .ih-exp .bl-dock{grid-row:1;grid-column:1;margin-top:0}
 .ih-exp .bl-stage{grid-row:1;grid-column:2;perspective:none}.ih-exp .bl-win{transform:none}
 @media (max-width:860px){.ih-exp{display:none}}
 
 /* caso */
-.ih-caso{background:#2f4be0;color:#fff}.ih-caso figure{display:grid;gap:36px}
-.ih-caso blockquote{font-size:clamp(28px,4.2vw,56px);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:26ch;text-wrap:pretty;border:0;color:#fff}
+.ih-caso{border-top:1px solid var(--linha)}.ih-caso .ih-b.ih-l{background:var(--bt);color:var(--bt-t)}.ih-caso figure{display:grid;gap:36px}
+.ih-caso blockquote{font-size:clamp(28px,4.2vw,56px);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:26ch;text-wrap:pretty;border:0;color:inherit}
 .ih-r{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .ih-mais{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:40px!important}
 
+/* as nossas apps */
+.ih-apps{padding-block:0!important}
+.ih-al{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,56px)!important}
+.ih-al a{display:grid;gap:16px;align-content:start;height:100%;padding:22px;border:1px solid var(--linha);border-radius:14px;text-decoration:none;transition:border-color .2s}
+.ih-al img{width:52px;height:52px;border-radius:12px;display:block}.ih-al b{font-size:19px;letter-spacing:-.01em;display:block}.ih-al span{font-size:16px;color:var(--suave);line-height:1.4}
+@media (hover:hover){.ih-al a:hover{border-color:var(--tinta)}}
+@media (max-width:1000px){.ih-al{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ih-al{grid-template-columns:minmax(0,1fr);gap:0}.ih-al a{grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border:0;border-top:1px solid var(--linha);border-radius:0}.ih-al li:last-child a{border-bottom:1px solid var(--linha)}}
+
 /* passos */
 .ih-pa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin-top:clamp(32px,4vw,56px)!important}
-.ih-pa li{border-top:2px solid var(--tinta);padding-top:18px;display:grid;gap:6px;align-content:start}
+.ih-pa{counter-reset:p}.ih-pa li{counter-increment:p}.ih-pa li::before{content:counter(p,decimal-leading-zero);font:500 15px/1 "Geist Mono",monospace;color:var(--azul);margin-bottom:14px}
+.ih-pa li{border-top:1px solid var(--linha2);padding-top:18px;display:grid;gap:6px;align-content:start}
 @media (max-width:900px){.ih-pa{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:480px){.ih-pa{grid-template-columns:minmax(0,1fr)}}
 
 /* preço */
-.ih-pr{background:var(--campo)}.ih-pr>.ih-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(32px,7vw,112px)}
+.ih-pr{border-top:1px solid var(--linha)}.ih-pr li b{font:500 16px/1.5 "Geist Mono",monospace}
+.ih details.ih-ex>summary{color:var(--tinta)}.ih-ex>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:700;font-size:21px;letter-spacing:-.015em;border-block:1px solid var(--linha2)}.ih-ex>summary::-webkit-details-marker{display:none}.ih-ex>summary::after{content:"+";font-weight:400;font-size:26px;line-height:1}.ih-ex[open]>summary::after{content:"–"}.ih-ex ul{margin-top:0!important}.ih-ex li:first-child{border-top:0}
+.ih details.ih-ex{border:0;background:none;border-radius:0;padding:0;margin:0}.ih-pr>.ih-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(32px,7vw,112px)}
 .ih p.ih-val{font-size:clamp(88px,13vw,184px);line-height:.9;letter-spacing:-.06em;font-weight:700;margin-block:20px 18px;white-space:nowrap}
 .ih-pr s{color:var(--suave)}.ih-li{display:grid;gap:40px;align-content:start}
 .ih-pr ul{display:grid;margin-top:14px!important}
@@ -1332,7 +1356,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 .ih-du details{border:0;border-top:1px solid var(--linha);background:none;border-radius:0;padding:0;margin:0}.ih-du details:last-child{border-bottom:1px solid var(--linha)}
 .ih-du summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px;color:inherit;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .ih-du summary::-webkit-details-marker{display:none}.ih-du summary::after{content:"+";font-weight:400;font-size:26px;line-height:1}.ih-du details[open] summary::after{content:"–"}
-.ih-du details p{padding-bottom:22px;max-width:62ch}
+.ih .ih-du details p{padding-bottom:24px;max-width:62ch}
 @media (max-width:820px){.ih-du{grid-template-columns:minmax(0,1fr)}}
 
 /* rodapé */
@@ -1361,7 +1385,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
   <div id="pagBox"><p class="muted">A preparar o pagamento seguro…</p></div>
 </dialog>
 <a class="skip" href="#templates">Saltar para os modelos</a>
-<a class="bf-strip" id="bfStrip" href="#planos" hidden>Promoção de fim de ano: o teu site por <b>50 €</b> em vez de 100 € e 3 meses de manutenção grátis, até 31 de dezembro. Código <code>FIMDEANO</code></a>
+<a class="bf-strip" id="bfStrip" href="#planos" hidden><span class="bf-l">O teu site por <b>50 €</b> em vez de 100 €, com 3 meses de manutenção grátis. Até 31 de dezembro, código <code>FIMDEANO</code></span><span class="bf-c">O teu site por <b>50 €</b>, até 31 de dezembro</span></a>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#topo" aria-label="AW, início" translate="no">AW</a>
@@ -1383,11 +1407,13 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
           </li>
           <li class="so-tlm"><a href="#duvidas">Dúvidas</a></li>
           <li class="so-tlm"><a href="#contacto">Contacto</a></li>
+          <li class="so-tlm"><a href="#conta">Área de cliente</a></li>
                   </ul>
       </nav>
       <button class="navtoggle" type="button" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="theme" type="button" id="themeBtn" aria-label="Mudar para o tema escuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-      <a class="btn small" href="#conta">Área de cliente</a>
+      <a class="cli" href="#conta">Área de cliente</a>
+      <a class="btn small" href="#conta">Pedir o meu site</a>
     </div>
   </div>
 </header>
@@ -1395,7 +1421,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 <main id="topo" class="ih">
   <section class="ih-abre" id="hero">
     <div class="ih-m"><div class="ih-t"><h1>O teu site, montado e cuidado.</h1><p>Escolhes um modelo. Nós montamos, publicamos e tratamos dele.</p><div class="ih-bs"><a class="ih-b" href="#conta">Pedir o meu site</a><a class="ih-b ih-l" href="#templates">Ver os modelos</a><button class="ih-rever" id="rever" type="button" hidden>Ver a abertura</button></div></div></div>
-    <img src="img/inicio/inicio.webp" width="2048" height="1152" fetchpriority="high" alt="Mesa junto a uma janela com um telemóvel a mostrar uma página de marcações, o QR de uma mesa, café, vernizes e um cartão de fidelização">
+    <div class="ih-foto"><img src="img/inicio/topo.webp" width="2048" height="1152" fetchpriority="high" alt="Portátil com o site de um salão aberto na marcação e, ao lado, um telemóvel a receber o aviso: nova marcação, sábado às 17:00"><img class="ih-av" src="img/inicio/topo-aviso.webp" width="2048" height="1152" alt=""></div>
   </section>
   <script>
   /* abertura: um filme curto que acaba no enquadramento da página. Corre uma vez por sessão e salta-se com um toque.
@@ -1423,14 +1449,14 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
   </script>
 
   <section class="ih-m ih-s" id="templates"><h2>Um modelo para cada negócio</h2><ul class="ih-gr">
-    <li><a class="ih-card" href="https://studio.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/studio.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Vernizes, um telemóvel com a página de marcação e um cartão de fidelização"></div><div class="ih-c"><h3 translate="no">Studio</h3><span>Ver demo</span></div><p class="ih-su">Salões e estética. A cliente escolhe serviço, dia e hora. Tu recebes o aviso.</p></a><p class="ih-ac"><a href="#conta" data-pedir="studio">Pedir este modelo</a><button type="button" data-video="studio">Ver vídeo</button></p></li>
-    <li><a class="ih-card" href="https://restaurante.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/restaurante.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Café, pastel de nata e o QR da mesa num suporte de madeira"></div><div class="ih-c"><h3 translate="no">Restaurante</h3><span>Ver demo</span></div><p class="ih-su">Restaurantes e cafés. O QR da mesa abre a ementa e o pedido chega ao painel.</p></a><p class="ih-ac"><a href="#conta" data-pedir="restaurante">Pedir este modelo</a><button type="button" data-video="restaurante">Ver vídeo</button></p></li>
-    <li><a class="ih-card" href="demos/momento/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/momento.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Máquina fotográfica com fotografias impressas"></div><div class="ih-c"><h3 translate="no">Momento</h3><span>Ver demo</span></div><p class="ih-su">Fotografia e eventos. Portefólio e área privada para cada casal.</p></a><p class="ih-ac"><a href="#conta" data-pedir="momento">Pedir este modelo</a><button type="button" data-video="momento">Ver vídeo</button></p></li>
-    <li><a class="ih-card" href="demos/ninho/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/ninho.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Blocos de madeira com a palavra Ninho, argolas e uma bola"></div><div class="ih-c"><h3 translate="no">Ninho</h3><span>Ver demo</span></div><p class="ih-su">Babysitters. Dias livres à vista e pedidos num toque.</p></a><p class="ih-ac"><a href="#conta" data-pedir="ninho">Pedir este modelo</a><button type="button" data-video="ninho">Ver vídeo</button></p></li>
-    <li><a class="ih-card" href="demos/quadro/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/quadro.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Ardósia com uma equação, livros, maçã e lápis"></div><div class="ih-c"><h3 translate="no">Quadro</h3><span>Ver demo</span></div><p class="ih-su">Explicações. Turmas, vagas e inscrições no mesmo sítio.</p></a><p class="ih-ac"><a href="#conta" data-pedir="quadro">Pedir este modelo</a><button type="button" data-video="quadro">Ver vídeo</button></p></li>
+    <li><a class="ih-card" href="https://studio.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/studio.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Vernizes, um telemóvel com a página de marcação e um cartão de fidelização"></div><div class="ih-c"><h3 translate="no">Studio</h3><span>Ver demo</span></div><p class="ih-su">Salões e estética. A cliente escolhe serviço, dia e hora. Tu recebes o aviso.</p></a><p class="ih-ac"><a href="#conta" data-pedir="studio">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="studio" aria-label="Ver o vídeo do modelo Studio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="https://restaurante.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/restaurante.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Café, pastel de nata e o QR da mesa num suporte de madeira"></div><div class="ih-c"><h3 translate="no">Restaurante</h3><span>Ver demo</span></div><p class="ih-su">Restaurantes e cafés. O QR da mesa abre a ementa e o pedido chega ao painel.</p></a><p class="ih-ac"><a href="#conta" data-pedir="restaurante">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="restaurante" aria-label="Ver o vídeo do modelo Restaurante"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="demos/momento/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/momento.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Máquina fotográfica com fotografias impressas"></div><div class="ih-c"><h3 translate="no">Momento</h3><span>Ver demo</span></div><p class="ih-su">Fotografia e eventos. Portefólio e área privada para cada casal.</p></a><p class="ih-ac"><a href="#conta" data-pedir="momento">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="momento" aria-label="Ver o vídeo do modelo Momento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="demos/ninho/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/ninho.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Blocos de madeira com a palavra Ninho, argolas e uma bola"></div><div class="ih-c"><h3 translate="no">Ninho</h3><span>Ver demo</span></div><p class="ih-su">Babysitters. Dias livres à vista e pedidos num toque.</p></a><p class="ih-ac"><a href="#conta" data-pedir="ninho">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="ninho" aria-label="Ver o vídeo do modelo Ninho"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="demos/quadro/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/quadro.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Ardósia com uma equação, livros, maçã e lápis"></div><div class="ih-c"><h3 translate="no">Quadro</h3><span>Ver demo</span></div><p class="ih-su">Explicações. Turmas, vagas e inscrições no mesmo sítio.</p></a><p class="ih-ac"><a href="#conta" data-pedir="quadro">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="quadro" aria-label="Ver o vídeo do modelo Quadro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
   </ul></section>
 
-  <section class="ih-m ih-s ih-exp" id="experimentar"><h2>Experimenta com o teu negócio</h2><p class="ih-su">Escreve o nome, escolhe a cor e põe as tuas fotos. As fotos ficam só no teu aparelho.</p>
+  <section class="ih-m ih-s ih-exp" id="experimentar"><h2>Experimenta com o teu negócio</h2><p class="ih-su ih-sub">Escreve o nome, escolhe o tipo e a cor.</p>
       <div class="builder" id="builder">
         <div class="bl-stage">
           <div class="bl-win">
@@ -1446,21 +1472,24 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
         </div>
         <div class="bl-dock">
           <label for="blName">Nome do teu negócio</label>
-          <input class="bl-in" id="blName" type="text" maxlength="34" autocomplete="organization" placeholder="Nome do teu negócio" spellcheck="false">
+          <input class="bl-in" id="blName" type="text" maxlength="34" autocomplete="organization" placeholder="Studio Aurora" spellcheck="false">
           <ul class="bl-chips" id="blTypes" aria-label="Tipo de negócio"></ul>
           <div class="bl-row">
             <div class="bl-sw" id="blSw" role="group" aria-label="Cor principal"></div>
+          </div>
+          <button class="bl-tool" type="button" id="blMoreBtn" aria-expanded="false" aria-controls="blMore">Mais opções</button>
+          <div class="bl-more" id="blMore" hidden>
+            <div class="bl-row">
             <label class="bl-tool" for="blFiles"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Pôr as tuas fotos</label>
             <input id="blFiles" type="file" accept="image/*" multiple hidden>
             <span class="bl-thumbs" id="blThumbs"></span>
-            <button class="bl-tool" type="button" id="blMoreBtn" aria-expanded="false" aria-controls="blMore"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>Link e frase</button>
-          </div>
-          <div class="bl-more" id="blMore" hidden>
+            </div>
+            <p class="bl-note">As fotos ficam só no teu aparelho.</p>
             <label class="bl-lbl" for="blLink">Tens site, Facebook ou Google Maps? Cola o link</label>
             <div class="bl-pair"><input class="bl-in" id="blLink" type="url" inputmode="url" placeholder="https://…" spellcheck="false"><button class="btn small" type="button" id="blLinkGo">Ir buscar</button></div>
             <p class="bl-note" id="blLinkNote" aria-live="polite">Vamos buscar o nome, uma foto e a cor da tua marca.</p>
             <label class="bl-lbl" for="blHead">A tua frase principal</label>
-            <input class="bl-in" id="blHead" type="text" maxlength="60" placeholder="Por exemplo: A melhor pizza de Matosinhos" spellcheck="true">
+            <input class="bl-in" id="blHead" type="text" maxlength="60" placeholder="A melhor pizza de Matosinhos" spellcheck="true">
           </div>
           <p class="bl-note" id="blNote" aria-live="polite">Modelo Studio. Experimenta o teu nome, a tua cor e as tuas fotos, e navega no site como um cliente.</p>
         </div>
@@ -1470,10 +1499,18 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 
   <section class="ih-caso ih-s" id="caso"><figure class="ih-m"><blockquote>“Ajuda muito a gerir, tanto a nível financeiro como a agilizar as marcações. Foi um passo em frente para o negócio.”</blockquote><figcaption class="ih-r"><span><b>Xana</b><br><span translate="no">AT Beauty Studio &amp; Estética</span></span><a class="ih-b ih-l" href="https://beautystudio.pt" target="_blank" rel="noopener">Ver o site dela</a></figcaption></figure><p class="ih-m ih-mais"><span>Também no ar: <a href="https://inesdigitalstudio.pt" target="_blank" rel="noopener" translate="no">Inês Digital Studio</a></span><a href="#trabalho">Ver todo o trabalho</a></p></section>
 
+  <section class="ih-m ih-s ih-apps" id="apps"><h2>Também fazemos apps</h2><ul class="ih-al">
+    <li><a href="awplayer/"><img src="img/apps/awplayer.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">AWplayer</b><span>TV, filmes e séries</span></div></a></li>
+    <li><a href="onyx/"><img src="img/apps/onyx.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">Onyx</b><span>As contas da casa</span></div></a></li>
+    <li><a href="cockpit/"><img src="img/apps/cockpit.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">Cockpit</b><span>O diário do teu carro</span></div></a></li>
+    <li><a href="freezer/"><img src="img/apps/freezer.webp" width="52" height="52" alt="" loading="lazy"><div><b translate="no">Freezer</b><span>O que tens na arca</span></div></a></li>
+    <li><a href="tv-remote/"><img src="img/apps/comando.svg" width="52" height="52" alt="" loading="lazy"><div><b>Comando TV</b><span>A TV no telemóvel</span></div></a></li>
+  </ul></section>
+
   <section class="ih-m ih-s" id="como"><h2>Só pagas depois de ver</h2><ol class="ih-pa"><li><h3>Escolhes um modelo</h3><p class="ih-su">O que mais se aproxima do teu trabalho.</p></li><li><h3>Contas-nos o teu negócio</h3><p class="ih-su">Respondes a umas perguntas e escolhes os extras.</p></li><li><h3>Vês o site antes de pagar</h3><p class="ih-su">Montamos com os teus dados. Se não gostares, não pagas nada.</p></li><li><h3>Publicamos e cuidamos</h3><p class="ih-su">O dia a dia mudas tu, num painel simples.</p></li></ol></section>
 
   <section class="ih-pr ih-s" id="planos"><div class="ih-m"><div><h2>Um preço, igual para todos</h2><p class="ih-val" id="precoMont">100 €</p><p id="precoMens">Para pôr o site no ar, com o primeiro mês de manutenção grátis.</p><p class="ih-su" style="margin-top:10px">Depois, 15 € por mês se quiseres manutenção. Sem fidelização. O domínio paga-se à parte.</p><a class="ih-b" href="#conta">Pedir o meu site</a></div>
-    <div class="ih-li"><div><h3>Incluído</h3><ul><li>Nome, serviços, preços, fotos e horário</li><li>Endereço próprio, em teu nome</li><li>Instala-se no telemóvel, com cartaz e QR para o balcão</li><li>Aviso no Telegram a cada marcação ou pedido</li><li>Painel para mudares textos e preços</li><li>Cópias de segurança e https</li></ul></div><div id="extras"><h3>Extras, pagos uma vez</h3><ul><li><span>Pedido de avaliação no Google</span><b>20 €</b></li><li><span>Cartões-oferta e vales</span><b>30 €</b></li><li><span>Cartão de fidelização</span><b>30 €</b></li><li><span>Perfil no Google Maps</span><b>40 €</b></li><li><span>Análise do negócio</span><b>40 €</b></li><li><span>Pagamentos online</span><b>40 € + 1%</b></li></ul></div></div></div></section>
+    <div class="ih-li"><div><h3>Incluído</h3><ul><li>Nome, serviços, preços, fotos e horário</li><li>Endereço próprio, em teu nome</li><li>Instala-se no telemóvel, com cartaz e QR para o balcão</li><li>Aviso no Telegram a cada marcação ou pedido</li><li>Painel para mudares textos e preços</li><li>Cópias de segurança e https</li></ul></div><details class="ih-ex" id="extras"><summary>Extras, pagos uma vez</summary><ul><li><span>Pedido de avaliação no Google</span><b>20 €</b></li><li><span>Cartões-oferta e vales</span><b>30 €</b></li><li><span>Cartão de fidelização</span><b>30 €</b></li><li><span>Perfil no Google Maps</span><b>40 €</b></li><li><span>Análise do negócio</span><b>40 €</b></li><li><span>Pagamentos online</span><b>40 € + 1%</b></li></ul></details></div></div></section>
 <script>
 /* Campanhas com código. Fora das datas o código deixa de valer e os avisos desaparecem. */
 var CUPOES = { FIMDEANO: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano", srv: "BLACK50" }, BLACK50: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano" } };
@@ -3440,7 +3477,7 @@ route();
     st.pg = 'home';
     st.f = {};
     chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
-    input.placeholder = 'Nome do teu negócio, por exemplo ' + T[t].def;
+    input.placeholder = 'Por exemplo, ' + T[t].def;
     note.textContent = noteText();
     swatches();
     paint(animate);
