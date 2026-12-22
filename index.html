@@ -1271,12 +1271,12 @@ body.home>header .btn{background:#fff;color:#0b1220;border-color:#fff;border-rad
 .ih-abre .ih-t p{color:#c9d3e6}
 @media (hover:hover){.ih-abre .ih-b:hover{background:#dfe6fb;color:#0b1220}.ih-abre .ih-b.ih-l:hover{background:#ffffff1a;color:#fff}}
 /* o aviso da marcação aparece no telemóvel pouco depois de a página abrir */
-.ih-foto .ih-av{animation:ih-av .5s 1.5s cubic-bezier(.23,1,.32,1) both}.filme .ih-foto .ih-av{animation:none;opacity:0}@keyframes ih-av{from{opacity:0}}
+.ih-foto .ih-av{animation:ih-av .5s 1.5s cubic-bezier(.23,1,.32,1) both}.viu .ih-foto .ih-av{animation:none}@keyframes ih-av{from{opacity:0}}
 .ih-abre .ih-m{position:relative;z-index:2;min-height:max(500px,min(56.25vw,940px));display:flex;flex-direction:column;padding-top:72px!important}
 .ih-abre .ih-t{margin-block:clamp(36px,7vw,112px) auto;width:min(47%,640px);display:grid;gap:24px}
 .ih-abre .ih-t p{font-size:20px;max-width:34ch;line-height:1.45}
 .ih-bs{display:flex;flex-wrap:wrap;gap:10px}
-.ih-rever{background:none;border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:52px;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
+.ih-rever{background:none;border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:44px;padding:0;flex-basis:100%;text-align:left;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .ih-rever[hidden]{display:none}
 @media (max-width:760px){
   .ih-foto{position:relative;inset:auto;aspect-ratio:1/1;overflow:hidden}.ih-foto img{inset:auto;right:0;bottom:0;width:auto;max-width:none;height:100%;aspect-ratio:16/9}
@@ -1433,13 +1433,19 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
     function abrir(){
       if(document.getElementById("filme")) return;
       const v=document.createElement("video"), s=document.createElement("button"); let fim=false, guarda;
-      Object.assign(v,{id:"filme",muted:true,playsInline:true,preload:"auto",src:matchMedia("(max-width:760px)").matches?"img/inicio/abertura-m.mp4":"img/inicio/abertura.mp4"});
+      Object.assign(v,{id:"filme",muted:true,playsInline:true,preload:"auto",src:matchMedia("(max-aspect-ratio:4/5)").matches?"img/inicio/abertura-m.mp4?v=2":"img/inicio/abertura.mp4?v=2"});
       v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true");
       Object.assign(s,{id:"salta",type:"button",textContent:"Saltar"});
-      const acaba=()=>{ if(fim) return; fim=true; clearTimeout(guarda); R.classList.remove("filme"); s.remove(); v.style.opacity=0; setTimeout(()=>v.remove(),750);
-        try{ sessionStorage.setItem("aw-abertura","1"); }catch(e){} B.hidden=false;
+      const acaba=()=>{ if(fim) return; fim=true; B.hidden=false; clearTimeout(guarda); const alto=matchMedia("(max-aspect-ratio:4/5)").matches, y=v.getBoundingClientRect().top;
+        R.classList.remove("filme"); s.remove(); const some=()=>{ v.style.opacity=0; setTimeout(()=>v.remove(),750); };
+        if(alto){ /* ao alto, o filme desliza até ao sítio da imagem */
+          const f=H.querySelector(".ih-foto"); f.style.visibility="hidden"; v.style.top=f.offsetTop+"px"; v.style.transform="none";
+          const a=v.animate([{transform:`translateY(${y-v.getBoundingClientRect().top}px)`},{transform:"none"}],{duration:800,easing:"cubic-bezier(.23,1,.32,1)"});
+          a.onfinish=a.oncancel=()=>{ f.style.visibility=""; some(); };
+        } else some();
+        try{ sessionStorage.setItem("aw-abertura","1"); }catch(e){}
         ["keydown","wheel","touchmove","hashchange"].forEach(n=>removeEventListener(n,acaba)); };
-      scrollTo(0,0); R.classList.add("filme"); H.append(v,s); s.onclick=v.onended=v.onerror=acaba;
+      scrollTo(0,0); R.classList.add("filme","viu"); H.append(v,s); s.onclick=v.onended=v.onerror=acaba;
       v.ontimeupdate=()=>{ clearTimeout(guarda); guarda=setTimeout(acaba,2500); if(v.duration&&v.currentTime>v.duration-.45) acaba(); };
       guarda=setTimeout(acaba,4000); ["keydown","wheel","touchmove","hashchange"].forEach(n=>addEventListener(n,acaba,{passive:true}));
       v.play().catch(acaba);
