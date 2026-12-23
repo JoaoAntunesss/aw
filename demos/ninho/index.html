@@ -533,7 +533,7 @@ function valorPedido(p){ const P=site().precos, n=Math.max(1,p.criancas.length),
    DEFINIÇÕES DO SITE
    O dono muda sozinho o dia a dia do negócio: textos, contactos, preços, cor, aviso e Google.
    Nada fica visível sem Publicar, e cada publicação fica no histórico para poder ser reposta.
-   Domínio, alojamento, segurança, design e funções novas ficam com a antuneswho.
+   Domínio, alojamento, segurança, design e funções novas ficam com a AW.
    ========================================================= */
 const clone=o=>JSON.parse(JSON.stringify(o));
 let draft=null, previewOn=false;
@@ -614,10 +614,10 @@ function pageDef(){
     </div><div>
       <div class="card"><h2>Histórico de alterações</h2>${hist.length?`<ul class="list">${hist.map(h=>`<li><div class="lh"><b>${new Date(h.data).toLocaleString("pt-PT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</b><button class="btn small ghost" type="button" data-repor="${h.id}">Repor como estava antes</button></div><span class="meta">${esc(h.quem)} mudou: ${esc(h.resumo.join(", "))}</span></li>`).join("")}</ul>`:`<p class="empty">Ainda não publicaste alterações.</p>`}</div>
       <div class="card"><h2>Os teus dados</h2><p class="empty chatnote">Os dados são teus. Copia-os para o Excel sempre que quiseres.</p><div class="row">${EXPORTS.map((x,i)=>`<button class="btn small" type="button" data-export="${i}">${x.nome}</button>`).join("")}</div></div>
-      <div class="card"><h2>Pedir uma alteração à antuneswho</h2><p class="empty chatnote">Para o que não está aqui: mudar o design, criar uma página nova ou acrescentar uma função.</p>
+      <div class="card"><h2>Pedir uma alteração à AW</h2><p class="empty chatnote">Para o que não está aqui: mudar o design, criar uma página nova ou acrescentar uma função.</p>
         <form id="falt" novalidate><label class="f"><span>O que precisas?</span><textarea name="texto" placeholder="${EX_ALT}"></textarea></label><button class="btn small solid" type="submit">Enviar pedido</button></form>
         ${alts.length?`<ul class="list" style="margin-top:.8rem">${alts.map(a=>`<li><div class="lh"><span>${esc(a.texto)}</span><span class="pill">Enviado</span></div><span class="meta">${new Date(a.data).toLocaleDateString("pt-PT")}</span></li>`).join("")}</ul>`:""}
-        <details style="margin-top:.8rem"><summary>O que a antuneswho trata por ti</summary><ul class="ladr"><li>Domínio e alojamento</li><li>Segurança e atualizações</li><li>Cópias de segurança diárias</li><li>Design, páginas novas e funções novas</li></ul></details></div>
+        <details style="margin-top:.8rem"><summary>O que a AW trata por ti</summary><ul class="ladr"><li>Domínio e alojamento</li><li>Segurança e atualizações</li><li>Cópias de segurança diárias</li><li>Design, páginas novas e funções novas</li></ul></details></div>
     </div></div>
     <div class="savebar"><div class="wrap row"><span id="dirty" class="meta" style="flex:1 1 200px">${dirty?"Tens alterações por publicar.":"Tudo publicado."}</span>
       <button class="btn small" type="button" id="pvBtn">Pré-visualizar</button><button class="btn small ghost" type="button" id="discard"${dirty?"":" disabled"}>Descartar</button><button class="btn small solid" type="button" id="pubBtn">Publicar alterações</button></div></div></div>`;
@@ -639,7 +639,7 @@ function bindDef(){
   document.querySelectorAll("[data-export]").forEach(b=>b.onclick=()=>exportar(EXPORTS[+b.dataset.export]));
   $("falt").addEventListener("submit",e=>{ e.preventDefault(); const t=(new FormData(e.target).get("texto")||"").trim();
     if(!t){ toast("Escreve o que precisas."); return; }
-    db.alteracoes=[{texto:t,data:Date.now()},...(db.alteracoes||[])]; save(); keepY=scrollY; render(); toast("Pedido enviado à antuneswho. A resposta chega em 2 dias úteis."); });
+    db.alteracoes=[{texto:t,data:Date.now()},...(db.alteracoes||[])]; save(); keepY=scrollY; render(); toast("Pedido enviado à AW. A resposta chega em 2 dias úteis."); });
 }
 
 render();

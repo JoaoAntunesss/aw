@@ -1,4 +1,4 @@
-/* Avisos para o João quando chega um orçamento ou um pedido de suporte (Telegram).
+/* Avisos para a AW quando chega um orçamento ou um pedido de suporte (Telegram).
    Configuração em functions/LEIA-ME.md */
 const { onDocumentCreated, onDocumentUpdated } = require("firebase-functions/v2/firestore");
 const nodemailer = require("nodemailer");
@@ -38,9 +38,9 @@ async function enviarEmail(para, assunto, linhas, botao) {
   if (!para || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(para)) return;
   const user = MAIL_USER.value();
   const t = nodemailer.createTransport({ service: "gmail", auth: { user, pass: MAIL_PASS.value() } });
-  const texto = linhas.join("\n\n") + `\n\n${botao}: ${SITE}#conta\n\nJoão Antunes, AW`;
-  const html = `<div style="font:16px/1.5 system-ui,Arial,sans-serif;color:#0B1220;max-width:34rem">${linhas.map((l) => `<p>${esc(l).replace(/\n/g, "<br>")}</p>`).join("")}<p><a href="${SITE}#conta" style="display:inline-block;background:#2547F5;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">${esc(botao)}</a></p><p style="color:#4A5568">João Antunes, AW</p></div>`;
-  try { await t.sendMail({ from: `"AW, João Antunes" <${user}>`, to: para, replyTo: user, subject: assunto, text: texto, html }); }
+  const texto = linhas.join("\n\n") + `\n\n${botao}: ${SITE}#conta\n\nEquipa AW`;
+  const html = `<div style="font:16px/1.5 system-ui,Arial,sans-serif;color:#0B1220;max-width:34rem">${linhas.map((l) => `<p>${esc(l).replace(/\n/g, "<br>")}</p>`).join("")}<p><a href="${SITE}#conta" style="display:inline-block;background:#2547F5;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">${esc(botao)}</a></p><p style="color:#4A5568">Equipa AW</p></div>`;
+  try { await t.sendMail({ from: `"AW" <${user}>`, to: para, replyTo: user, subject: assunto, text: texto, html }); }
   catch (e) { console.error("Email falhou", e.message); }
 }
 
@@ -54,7 +54,7 @@ exports.respostaSuporte = onDocumentUpdated({ ...mailOpts, document: "suporte/{i
   await enviarEmail(d.email, "AW: respondi ao teu pedido de suporte", linhas, "Ver na minha conta");
 });
 
-/* ---- Mensagens dentro do pedido: cliente -> Telegram do João; AW -> email ao cliente ---- */
+/* ---- Mensagens dentro do pedido: cliente -> Telegram da AW; AW -> email ao cliente ---- */
 exports.novaMensagem = onDocumentCreated({ secrets: [TG_TOKEN, TG_CHAT, MAIL_USER, MAIL_PASS], region: "europe-west1", document: "pedidos/{id}/mensagens/{m}" }, async (ev) => {
   const m = ev.data?.data() || {};
   const ps = await ev.data.ref.parent.parent.get(); const p = ps.data() || {}, r = p.respostas || {};

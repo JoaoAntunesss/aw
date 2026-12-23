@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A descarregar · AW</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'">
+<style>@font-face{font-family:S;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2);font-weight:400 900;font-display:swap}
+body{margin:0;min-height:100vh;display:grid;align-content:center;background:#0b1220;color:#eef2f8;font:18px/1.5 S,system-ui,sans-serif;padding:24px;box-sizing:border-box}main{width:100%;max-width:34rem;margin:auto}h1{font-size:clamp(32px,7vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}p{margin:0 0 26px;color:#c4cede}
+button,a{font:inherit;font-weight:600;border-radius:22px;padding:11px 22px;min-height:24px;cursor:pointer;display:inline-block;text-decoration:none;margin:0 8px 8px 0}button{background:#fff;color:#0b1220;border:1px solid #fff}a{color:#fff;border:1px solid #ffffff4d}:focus-visible{outline:3px solid #a9b6ff;outline-offset:3px}</style></head>
+<body><main><h1 id="t">A preparar a transferência</h1><p id="p">Precisas de ter o JavaScript ligado para descarregar.</p><button id="b" type="button" hidden>Descarregar outra vez</button><a id="v" href="../">Voltar</a></main>
+<script>
+var L={"awplayer": ["AWplayer para Android e Google TV", "awplayer", "https://github.com/JoaoAntunesss/AntunesPlayer/releases/download/latest/AntunesPlayer.apk"], "awplayer-pc": ["AWplayer para Windows", "awplayer", "https://github.com/JoaoAntunesss/AntunesPlayer/releases/download/latest/AntunesPlayer-instalador.exe"], "awplayer-portatil": ["AWplayer para Windows, sem instalar", "awplayer", "https://github.com/JoaoAntunesss/AntunesPlayer/releases/download/latest/AntunesPlayer-portatil.exe"], "cockpit": ["Cockpit", "cockpit", "https://github.com/JoaoAntunesss/cockpit/releases/latest/download/cockpit.apk"], "freezer": ["Freezer", "freezer", "https://github.com/JoaoAntunesss/Freezer/releases/latest/download/freezer.apk"], "onyx": ["Onyx", "onyx", "https://github.com/JoaoAntunesss/ledgerly/releases/latest/download/Onyx.apk"], "comando-tv": ["Comando TV", "tv-remote", "https://github.com/JoaoAntunesss/TV-Remote-designUNIQUE/releases/latest/download/ComandoTV.apk"], "onyx-web": ["Onyx", "onyx", "https://joaoantunesss.github.io/ledgerly/"]};
+var k=new URLSearchParams(location.search).get("app"),x=Object.prototype.hasOwnProperty.call(L,k)?L[k]:null,g=function(i){return document.getElementById(i)};
+if(!x){g("t").textContent="Não encontrámos essa app";g("p").textContent="Volta ao início e escolhe-a na secção das apps.";}
+else if(k==="onyx-web"){g("t").textContent="A abrir o Onyx";g("p").textContent="Um momento.";location.replace(x[2]);}
+else{
+  document.title="A descarregar "+x[0]+" · AW";g("t").textContent="A descarregar o "+x[0];
+  g("p").textContent=/^awplayer-p/.test(k)?"Quando acabar, abre o ficheiro na pasta Transferências.":"Quando acabar, abre o ficheiro e confirma a instalação. Se o Android pedir, autoriza instalar a partir deste navegador.";
+  g("v").href="../"+x[1]+"/";g("b").hidden=false;g("b").onclick=function(){location.href=x[2]};setTimeout(function(){location.href=x[2]},400);
+}
+</script></body></html>

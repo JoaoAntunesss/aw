@@ -1807,7 +1807,7 @@ const errMsg=e=>ERR[e?.code]||e?.message||"Algo correu mal. Tenta outra vez.";
 const byDate=(a,b)=>(b.criadoEm||0)-(a.criadoEm||0);
 
 function demoStore(){
-  const KEY="antuneswho-demo"; let mem={users:{},session:null,pedidos:[],suporte:[],admin:false}, cb=()=>{};
+  const KEY="aw-demo"; let mem={users:{},session:null,pedidos:[],suporte:[],admin:false}, cb=()=>{};
   try{const r=localStorage.getItem(KEY); if(r) mem={...mem,...JSON.parse(r)};}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}};
   const cur=()=>mem.session?mem.users[mem.session]||null:null;
@@ -2737,11 +2737,12 @@ document.addEventListener("keydown",e=>{
 });
 /* Apps e contas: AWplayer, Cockpit e Freezer. Quem usa, em que estado está, quando renova, e o acesso grátis. */
 const APPS_ADM=[{k:"player",n:"AWplayer",teste:864e5},{k:"cockpit",n:"Cockpit",teste:864e5},{k:"freezer",n:"Freezer",teste:864e5}];
-const DONOS=["j.p.r.n.antunes@gmail.com","firmino.antunes@gmail.com"];
+/* contas da casa, guardadas como número para os emails não aparecerem no código da página */
+const eDono=em=>{ let x=2166136261; for(const c of new TextEncoder().encode(em)) x=Math.imul(x^c,16777619)>>>0; return [2540393418,1071746018].includes(x); };
 let appsF={app:"todas",estado:"todos",q:"",ord:"recente"};
 function estadoConta(a,app,gratis,now){
   const em=String(a.email||"").toLowerCase();
-  if(DONOS.includes(em)) return {e:"dono",t:"Dono",c:"g"};
+  if(eDono(em)) return {e:"dono",t:"Dono",c:"g"};
   if(gratis.includes(em)) return {e:"gratis",t:"Acesso grátis",c:"g"};
   const ativa=a.sub&&["active","trialing","past_due"].includes(a.subEstado)&&(a.ate||0)>now-3*864e5;
   if(ativa&&a.subEstado==="past_due") return {e:"atraso",t:"Pagamento em atraso",c:"r"};
@@ -2790,7 +2791,7 @@ async function renderApps(area){
       <label class="f" style="margin:0"><span class="muted" style="font-weight:500">Ordenar</span><select id="apOrd">${opt("recente","Mais recentes",appsF.ord)}${opt("renova","Próxima renovação",appsF.ord)}${opt("email","Email",appsF.ord)}</select></label>
     </div>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Conta</th><th>App</th><th>Estado</th><th>Renovação</th><th>Desde</th><th>Aparelhos</th><th></th></tr></thead><tbody>
-    ${list.length?list.map(r=>{ const em=String(r.email||"").toLowerCase(), g=D[r.app.k].G.includes(em), dono=DONOS.includes(em);
+    ${list.length?list.map(r=>{ const em=String(r.email||"").toLowerCase(), g=D[r.app.k].G.includes(em), dono=eDono(em);
       return `<tr><td data-l="Conta"><b>${esc(r.email||"(sem email)")}</b>${r.visto?`<br><small class="muted">visto ${fd(r.visto)}</small>`:""}</td><td data-l="App">${r.app.n}</td><td data-l="Estado"><span class="st st-${r.st.c}">${r.st.t}</span>${r.intervalo?`<br><small class="muted">${r.intervalo==="year"?"Anual · 10 €":"Mensal · 1 €"}</small>`:""}</td><td data-l="Renovação">${quando(r)}</td><td data-l="Desde">${fd(ts(r))}</td><td data-l="Aparelhos">${r.app.k==="player"?r.aparelhos:"—"}</td>
       <td class="acts">${dono?"":`<button class="btn small" type="button" data-gt="${r.app.k}" data-em="${esc(em)}" data-on="${g?0:1}">${g?"Tirar acesso grátis":"Dar acesso grátis"}</button>`}${r.cliente?`<a class="btn small" href="https://dashboard.stripe.com/customers/${encodeURIComponent(r.cliente)}" target="_blank" rel="noopener">Stripe</a>`:""}</td></tr>`; }).join(""):`<tr><td colspan="7" class="muted">Nenhuma conta com estes filtros.</td></tr>`}
     </tbody></table></div>
@@ -2815,7 +2816,7 @@ async function renderApps(area){
     try{ for(const app of APPS_ADM) if(k==="todas"||k===app.k) await mudar(app.k,v,true); again(); }catch(err){ alert(errMsg(err)); } });
   area.querySelectorAll("[data-pgok]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.playerReporteFeito(b.dataset.pgok); again(); }catch(e){ b.disabled=false; alert(errMsg(e)); } }));
 }
-/* AntunesPlayer: quem usa a app sem pagar, e as contas da app (24 h grátis, depois 1 €/mês) */
+/* AWplayer: quem usa a app sem pagar, e as contas da app (24 h grátis, depois 1 €/mês) */
 async function renderPlayer(area){
   area.innerHTML=`<p class="muted">A carregar…</p>`;
   let G,A,R;
