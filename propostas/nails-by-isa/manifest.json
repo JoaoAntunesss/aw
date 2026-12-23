@@ -1,0 +1,17 @@
+{
+  "name": "Nails by Isa",
+  "short_name": "Nails by Isa",
+  "description": "Nails by Isa: unhas de gel com molde F1, nail art e pedicure. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF6F5",
+  "theme_color": "#A62B3F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

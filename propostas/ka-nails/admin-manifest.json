@@ -1,0 +1,16 @@
+{
+  "name": "Painel Ka Nails",
+  "short_name": "Painel Ka Nails",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F9F5F4",
+  "theme_color": "#8A3350",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

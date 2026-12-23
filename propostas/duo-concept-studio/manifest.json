@@ -1,0 +1,17 @@
+{
+  "name": "Duo Concept Studio",
+  "short_name": "Duo",
+  "description": "Duo Concept Studio, unhas, pestanas, sobrancelhas e micropigmentação em Cantanhede. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF5F1",
+  "theme_color": "#A5603F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

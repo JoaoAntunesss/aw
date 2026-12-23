@@ -1,0 +1,16 @@
+{
+  "name": "Painel Tatiana Sofia",
+  "short_name": "Painel Tatiana Sofia",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#9A7038",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

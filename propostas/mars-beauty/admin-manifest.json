@@ -1,0 +1,16 @@
+{
+  "name": "Painel Mars Beauty",
+  "short_name": "Painel Mars Beauty",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#FCF8F1",
+  "theme_color": "#8F6B2E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

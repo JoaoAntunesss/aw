@@ -1,0 +1,17 @@
+{
+  "name": "Mars Beauty",
+  "short_name": "Mars Beauty",
+  "description": "Mars Beauty, unhas de gel e verniz gel em Lordelo, Vale de Cambra. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FCF8F1",
+  "theme_color": "#8F6B2E",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
