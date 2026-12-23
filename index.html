@@ -902,6 +902,7 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32p
 .bl-more{display:grid;gap:.6rem;padding:.9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .bl-pair{display:flex;gap:.5rem}.bl-pair .bl-in{flex:1}
 .bl-note{font-size:.88rem;color:var(--muted);margin:0}
+#blPedir{margin-top:.9rem}
 .bl-note.err{color:var(--red)}
 .bl-thumbs{display:flex;gap:.35rem}.bl-thumbs img{width:34px;height:34px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
 
@@ -1515,6 +1516,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
             <input class="bl-in" id="blHead" type="text" maxlength="60" placeholder="A melhor pizza de Matosinhos" spellcheck="true">
           </div>
           <p class="bl-note" id="blNote" aria-live="polite">Modelo Studio. Experimenta o teu nome, a tua cor e as tuas fotos, e navega no site como um cliente.</p>
+          <button class="btn solid" type="button" id="blPedir">Quero este site</button>
         </div>
         <dialog class="bl-dlg" id="blDlg" aria-label="Site de exemplo em ecrã inteiro"><p class="bl-rot">Roda o telemóvel para veres maior.</p></dialog>
       </div>
@@ -1686,7 +1688,8 @@ const passosDe = (t) => { if(!t) return [[NEGOCIO[0],NEGOCIO[1]],[],[]];
   return [[NEGOCIO[0],NEGOCIO[1],...t.perguntas.filter(x=>x.req)],[{...q("dominio"),label:"Já tens domínio?",hint:"É o endereço do site, por exemplo onomedonegocio.pt."},{...q("fotos"),label:"Tens fotografias do espaço ou do trabalho?"},q("prazo"),{...PROPOSTA[0],label:"Pagos uma só vez",dobra:"Juntar extras"},{...NOTAS[0],dobra:"Dizer mais alguma coisa"}],[NEGOCIO[2]]]; };
 const detalhesDe = (t) => [...(t.perguntas||[]).filter(x=>!x.req&&!REPETIDAS.includes(x.id)),...DEPOIS.map(id=>PRECISAS.find(x=>x.id===id))];
 const ehApp = (p) => (p?.template ?? p?.id) === "app";
-const perguntasDe = (t) => ehApp(t) ? APP_Q : [...NEGOCIO,...t.perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
+const EXEMPLO = { id:"exemplo", label:"O que escolheu no exemplo do site", type:"textarea" }; /* vem do "Experimenta", não se pergunta */
+const perguntasDe = (t) => ehApp(t) ? APP_Q : [EXEMPLO,...NEGOCIO,...t.perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
 const NOTAS = [{ id:"notas", label:"Mais alguma coisa que devamos saber?", type:"textarea" }];
 /* Preço fixo: igual para todos os modelos */
 const PRECO = { montagem: 100, mensal: 15 };
@@ -2076,6 +2079,8 @@ function contasPreco(){
   const cup=cupaoValido(rasc.r.cupao), ex=(rasc.r.extras||[]).map(l=>(EXTRAS.find(e=>extraLabel(e)===l)||[0,0])[1]).reduce((a,b)=>a+b,0);
   return {cup,total:(cup?cup.montagem:PRECO.montagem)+ex};
 }
+/* "Quero este site": o que a pessoa fez no exemplo da página inicial passa para o pedido */
+addEventListener("aw-exemplo",e=>{ const d=e.detail; rasc.t=d.modelo; if(d.nome) rasc.r.negocio=d.nome; if(d.texto) rasc.r.exemplo=d.texto; else delete rasc.r.exemplo; guardaRasc(); location.hash="#pedir"; });
 function renderPedir(root){
   const [cam,query]=location.hash.split("?"), m=new URLSearchParams(query||"").get("modelo");
   if(m&&TEMPLATES.some(t=>t.id===m)){ rasc.t=m; history.replaceState(null,"",cam); }
@@ -2097,6 +2102,7 @@ function renderPedir(root){
   root.innerHTML=`<div class="narrow"><form id="pedido" novalidate>
     <p class="pq"><span>Passo ${n+1} de 3</span><i style="--v:${(n+1)/3}" aria-hidden="true"></i></p>
     <h2 tabindex="-1">${tit}</h2>
+    ${n===0&&r.exemplo&&!app?`<div class="resumo" id="exLev"><p><b>Levamos o que fizeste no exemplo.</b> ${esc(r.exemplo.split("\n")[0])}</p><p><button class="linkbtn" type="button">Tirar do pedido</button></p></div>`:""}
     ${n===0?`<fieldset class="f tpl-pick"><legend>O que queres pedir? *</legend><div class="opts">${TEMPLATES.map(x=>`<label class="opt"><input type="radio" name="template" value="${x.id}"${x.id===rasc.t?" checked":""}><b>${x.nome}</b><small>${x.para}</small></label>`).join("")}</div></fieldset>`:""}
     ${sobTudo}<div id="pqs">${qs.map(q=>field(q,r[q.id])).join("")}</div>${conta}
     ${n===2?`<label class="consent"><input type="checkbox" name="consent"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos</a> e a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>. Usamos estes dados só para tratar do teu pedido.</span></label>`:""}
@@ -2119,6 +2125,7 @@ function bindPedir(root,n){
     const tl=$("telLbl"); if(tl) tl.textContent=/Telefone|WhatsApp/.test(rasc.r.contacto||"")?"Telemóvel *":"Telemóvel"; };
   f.addEventListener("input",e=>{ if(e.target.name!=="template"){ guarda(); pinta(); } });
   f.querySelectorAll("[name=template]").forEach(x=>x.addEventListener("change",()=>{ guarda(); rasc.t=x.value; guardaRasc(); renderPedir(root); $("pedido").querySelector(`[name=template][value="${x.value}"]`).focus(); }));
+  $("exLev")?.querySelector("button").addEventListener("click",()=>{ delete rasc.r.exemplo; guardaRasc(); $("exLev").remove(); });
   $("cupUsar")?.firstElementChild.addEventListener("click",()=>{ f.cupao.value="FIMDEANO"; f.cupao.closest("details").open=true; guarda(); pinta(); });
   $("trocaConta")?.addEventListener("click",()=>{ guarda(); contaP.modo=contaP.modo==="criar"?"entrar":"criar"; renderPedir(root); f.isConnected||$("pedido").querySelector("[name=c_email]").focus(); });
   $("esqueci")?.addEventListener("click",async()=>{ err.classList.remove("ok"); const em=f.c_email.value.trim(); if(!em.includes("@")){ err.textContent="Escreve primeiro o teu email."; return; }
@@ -2146,6 +2153,7 @@ function bindPedir(root,n){
         if(!user) throw new Error("A ligação está lenta. Carrega outra vez em Enviar pedido.");
       }
       const t=rascTpl(), app=ehApp(t), respostas={...Object.fromEntries(passosDe(t).flat().filter(x=>rasc.r[x.id]).map(x=>[x.id,rasc.r[x.id]]))};
+      if(!app&&rasc.r.exemplo) respostas.exemplo=rasc.r.exemplo;
       if(!app){ const {cup,total}=contasPreco(); respostas.budgetMontagem=String(total); respostas.budgetMensal=String(PRECO.mensal);
         if(cup) respostas.cupao=`${cup.srv||cup.codigo} (${cup.nome}: montagem a ${cup.montagem} € em vez de ${PRECO.montagem} €${cup.mesesGratis?`, ${cup.mesesGratis} meses de manutenção grátis`:""})`; }
       await store.createPedido({uid:user.uid,nome:user.nome||(novo?contaP.nome:"")||"",email:user.email||contaP.email||"",telefone:user.telefone||(novo?contaP.telefone:"")||"",template:t.id,respostas,estado:"recebido"});
@@ -3616,6 +3624,20 @@ route();
     paint(false);
     const first = st.edit && ms.querySelector('[data-e]');
     if (first) first.focus({ preventScroll: true });
+  });
+  /* leva para o pedido o que foi mudado aqui: nome, cor, frase, textos e linhas (as fotos não saem do aparelho) */
+  $id('blPedir').addEventListener('click', () => {
+    const t = T[st.t], l = [];
+    if (st.a) l.push('Cor ' + st.a.toUpperCase());
+    if (st.h) l.push('Frase: ' + st.h);
+    const ed = Object.entries(st.ed).filter(([k, v]) => k !== 'h' && String(v).trim()).map(([, v]) => String(v).trim());
+    if (ed.length) l.push('Textos: ' + ed.join(' | '));
+    const linhas = [];
+    Object.keys(LISTS).forEach(k => {
+      if (JSON.stringify(st.L[k]) !== JSON.stringify(LISTS[k])) st.L[k].forEach(x => linhas.push([x.n, x.d, x.p].filter(Boolean).join(', ')));
+    });
+    const texto = [l.join('. '), linhas.length ? 'Lista:\n' + linhas.join('\n') : ''].filter(Boolean).join('\n').slice(0, 3000);
+    dispatchEvent(new CustomEvent('aw-exemplo', { detail: { modelo: t.model.toLowerCase(), nome: input.value.trim(), texto } }));
   });
   /* fotos: lidas no próprio aparelho, nada é enviado */
   files.addEventListener('change', () => {
