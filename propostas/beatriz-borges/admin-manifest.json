@@ -1,0 +1,16 @@
+{
+  "name": "Painel Beatriz Borges",
+  "short_name": "Painel Beatriz Borges",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F8F4F3",
+  "theme_color": "#9A2233",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

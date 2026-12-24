@@ -1,0 +1,17 @@
+{
+  "name": "Lara Oliveira Nail Designer",
+  "short_name": "Lara Oliveira",
+  "description": "Lara Oliveira, nail designer no Seixal: aplicação, manutenção e verniz gel. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5F0",
+  "theme_color": "#93683C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

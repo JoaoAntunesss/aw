@@ -1,0 +1,17 @@
+{
+  "name": "Beatriz Borges Nail Designer",
+  "short_name": "Beatriz Borges",
+  "description": "Beatriz Borges, unhas de gel e verniz gel em Gondomar. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F4F3",
+  "theme_color": "#9A2233",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

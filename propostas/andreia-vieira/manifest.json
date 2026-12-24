@@ -1,0 +1,17 @@
+{
+  "name": "Andreia Vieira Beauty",
+  "short_name": "Andreia Vieira",
+  "description": "Andreia Vieira Beauty, unhas, pele, pestanas e maquilhagem em Amares. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F5F1",
+  "theme_color": "#3F5D47",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

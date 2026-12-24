@@ -1,0 +1,16 @@
+{
+  "name": "Painel Lara Oliveira",
+  "short_name": "Painel Lara Oliveira",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#FAF5F0",
+  "theme_color": "#93683C",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

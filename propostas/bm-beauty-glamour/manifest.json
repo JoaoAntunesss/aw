@@ -1,0 +1,17 @@
+{
+  "name": "BM Beauty Glamour",
+  "short_name": "BM Beauty",
+  "description": "BM Beauty Glamour, extensão de pestanas, sobrancelhas e limpeza de pele em Gondomar. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#8A6A2F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

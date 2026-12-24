@@ -1,0 +1,16 @@
+{
+  "name": "Painel BM Beauty",
+  "short_name": "Painel BM Beauty",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#8A6A2F",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
