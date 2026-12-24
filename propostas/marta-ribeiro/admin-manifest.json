@@ -1,0 +1,16 @@
+{
+  "name": "Painel Marta Ribeiro",
+  "short_name": "Painel Marta Ribeiro",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#FAF7F3",
+  "theme_color": "#8C6239",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

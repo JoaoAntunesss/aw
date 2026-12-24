@@ -1,0 +1,17 @@
+{
+  "name": "Marta Ribeiro Beauty",
+  "short_name": "Marta Ribeiro",
+  "description": "Marta Ribeiro Beauty, unhas, laser, maquilhagem e spa de pedicure em São João da Madeira e Arrifana. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F3",
+  "theme_color": "#8C6239",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

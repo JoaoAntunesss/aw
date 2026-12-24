@@ -1,0 +1,17 @@
+{
+  "name": "Nádia Teixeira Beauty",
+  "short_name": "Nádia Teixeira",
+  "description": "Nádia Teixeira Beauty, unhas de gel, verniz gel e pedicure no centro de Gondomar. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4F0",
+  "theme_color": "#8E1F2D",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

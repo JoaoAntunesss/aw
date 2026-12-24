@@ -1,0 +1,16 @@
+{
+  "name": "Painel CR Beauty Studio",
+  "short_name": "Painel CR Beauty Studio",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#FBF5F3",
+  "theme_color": "#9B5558",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

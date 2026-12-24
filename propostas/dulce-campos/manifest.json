@@ -1,0 +1,17 @@
+{
+  "name": "Dulce Campos",
+  "short_name": "Dulce Campos",
+  "description": "Dulce Campos, unhas, maquilhagem, lifting, sobrancelhas e laser SHR em Barcelos. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FCF6F3",
+  "theme_color": "#A0604A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "CR Beauty Studio",
+  "short_name": "CR Beauty Studio",
+  "description": "CR Beauty Studio, unhas, extensão de pestanas e maquilhagem em Belas. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF5F3",
+  "theme_color": "#9B5558",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

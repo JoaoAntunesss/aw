@@ -1,0 +1,17 @@
+{
+  "name": "Catarina Beauty & Nails",
+  "short_name": "Catarina Beauty",
+  "description": "Catarina Beauty & Nails, unhas, pés, massagem, pestanas e epilação em Rates, Póvoa de Varzim, e ao domicílio. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F9F5F1",
+  "theme_color": "#9A5A45",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
