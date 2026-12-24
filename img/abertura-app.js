@@ -12,7 +12,7 @@
 .abre-on{overflow:hidden}
 .hero .wrap{transition:opacity .7s,transform .9s cubic-bezier(.23,1,.32,1)}.hero .wrap+.wrap{transition-delay:.12s}
 .abre-on .hero .wrap{opacity:0;transform:translateY(22px)}
-.rever-ab{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:.95rem;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:4px;cursor:pointer}`;
+.rever-ab{position:relative;z-index:3;background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:.95rem;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:4px;cursor:pointer}`;
   document.head.append(st);
   let rever;
   function abrir() {
