@@ -86,8 +86,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h,80px) + 12px)}
 .hero-sl{font-size:1rem;opacity:.85;margin-bottom:18px}
 .hero h1{font-size:clamp(2.9rem,7vw,5.6rem);margin-bottom:22px}
 .hero h1 em{font-style:italic;color:color-mix(in srgb,var(--accent-color) 45%,#fff)}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(130%);animation:rise .9s var(--ease) forwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
 .hero-p{font-size:1.15rem;opacity:.9;max-width:470px}
 .hero-ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
@@ -365,6 +365,7 @@ button,.btn,.tab,.day,.slot{touch-action:manipulation}
 .sec-head h2{font-weight:400}
 .sec-head h2::after{content:"";display:block;width:44px;height:1px;background:var(--accent-color);margin-top:16px}
 .hero h1 em{color:var(--accent-dark)}.hero-bg{border-radius:200px 200px 28px 28px}@media (max-width:860px){.hero-bg{border-radius:150px 150px 22px 22px}}.book-side{background:linear-gradient(160deg,#3a2c30,#2A1F22)}
+@media (max-width:640px){.mosaic{grid-template-rows:240px}.mosaic button:first-child{height:auto}}
 </style>
 </head>
 <body>

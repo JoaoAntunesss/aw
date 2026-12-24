@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A descarregar · AW</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://firestore.googleapis.com; base-uri 'none'">
 <style>@font-face{font-family:S;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2);font-weight:400 900;font-display:swap}
 body{margin:0;min-height:100vh;display:grid;align-content:center;background:#0b1220;color:#eef2f8;font:18px/1.5 S,system-ui,sans-serif;padding:24px;box-sizing:border-box}main{width:100%;max-width:34rem;margin:auto}h1{font-size:clamp(32px,7vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}p{margin:0 0 26px;color:#c4cede}
 button,a{font:inherit;font-weight:600;border-radius:22px;padding:11px 22px;min-height:24px;cursor:pointer;display:inline-block;text-decoration:none;margin:0 8px 8px 0}button{background:#fff;color:#0b1220;border:1px solid #fff}a{color:#fff;border:1px solid #ffffff4d}:focus-visible{outline:3px solid #a9b6ff;outline-offset:3px}</style></head>
@@ -13,6 +13,11 @@ else if(k==="onyx-web"){g("t").textContent="A abrir o Onyx";g("p").textContent="
 else{
   document.title="A descarregar "+x[0]+" · AW";g("t").textContent="A descarregar o "+x[0];
   g("p").textContent=/^awplayer-p/.test(k)?"Quando acabar, abre o ficheiro na pasta Transferências.":"Quando acabar, abre o ficheiro e confirma a instalação. Se o Android pedir, autoriza instalar a partir deste navegador.";
+  /* contador: soma 1 por app, seja qual for a versão. Uma vez por visita, para recarregar a página não contar outra vez. */
+  (function(){var c="aw-desc-"+k;try{if(sessionStorage.getItem(c))return;sessionStorage.setItem(c,"1")}catch(e){}
+    var b="projects/aw-sites-e31c3/databases/(default)/documents";
+    fetch("https://firestore.googleapis.com/v1/"+b+":commit?key=AIzaSyBERdxp6p3bx_ADEOeoBgx80A-r4pZcnco",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({writes:[{transform:{document:b+"/downloads/"+x[1],fieldTransforms:[{fieldPath:"count",increment:{integerValue:"1"}}]}}]})}).catch(function(){});
+  })();
   g("v").href="../"+x[1]+"/";g("b").hidden=false;g("b").onclick=function(){location.href=x[2]};setTimeout(function(){location.href=x[2]},400);
 }
 </script></body></html>
