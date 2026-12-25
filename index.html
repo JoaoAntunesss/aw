@@ -1382,7 +1382,11 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
 .ih-leg a{min-height:44px;display:inline-flex;align-items:center;color:inherit}.ih-leg span{margin-right:auto;display:inline-flex;align-items:center}
 @media (max-width:820px){.ih-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ih-g>:first-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.ih *,body.home>header{transition:none!important;animation:none!important}}
+/* TVs e monitores que mostram a página em 4K: tudo maior, para se ler do sofá */
+@media (min-width:2560px){.ih-m,header>.wrap,.wrap,.bf-strip{zoom:1.35}.wrap .wrap,.ih-m .wrap{zoom:1}}
+@media (min-width:3400px){.ih-m,header>.wrap,.wrap,.bf-strip{zoom:1.9}.wrap .wrap,.ih-m .wrap{zoom:1}}
 </style>
+<script>/* boxes e TVs com browser antigo */window.CSS&&CSS.supports("aspect-ratio","1")||document.write('<script src="img/antigos.js"><\/script>')</script>
 </head>
 <body>
 <script>/* o início tem o cabeçalho por cima da fotografia; as outras vistas não */document.body.classList.toggle("home",!/^#(conta|pedir|suporte|gestao|trabalho)/.test(location.hash));</script>
@@ -1623,12 +1627,14 @@ var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CU
   const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
   const paint=()=>{ const d=isDark(); tb.classList.toggle("is-dark",d); tb.setAttribute("aria-label",d?"Mudar para o tema claro":"Mudar para o tema escuro"); };
   tb.addEventListener("click",()=>{ root.dataset.theme=isDark()?"light":"dark"; try{ localStorage.setItem("aw-theme",root.dataset.theme); }catch(e){} paint(); });
-  mq.addEventListener?.("change",paint); paint();
+  (mq.addEventListener&&mq.addEventListener("change",paint)); paint();
   const hd=document.querySelector("header");
   const onScroll=()=>hd.classList.toggle("scrolled",scrollY>8); addEventListener("scroll",onScroll,{passive:true}); onScroll();
 })();
 </script>
 <script type="module">
+/* compatível com boxes e TVs antigas: neste ficheiro não usar "?." nem "??" (o Chrome abaixo do 80 deixa de correr o código todo) */
+let _t;
 /* =========================================================
    CONFIGURAÇÃO
    Cola aqui a configuração do teu projeto Firebase
@@ -1687,7 +1693,7 @@ const passosDe = (t) => { if(!t) return [[NEGOCIO[0],NEGOCIO[1]],[],[]];
   const q = id => PRECISAS.find(x=>x.id===id);
   return [[NEGOCIO[0],NEGOCIO[1],...t.perguntas.filter(x=>x.req)],[{...q("dominio"),label:"Já tens domínio?",hint:"É o endereço do site, por exemplo onomedonegocio.pt."},{...q("fotos"),label:"Tens fotografias do espaço ou do trabalho?"},q("prazo"),{...PROPOSTA[0],label:"Pagos uma só vez",dobra:"Juntar extras"},{...NOTAS[0],dobra:"Dizer mais alguma coisa"}],[NEGOCIO[2]]]; };
 const detalhesDe = (t) => [...(t.perguntas||[]).filter(x=>!x.req&&!REPETIDAS.includes(x.id)),...DEPOIS.map(id=>PRECISAS.find(x=>x.id===id))];
-const ehApp = (p) => (p?.template ?? p?.id) === "app";
+const ehApp = (p) => (((_t=(p||{}).template)!=null?_t: (p||{}).id)) === "app";
 const EXEMPLO = { id:"exemplo", label:"O que escolheu no exemplo do site", type:"textarea" }; /* vem do "Experimenta", não se pergunta */
 const perguntasDe = (t) => ehApp(t) ? APP_Q : [EXEMPLO,...NEGOCIO,...t.perguntas,...PRECISAS,...PROPOSTA,...NOTAS];
 const NOTAS = [{ id:"notas", label:"Mais alguma coisa que devamos saber?", type:"textarea" }];
@@ -1782,7 +1788,7 @@ const TEMPLATES = [
 const FONT='"Schibsted Grotesk", system-ui, sans-serif';
 
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(((_t=s)!=null?_t:"")).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 
 /* =========================================================
@@ -1803,7 +1809,7 @@ const ERR={"auth/email-already-in-use":"Já existe uma conta com este email. Ent
   "auth/wrong-password":"Email ou palavra-passe errados.","auth/user-not-found":"Não há nenhuma conta com este email.",
   "auth/weak-password":"A palavra-passe tem de ter pelo menos 6 caracteres.","auth/invalid-email":"Este email não é válido.",
   "auth/too-many-requests":"Demasiadas tentativas. Espera uns minutos e tenta outra vez.","permission-denied":"Não tens permissão para fazer isto."};
-const errMsg=e=>ERR[e?.code]||e?.message||"Algo correu mal. Tenta outra vez.";
+const errMsg=e=>ERR[(e||{}).code]||(e||{}).message||"Algo correu mal. Tenta outra vez.";
 const byDate=(a,b)=>(b.criadoEm||0)-(a.criadoEm||0);
 
 function demoStore(){
@@ -1821,7 +1827,7 @@ function demoStore(){
     async signOut(){ mem.session=null; save(); cb(null); },
     async isAdmin(){ return !!mem.admin; }, setAdmin(v){ mem.admin=v; save(); },
     async createPedido(d){ mem.pedidos.push({...d,id:"p"+Date.now(),criadoEm:Date.now(),atualizadoEm:Date.now()}); save(); },
-    async myPedidos(){ const u=cur(); return mem.pedidos.filter(p=>p.uid===u?.uid).sort(byDate); },
+    async myPedidos(){ const u=cur(); return mem.pedidos.filter(p=>p.uid===(u||{}).uid).sort(byDate); },
     async allPedidos(){ return [...mem.pedidos].sort(byDate); },
     async updatePedido(id,patch){ const p=mem.pedidos.find(x=>x.id===id); if(p){Object.assign(p,patch,{atualizadoEm:Date.now()}); save();} },
     async upload(){ throw new Error("No modo demonstração não dá para enviar ficheiros."); },
@@ -1829,7 +1835,7 @@ function demoStore(){
     async mensagens(pid){ return ((mem.msgs||{})[pid]||[]).slice(); },
     async enviarMensagem(pid,uidCli,de,texto,files){ if(files&&files.length) throw new Error("No modo demonstração não dá para enviar ficheiros."); mem.msgs=mem.msgs||{}; (mem.msgs[pid]=mem.msgs[pid]||[]).push({id:"m"+Date.now(),de,texto,anexos:[],em:Date.now()}); save(); },
     async createSuporte(d){ mem.suporte=mem.suporte||[]; mem.suporte.push({...d,id:"s"+Date.now(),estado:"aberto",criadoEm:Date.now(),atualizadoEm:Date.now()}); save(); },
-    async mySuporte(){ const u=cur(); return (mem.suporte||[]).filter(p=>p.uid===u?.uid).sort(byDate); },
+    async mySuporte(){ const u=cur(); return (mem.suporte||[]).filter(p=>p.uid===(u||{}).uid).sort(byDate); },
     async allSuporte(){ return [...(mem.suporte||[])].sort(byDate); },
     async updateSuporte(id,patch){ const p=(mem.suporte||[]).find(x=>x.id===id); if(p){Object.assign(p,patch,{atualizadoEm:Date.now()}); save();} },
     async allClientes(){ return [...(mem.clientes||[])].sort(byDate); },
@@ -1853,7 +1859,7 @@ async function firebaseStore(cfg){
     AC.initializeAppCheck(app,{ provider:new AC.ReCaptchaV3Provider(APPCHECK_KEY), isTokenAutoRefreshEnabled:true }); }catch(e){ console.error("App Check falhou",e); } }
   const auth=A.getAuth(app), db=F.getFirestore(app);
   let cb=()=>{};
-  const ms=t=>t?.toMillis?t.toMillis():(t||Date.now());
+  const ms=t=>(t||{}).toMillis?t.toMillis():(t||Date.now());
   const norm=s=>{const d=s.data();return {id:s.id,...d,criadoEm:ms(d.criadoEm),atualizadoEm:ms(d.atualizadoEm)};};
   async function profile(u){ const s=await F.getDoc(F.doc(db,"utilizadores",u.uid)); return {uid:u.uid,email:u.email,...(s.exists()?s.data():{})}; }
   return { mode:"firebase",
@@ -1866,7 +1872,7 @@ async function firebaseStore(cfg){
     async reset(email){ await A.sendPasswordResetEmail(auth,email); },
     async signOut(){ await A.signOut(auth); },
     async isAdmin(){ try{ return (await F.getDoc(F.doc(db,"admins",auth.currentUser.uid))).exists(); }catch(e){ return false; } },
-    async createPedido(d){ await F.addDoc(F.collection(db,"pedidos"),{...d,criadoEm:F.serverTimestamp(),atualizadoEm:F.serverTimestamp()}); avisarEmail("AW: novo orçamento",`${d.respostas?.negocio||""} (${d.template})\n${d.nome||""} · ${d.telefone||d.email||""}\n${d.template==="app"?"App à medida, por orçamento":`Proposta: ${d.respostas?.budgetMontagem??"?"} € + ${d.respostas?.budgetMensal??"?"} €/mês`}${d.respostas?.cupao?`\nCódigo: ${d.respostas.cupao}`:""}\nhttps://awdigital.pt/#gestao`); },
+    async createPedido(d){ await F.addDoc(F.collection(db,"pedidos"),{...d,criadoEm:F.serverTimestamp(),atualizadoEm:F.serverTimestamp()}); avisarEmail("AW: novo orçamento",`${(d.respostas||{}).negocio||""} (${d.template})\n${d.nome||""} · ${d.telefone||d.email||""}\n${d.template==="app"?"App à medida, por orçamento":`Proposta: ${((_t=(d.respostas||{}).budgetMontagem)!=null?_t:"?")} € + ${((_t=(d.respostas||{}).budgetMensal)!=null?_t:"?")} €/mês`}${(d.respostas||{}).cupao?`\nCódigo: ${d.respostas.cupao}`:""}\nhttps://awdigital.pt/#gestao`); },
     async myPedidos(){ const q=F.query(F.collection(db,"pedidos"),F.where("uid","==",auth.currentUser.uid)); return (await F.getDocs(q)).docs.map(norm).sort(byDate); },
     async allPedidos(){ return (await F.getDocs(F.collection(db,"pedidos"))).docs.map(norm).sort(byDate); },
     async updatePedido(id,patch){ await F.updateDoc(F.doc(db,"pedidos",id),{...patch,atualizadoEm:F.serverTimestamp()}); },
@@ -1934,7 +1940,7 @@ const CONTEUDO={
 CONTEUDO.app=[C_LOGO,{k:"materiais",t:"Materiais",tipo:"ficheiros",h:"Desenhos, exemplos, listas ou ficheiros que a app deva usar."},{k:"notas",t:"O que não pode faltar",tipo:"texto",h:"O que é mesmo essencial, por ordem de importância."}];
 const itensBase=p=>CONTEUDO[p.template]||[C_LOGO,{k:"fotos",t:"Fotografias",tipo:"ficheiros",h:"Do espaço, da equipa e dos trabalhos."},C_SOBRE,C_CONT];
 /* os pedidos antigos já responderam a isto no formulário (tinham sempre a pergunta "servico") */
-const itensDe=p=>{ const b=itensBase(p); if(ehApp(p)||p.respostas?.servico) return b; const qs=detalhesDe(tplOf(p.template));
+const itensDe=p=>{ const b=itensBase(p); if(ehApp(p)||(p.respostas||{}).servico) return b; const qs=detalhesDe(tplOf(p.template));
   return [...b,{k:"detalhes",t:"Detalhes do site",tipo:"perguntas",h:"Escolhas rápidas, quase todas de um toque.",qs}]; };
 const respondidas=(p,it)=>{ const v=((p.conteudo||{})[it.k]||{}).r||{}; return it.qs.filter(q=>q.type!=="text"&&[].concat(v[q.id]||[]).length).length; };
 const itemFeito=(p,it)=>{ const c=(p.conteudo||{})[it.k]||{}, ck=(p.checklist||{})[it.k]||{};
@@ -1963,7 +1969,7 @@ function route(){
   document.querySelectorAll('nav a[href="#trabalho"]').forEach(a=>a.toggleAttribute("aria-current",work));
   if(app){ window.scrollTo(0,0); renderApp(); }
   else if(work){ window.scrollTo(0,0); }
-  else if(h.length>1){ document.getElementById(h.slice(1))?.scrollIntoView(); }
+  else if(h.length>1){ ((_t=document.getElementById(h.slice(1)))?_t.scrollIntoView():undefined); }
 }
 window.addEventListener("hashchange",route);
 
@@ -1972,7 +1978,7 @@ function renderBanner(){
   if(!store||store.mode!=="demo"){ b.innerHTML=""; return; }
   b.innerHTML=`<div class="banner"><p>Modo demonstração: as contas e os pedidos ficam só neste browser. Para usar a sério, liga a página ao teu projeto Firebase.</p>
     ${user?`<button class="btn small" type="button" id="toggleAdmin">${admin?"Ver como cliente":"Ver como administrador"}</button>`:""}</div>`;
-  $("toggleAdmin")?.addEventListener("click",()=>{ admin=!admin; store.setAdmin(admin); tab=admin?"gestao":"meus"; if(admin&&isApp()&&!isSupport()){ location.hash="#gestao"; } else if(!admin&&isGestao()){ location.hash="#conta"; } else renderApp(); });
+  ((_t=$("toggleAdmin"))?_t.addEventListener("click",()=>{ admin=!admin; store.setAdmin(admin); tab=admin?"gestao":"meus"; if(admin&&isApp()&&!isSupport()){ location.hash="#gestao"; } else if(!admin&&isGestao()){ location.hash="#conta"; } else renderApp(); }):undefined);
 }
 function renderWho(){
   const w=$("who");
@@ -2030,7 +2036,7 @@ function bindAuth(){
   f.addEventListener("submit",async e=>{
     e.preventDefault(); err.textContent=""; err.classList.remove("ok");
     const d=Object.fromEntries(new FormData(f)); d.email=(d.email||"").trim();
-    if(authMode==="criar"&&!d.nome?.trim()){err.textContent="Escreve o teu nome.";return;}
+    if(authMode==="criar"&&!((_t=d.nome)?_t.trim():undefined)){err.textContent="Escreve o teu nome.";return;}
     if(authMode==="criar"&&!d.rgpd){err.textContent="Para criares conta, aceita os termos e a política de privacidade.";return;}
     if(!d.email.includes("@")){err.textContent="Escreve um email válido.";return;}
     if((d.password||"").length<6){err.textContent="A palavra-passe tem de ter pelo menos 6 caracteres.";return;}
@@ -2038,17 +2044,17 @@ function bindAuth(){
     try{ authMode==="criar"?await store.signUp({nome:d.nome.trim(),email:d.email,telefone:(d.telefone||"").trim(),password:d.password}):await store.signIn(d); }
     catch(ex){ err.textContent=errMsg(ex); btn.disabled=false; }
   });
-  $("forgot")?.addEventListener("click",async()=>{
+  ((_t=$("forgot"))?_t.addEventListener("click",async()=>{
     const email=f.email.value.trim(); err.classList.remove("ok");
     if(!email){err.textContent="Escreve primeiro o teu email.";return;}
     try{ await store.reset(email); err.classList.add("ok"); err.textContent="Enviámos-te um email para escolheres uma nova palavra-passe."; }
     catch(ex){ err.textContent=errMsg(ex); }
-  });
+  }):undefined);
 }
 
 /* ---- questionário ---- */
 function field(q,v){
-  const n=`name="${q.id}"`, star=q.req?" *":"", hint=q.hint?`<small>${q.hint}</small>`:"", vs=[].concat(v??[]);
+  const n=`name="${q.id}"`, star=q.req?" *":"", hint=q.hint?`<small>${q.hint}</small>`:"", vs=[].concat(((_t=v)!=null?_t:[]));
   const req=q.req?" required":"";
   let h;
   if(q.type==="text"||q.type==="number") h=`<label class="f"><span>${q.label}${star}</span><input type="${q.type}" ${n} maxlength="300" ${q.type==="number"?'min="0" inputmode="numeric"':""}${req} value="${esc(vs[0]||"")}">${hint}</label>`;
@@ -2072,7 +2078,7 @@ const temRasc=()=>!!Object.keys(rasc.r).length;
 const guardaRasc=()=>{ rasc.em=Date.now(); try{ localStorage.setItem(RASC,JSON.stringify(rasc)); }catch(e){} };
 const apagaRasc=()=>{ rasc={t:"",r:{}}; pedErro=""; try{ localStorage.removeItem(RASC); }catch(e){} };
 const rascunhoHTML=()=>temRasc()?`<div class="rasc"><p><b>Tens um pedido por acabar</b>${rasc.r.negocio?`: ${esc(rasc.r.negocio)}`:""}.</p><div class="ctas" style="margin:0"><a class="btn solid small" href="#pedir">Continuar</a><button class="btn small" type="button" data-rascx>Apagar</button></div></div>`:"";
-const bindRascunho=root=>root.querySelector("[data-rascx]")?.addEventListener("click",e=>{ apagaRasc(); e.target.closest(".rasc").remove(); });
+const bindRascunho=root=>((_t=root.querySelector("[data-rascx]"))?_t.addEventListener("click",e=>{ apagaRasc(); e.target.closest(".rasc").remove(); }):undefined);
 const rascTpl=()=>TEMPLATES.find(t=>t.id===rasc.t)||null;
 const faltaNo=(n)=>{ const t=rascTpl(); if(n===0&&!t) return {id:"template",label:"O que queres pedir"}; return passosDe(t)[n].find(q=>q.req&&![].concat(rasc.r[q.id]||[]).length); };
 function contasPreco(){
@@ -2125,18 +2131,18 @@ function bindPedir(root,n){
     const tl=$("telLbl"); if(tl) tl.textContent=/Telefone|WhatsApp/.test(rasc.r.contacto||"")?"Telemóvel *":"Telemóvel"; };
   f.addEventListener("input",e=>{ if(e.target.name!=="template"){ guarda(); pinta(); } });
   f.querySelectorAll("[name=template]").forEach(x=>x.addEventListener("change",()=>{ guarda(); rasc.t=x.value; guardaRasc(); renderPedir(root); $("pedido").querySelector(`[name=template][value="${x.value}"]`).focus(); }));
-  $("exLev")?.querySelector("button").addEventListener("click",()=>{ delete rasc.r.exemplo; guardaRasc(); $("exLev").remove(); });
-  $("cupUsar")?.firstElementChild.addEventListener("click",()=>{ f.cupao.value="FIMDEANO"; f.cupao.closest("details").open=true; guarda(); pinta(); });
-  $("trocaConta")?.addEventListener("click",()=>{ guarda(); contaP.modo=contaP.modo==="criar"?"entrar":"criar"; renderPedir(root); f.isConnected||$("pedido").querySelector("[name=c_email]").focus(); });
-  $("esqueci")?.addEventListener("click",async()=>{ err.classList.remove("ok"); const em=f.c_email.value.trim(); if(!em.includes("@")){ err.textContent="Escreve primeiro o teu email."; return; }
-    try{ await store.reset(em); err.classList.add("ok"); err.textContent="Enviámos-te um email para escolheres uma nova palavra-passe."; }catch(ex){ err.textContent=errMsg(ex); } });
+  ((_t=$("exLev"))?_t.querySelector("button").addEventListener("click",()=>{ delete rasc.r.exemplo; guardaRasc(); $("exLev").remove(); }):undefined);
+  ((_t=$("cupUsar"))?_t.firstElementChild.addEventListener("click",()=>{ f.cupao.value="FIMDEANO"; f.cupao.closest("details").open=true; guarda(); pinta(); }):undefined);
+  ((_t=$("trocaConta"))?_t.addEventListener("click",()=>{ guarda(); contaP.modo=contaP.modo==="criar"?"entrar":"criar"; renderPedir(root); f.isConnected||$("pedido").querySelector("[name=c_email]").focus(); }):undefined);
+  ((_t=$("esqueci"))?_t.addEventListener("click",async()=>{ err.classList.remove("ok"); const em=f.c_email.value.trim(); if(!em.includes("@")){ err.textContent="Escreve primeiro o teu email."; return; }
+    try{ await store.reset(em); err.classList.add("ok"); err.textContent="Enviámos-te um email para escolheres uma nova palavra-passe."; }catch(ex){ err.textContent=errMsg(ex); } }):undefined);
   pinta();
   f.addEventListener("submit",async e=>{
     e.preventDefault(); if(aEnviar) return; err.classList.remove("ok"); err.textContent=""; guarda();
-    const para=(txt,nome)=>{ err.textContent=txt; f.querySelector(`[name="${nome}"]`)?.focus(); };
+    const para=(txt,nome)=>{ err.textContent=txt; ((_t=f.querySelector(`[name="${nome}"]`))?_t.focus():undefined); };
     const q=faltaNo(n); if(q) return para(`Falta responder: ${q.label.replace(/[?.]$/,"")}.`,q.id);
     if(n<2){ location.hash=`#pedir/${n+2}`; return; }
-    const criar=contaP.modo==="criar", pass=f.c_password?.value||"";
+    const criar=contaP.modo==="criar", pass=(f.c_password||{}).value||"";
     if(!user){
       if(criar&&!contaP.nome) return para("Escreve o teu nome.","c_nome");
       if(!/^[^@\s]+@[^@\s]+$/.test(contaP.email||"")) return para("Escreve um email válido.","c_email");
@@ -2163,7 +2169,7 @@ function bindPedir(root,n){
     }catch(ex){
       aEnviar=false; const m=errMsg(ex);
       if(novo&&!user&&/Já existe uma conta/.test(m)){ contaP.modo="entrar"; pedErro="Já existe uma conta com este email. Escreve a tua palavra-passe para entrares."; renderPedir(root); $("pedido").querySelector("[name=c_password]").focus(); return; }
-      if(user&&$("pedido")?.c_password){ pedErro=m; renderBanner(); renderWho(); renderPedir(root); return; }
+      if(user&&($("pedido")||{}).c_password){ pedErro=m; renderBanner(); renderWho(); renderPedir(root); return; }
       err.textContent=m; btn.disabled=false; btn.textContent="Enviar pedido";
     }
   });
@@ -2173,7 +2179,7 @@ function bindPedir(root,n){
 const tplOf=id=>TEMPLATES.find(t=>t.id===id)||{id,nome:id,perguntas:[]};
 function answersHTML(p){
   const qs=perguntasDe(tplOf(p.template));
-  const rows=qs.filter(q=>p.respostas?.[q.id]).map(q=>`<dt>${q.label}</dt><dd>${esc([].concat(p.respostas[q.id]).join(", "))}</dd>`).join("");
+  const rows=qs.filter(q=>(p.respostas||{})[q.id]).map(q=>`<dt>${q.label}</dt><dd>${esc([].concat(p.respostas[q.id]).join(", "))}</dd>`).join("");
   return `<dl class="answers">${rows}</dl>`;
 }
 /* pagamento: links do Stripe (ou outro) criados por mim para cada cliente */
@@ -2184,12 +2190,12 @@ const STRIPE={
   montagem:"", montMin:150, montMax:500,
   mensal:{}
 };
-const querDominio=p=>(p.dominioCliente||{}).opcao==="tratamos"||/tratem/i.test(p.respostas?.dominio||"");
-const diasGratisCli=p=>/^(BLACK50|FIMDEANO)\b/.test(String(p.respostas?.cupao||""))?90:30;
+const querDominio=p=>(p.dominioCliente||{}).opcao==="tratamos"||/tratem/i.test((p.respostas||{}).dominio||"");
+const diasGratisCli=p=>/^(BLACK50|FIMDEANO)\b/.test(String((p.respostas||{}).cupao||""))?90:30;
 const pagLink=(u,p)=>{ if(!u) return ""; try{ const x=new URL(u); x.searchParams.set("client_reference_id",p.id); if(p.email) x.searchParams.set("prefilled_email",p.email); return x.toString(); }catch(e){ return u; } };
 function pagLinks(p){
   const g=p.pagamento||{}, o=p.orcamento||{}, r=p.respostas||{};
-  const mont=(Number(o.valor??r.budgetMontagem)||0)+(Number(o.dominio)||0), mens=Number(o.mensal??r.budgetMensal)||0;
+  const mont=(Number(((_t=o.valor)!=null?_t:r.budgetMontagem))||0)+(Number(o.dominio)||0), mens=Number(((_t=o.mensal)!=null?_t:r.budgetMensal))||0;
   const geralM=!pagUrl(g.montagem)&&mont>=STRIPE.montMin&&mont<=STRIPE.montMax;
   return { mont, mens, geralM,
     lm:pagLink(pagUrl(g.montagem)||(geralM?STRIPE.montagem:""),p),
@@ -2198,9 +2204,9 @@ function pagLinks(p){
 function pagHTML(p){
   const g=p.pagamento||{};
   const {mont,mens,geralM,lm,ln}=pagLinks(p);
-  const inSite0=!!(STRIPE_PK&&store?.mode==="firebase");
+  const inSite0=!!(STRIPE_PK&&(store||{}).mode==="firebase");
   if(p.estado!=="aceite"||(!lm&&!ln&&!g.montagemPaga&&!g.mensalAtiva&&!(inSite0&&(mont>0||mens>0)))) return "";
-  const inSite=!!(STRIPE_PK&&store?.mode==="firebase");
+  const inSite=!!(STRIPE_PK&&(store||{}).mode==="firebase");
   const row=(ok,okTxt,link,btn,tipo,val)=>ok?`<p class="ok">${okTxt}</p>`
     :inSite&&val>0?`<button class="btn solid small" type="button" data-pag="${tipo}" data-id="${esc(p.id)}" data-link="${esc(link)}">${btn}</button>`
     :link?`<a class="btn solid small" href="${esc(link)}" target="_blank" rel="noopener">${btn}</a>`:"";
@@ -2235,7 +2241,7 @@ async function abrirPagamento(id,tipo,link,titulo){
     pagCheckout.mount("#pagMount");
   }catch(e){
     console.warn("pagamento",e);
-    box.innerHTML=`<p class="err">Não foi possível abrir o pagamento aqui${e?.message?": "+esc(String(e.message).replace(/\.$/,"")):""}.</p>`+(link?`<p><a class="btn solid small" href="${esc(link)}" target="_blank" rel="noopener">Pagar na página do Stripe</a></p>`:"<p>Tenta de novo daqui a pouco ou fala connosco.</p>");
+    box.innerHTML=`<p class="err">Não foi possível abrir o pagamento aqui${(e||{}).message?": "+esc(String(e.message).replace(/\.$/,"")):""}.</p>`+(link?`<p><a class="btn solid small" href="${esc(link)}" target="_blank" rel="noopener">Pagar na página do Stripe</a></p>`:"<p>Tenta de novo daqui a pouco ou fala connosco.</p>");
   }
 }
 $("pagDlg").addEventListener("close",()=>{ if(pagCheckout){ try{pagCheckout.destroy();}catch(e){} pagCheckout=null; } });
@@ -2253,7 +2259,7 @@ function registosHTML(txt,copy){
 function itemHTML(p,it,edit){
   const c=(p.conteudo||{})[it.k]||{}, ok=itemFeito(p,it), id=esc(p.id), cols=it.cols||[];
   let corpo="";
-  if(it.tipo==="ficheiros") corpo=`${filesHTML(p,it.k)}${edit?`<span class="up"><label class="btn small" style="cursor:pointer">Enviar ficheiros<input type="file" multiple hidden data-up="${it.k}" data-id="${id}"></label><input type="text" data-nota="${it.k}" data-id="${id}" placeholder="Ou um link (Google Drive, WeTransfer…)" value="${esc(c.nota||(p.checklist||{})[it.k]?.nota||"")}" style="flex:1;min-width:12rem"></span>`:(c.nota?`<small>${esc(c.nota)}</small>`:"")}`;
+  if(it.tipo==="ficheiros") corpo=`${filesHTML(p,it.k)}${edit?`<span class="up"><label class="btn small" style="cursor:pointer">Enviar ficheiros<input type="file" multiple hidden data-up="${it.k}" data-id="${id}"></label><input type="text" data-nota="${it.k}" data-id="${id}" placeholder="Ou um link (Google Drive, WeTransfer…)" value="${esc(c.nota||(((p.checklist||{})[it.k])||{}).nota||"")}" style="flex:1;min-width:12rem"></span>`:(c.nota?`<small>${esc(c.nota)}</small>`:"")}`;
   else if(it.tipo==="lista"){ const linhas=(c.linhas&&c.linhas.length)?c.linhas:(edit?[{}]:[]);
     corpo=linhas.length?`<div style="grid-column:2;overflow-x:auto"><table class="dns lista" data-lista="${it.k}" data-id="${id}"><thead><tr>${cols.map(h=>`<th>${esc(h)}</th>`).join("")}${edit?"<th></th>":""}</tr></thead><tbody>${linhas.map(l=>`<tr>${cols.map((h,ci)=>edit?`<td><input type="text" data-c="${ci}" value="${esc(l["c"+ci]||"")}" placeholder="${esc((it.ex||[])[ci]||"")}" aria-label="${esc(h)}"></td>`:`<td>${esc(l["c"+ci]||"")}</td>`).join("")}${edit?`<td><button class="btn small" type="button" data-rmlinha aria-label="Apagar linha">✕</button></td>`:""}</tr>`).join("")}</tbody></table></div>
       ${edit?`<span class="up"><button class="btn small" type="button" data-addlinha="${it.k}" data-id="${id}">Mais uma linha</button><button class="btn solid small" type="button" data-savelista="${it.k}" data-id="${id}">Guardar</button></span>`:`<span class="up"><button class="btn small" type="button" data-csv="${it.k}" data-id="${id}">Copiar para Excel</button></span>`}`:`<small>Ainda nada.</small>`; }
@@ -2366,7 +2372,7 @@ function projetoHTML(p){
       ${d.renovacao?`<p class="muted">Renovação do domínio: ${fmtDate(new Date(d.renovacao).getTime())}. Aviso-te antes.</p>`:""}
     </section></div>`;
 }
-const domOpc=p=>(p.dominioCliente||{}).opcao||(d=>/tratem/i.test(d)?"tratamos":/registar/i.test(d)?"comprar":d==="Sim"?"tenho":"")(p.respostas?.dominio||"");
+const domOpc=p=>(p.dominioCliente||{}).opcao||(d=>/tratem/i.test(d)?"tratamos":/registar/i.test(d)?"comprar":d==="Sim"?"tenho":"")((p.respostas||{}).dominio||"");
 const normDom=v=>String(v||"").trim().toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/.*$/,"");
 async function verificarDominio(dom,registos){
   const want=String(registos||"").split("\n").map(l=>l.trim().split(/\s+/)).filter(x=>x[0]&&/^A$/i.test(x[0])).map(x=>x.slice(2).join(" "));
@@ -2414,7 +2420,7 @@ let gCli=null;
 /* o passo seguinte, quando depende só da AW (responder ao pedido faz-se no formulário, logo em baixo) */
 const proxFase=p=>{ if(p.estado!=="aceite"||!pagoOK(p)||p.fase==="publicado") return null; const app=ehApp(p);
   return p.fase==="a-fazer"?["revisao","Está pronto: passar a revisão"]:p.fase==="revisao"?["publicado",app?"Entregar a app":"Marcar como publicado"]:["a-fazer",app?"Começar a fazer a app":"Começar a fazer o site"]; };
-const montDe=p=>Number((p.orcamento||{}).valor??p.respostas?.budgetMontagem??0)||0;
+const montDe=p=>Number(((_t=(_t=(p.orcamento||{}).valor)!=null?_t:(p.respostas||{}).budgetMontagem)!=null?_t:0))||0;
 /* numa app sem valor combinado nada está pago: só conta como paga se houver um valor (0 € escrito à mão é oferta) */
 const temValor=p=>{ const v=(p.orcamento||{}).valor; return v!==undefined&&v!==null&&v!==""; };
 const pagoOK=p=>!!(p.pagamento||{}).montagemPaga||(montDe(p)===0&&(!ehApp(p)||temValor(p)));
@@ -2449,10 +2455,10 @@ function renderMine(list){
   const a=$("listArea");
   const head=`<div class="list-head"><h2>Os meus pedidos</h2><button class="btn solid small" type="button" id="newReq">Novo pedido</button></div>`;
   a.innerHTML=(avisoLista?`<p class="ok" role="status">${avisoLista}</p>`:"")+rascunhoHTML()+head+(list.length?list.map(p=>`<article class="pedido">
-      <div class="ph"><h3>${tplOf(p.template).nome}: ${esc(p.respostas?.negocio)}</h3><span class="estado e-${p.estado}">${ehApp(p)&&p.estado==="orcamento-enviado"?"Orçamento enviado":ESTADOS[p.estado]||esc(p.estado)}</span></div>
+      <div class="ph"><h3>${tplOf(p.template).nome}: ${esc((p.respostas||{}).negocio)}</h3><span class="estado e-${p.estado}">${ehApp(p)&&p.estado==="orcamento-enviado"?"Orçamento enviado":ESTADOS[p.estado]||esc(p.estado)}</span></div>
       <p class="muted">Pedido feito a ${fmtDate(p.criadoEm)}</p>
       ${passosHTML(p,false)}
-      ${p.orcamento?`<p><b>${ehApp(p)&&p.estado!=="aceite"?"Orçamento":"Valor combinado"}:</b> ${ehApp(p)?"app":"montagem"} ${eur(p.orcamento.valor)}${Number(p.orcamento.dominio)>0?`, domínio ${eur(p.orcamento.dominio)} (1.º ano)`:""}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:ehApp(p)?(p.estado==="recusado"?"":`<p>Preço por orçamento: respondemos aqui com o valor e o prazo.</p>`):`<p>A tua proposta: montagem ${eur(p.respostas?.budgetMontagem)}, ${String(p.respostas?.budgetMensal)==="0"?"sem manutenção":`manutenção ${eur(p.respostas?.budgetMensal)} por mês`}.</p>`}
+      ${p.orcamento?`<p><b>${ehApp(p)&&p.estado!=="aceite"?"Orçamento":"Valor combinado"}:</b> ${ehApp(p)?"app":"montagem"} ${eur(p.orcamento.valor)}${Number(p.orcamento.dominio)>0?`, domínio ${eur(p.orcamento.dominio)} (1.º ano)`:""}, ${p.orcamento.mensal===undefined||p.orcamento.mensal===null||p.orcamento.mensal===""||Number(p.orcamento.mensal)===0?"sem mensalidade":`manutenção ${eur(p.orcamento.mensal)} por mês`}.</p>`:ehApp(p)?(p.estado==="recusado"?"":`<p>Preço por orçamento: respondemos aqui com o valor e o prazo.</p>`):`<p>A tua proposta: montagem ${eur((p.respostas||{}).budgetMontagem)}, ${String((p.respostas||{}).budgetMensal)==="0"?"sem manutenção":`manutenção ${eur((p.respostas||{}).budgetMensal)} por mês`}.</p>`}
       ${p.estado==="aceite"&&!p.orcamento&&!ehApp(p)?`<p class="ok">Pedido aceite. Vamos entrar em contacto para começar.</p>`:""}
       ${p.estado==="recusado"&&!p.orcamento?`<p class="muted">Desta vez não conseguimos avançar com este pedido. Podes fazer um novo ou falar connosco.</p>`:""}
       ${orcHTML(p,true)}
@@ -2468,7 +2474,7 @@ function renderMine(list){
     if(!confirm("Cancelar a manutenção? Fica ativa até ao fim do mês que já pagaste e depois deixa de ser cobrada.")) return;
     b.disabled=true; b.textContent="A cancelar…";
     try{ await store.cancelarManut(b.dataset.cancel); renderApp(); }
-    catch(e){ b.disabled=false; b.textContent="Cancelar a manutenção"; alert("Não foi possível cancelar agora: "+(e?.message||e)+". Fala connosco e nós tratamos disso."); }
+    catch(e){ b.disabled=false; b.textContent="Cancelar a manutenção"; alert("Não foi possível cancelar agora: "+((e||{}).message||e)+". Fala connosco e nós tratamos disso."); }
   }));
   a.querySelectorAll("[data-pag]").forEach(b=>b.addEventListener("click",()=>abrirPagamento(b.dataset.id,b.dataset.pag,b.dataset.link,b.textContent)));
   bindProjeto(a,list);
@@ -2523,7 +2529,7 @@ function pvAtivar(a){
     const mostrar=k=>{ pvTab[pid]=k; bar.querySelectorAll("[data-pvt]").forEach(b=>{ const on=b.dataset.pvt===k; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
       art.querySelectorAll(`.pvp[data-pid="${pid}"]`).forEach(x=>x.classList.toggle("on",x.dataset.pvp===k)); };
     bar.querySelectorAll("[data-pvt]").forEach(b=>b.addEventListener("click",()=>mostrar(b.dataset.pvt)));
-    mostrar(bar.querySelector(".on")?.dataset.pvt||"conversa"); });
+    mostrar(((_t=bar.querySelector(".on"))?_t.dataset.pvt:undefined)||"conversa"); });
 }
 function renderAdmin(all){
   const a=$("listArea");
@@ -2533,8 +2539,8 @@ function renderAdmin(all){
     <label class="f" style="margin:0"><span class="muted" style="font-weight:500">Mostrar</span><select id="filt"><option value="todos">Todos (${all.length})</option>
     ${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${adminFilter===k?" selected":""}>${v} (${all.filter(p=>p.estado===k).length})</option>`).join("")}</select></label></div>
     ${list.length?list.map(p=>{const o=p.orcamento||{}, et=etapaDe(p), itens=itensDe(p), feitos=itens.filter(it=>itemFeito(p,it)).length, temCli=(gCli||[]).some(c=>c.pedidoId===p.id||(c.email&&c.email===p.email));return `<article class="pedido pv2">
-      <div class="ph"><h3>${esc(p.respostas?.negocio||p.nome||"Pedido")}</h3><span class="estado e-${p.estado}">${ETAPAS.find(x=>x[0]===et)[1]}</span></div>
-      <p class="client">${esc(p.nome)} · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.telefone?` · <a href="tel:${esc(String(p.telefone).replace(/\s/g,""))}">${esc(p.telefone)}</a>`:""} · prefere ${esc(p.respostas?.contacto||"email")} · ${esc(tplOf(p.template).nome)} · ${fmtDate(p.criadoEm)}</p>
+      <div class="ph"><h3>${esc((p.respostas||{}).negocio||p.nome||"Pedido")}</h3><span class="estado e-${p.estado}">${ETAPAS.find(x=>x[0]===et)[1]}</span></div>
+      <p class="client">${esc(p.nome)} · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.telefone?` · <a href="tel:${esc(String(p.telefone).replace(/\s/g,""))}">${esc(p.telefone)}</a>`:""} · prefere ${esc((p.respostas||{}).contacto||"email")} · ${esc(tplOf(p.template).nome)} · ${fmtDate(p.criadoEm)}</p>
       ${passosHTML(p,true)}
       <div class="etapas" role="group" aria-label="Fase do pedido">${proxFase(p)?`<button type="button" class="on" data-etapa="${proxFase(p)[0]}" data-id="${p.id}">${proxFase(p)[1]}</button>`:""}<details><summary>Mudar fase</summary><div>${ETAPAS.map(([k,l])=>`<button type="button" class="${k===et?"on":""}" data-etapa="${k}" data-id="${p.id}"${k===et?' aria-pressed="true"':""}>${l}</button>`).join("")}</div></details></div>
       ${p.estado==="aceite"&&!temCli?`<p><button class="btn solid small" type="button" data-cli="${p.id}">Criar ficha de cliente</button></p>`:""}
@@ -2543,20 +2549,20 @@ function renderAdmin(all){
       ${pvTabsHTML(p,feitos,itens.length)}
       <div class="pvp" data-pvp="conversa" data-pid="${p.id}">${convHTML(p,true)}</div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="conteudos" data-pid="${p.id}"><section class="pv-sec"><div class="list-head" style="margin:0"><h4 style="margin:0">O que o cliente enviou <span class="muted">${feitos} de ${itens.length}</span></h4><button class="btn small" type="button" data-json="${p.id}">Descarregar tudo</button></div><ul class="chk">${itens.map(it=>itemHTML(p,it,false)).join("")}</ul></section></div>`:""}
-      <div class="pvp" data-pvp="valores" data-pid="${p.id}"><details class="orcEdit" open><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Valores e pagamento"} <span class="muted">${o.valor!==undefined&&o.valor!==null?`combinado: ${eur(o.valor)} + ${eur(o.mensal||0)}/mês`:ehApp(p)?"app à medida, falta o teu orçamento":`proposta do cliente: ${eur(p.respostas?.budgetMontagem)} + ${eur(p.respostas?.budgetMensal||0)}/mês`}</span></summary>
+      <div class="pvp" data-pvp="valores" data-pid="${p.id}"><details class="orcEdit" open><summary>${p.estado==="recebido"||p.estado==="em-analise"?"Responder ao pedido":"Valores e pagamento"} <span class="muted">${o.valor!==undefined&&o.valor!==null?`combinado: ${eur(o.valor)} + ${eur(o.mensal||0)}/mês`:ehApp(p)?"app à medida, falta o teu orçamento":`proposta do cliente: ${eur((p.respostas||{}).budgetMontagem)} + ${eur((p.respostas||{}).budgetMensal||0)}/mês`}</span></summary>
       ${o.mensagem?`<p class="muted">Última mensagem enviada: «${esc(o.mensagem)}»</p>`:""}
       <form class="orcForm" data-id="${p.id}">
         <input type="hidden" name="estado" value="${esc(p.estado)}">
-        <label class="f"><span>${ehApp(p)?"Valor da app (€)":"Montagem (€)"}</span><input type="number" name="valor" min="0" step="1" value="${esc(o.valor??p.respostas?.budgetMontagem??(ehApp(p)?"":PRECO.montagem))}"${ehApp(p)?' placeholder="Depende da app"':""}></label>
-        <label class="f"><span>Manutenção por mês (€) <span class="muted" style="font-weight:400">opcional</span></span><input type="number" name="mensal" min="0" step="1" value="${esc(o.mensal??(/não preciso/i.test(p.respostas?.manutencao||"")?"":(p.respostas?.budgetMensal??(ehApp(p)?"":PRECO.mensal))))}"></label>
-        <label class="f"${ehApp(p)?' style="display:none"':""}><span>Domínio, 1.º ano (€) <span class="muted" style="font-weight:400">${querDominio(p)?"a cliente quer que tratemos":"vazio se ela o registar"}</span></span><input type="number" name="dominio" min="0" step="1" value="${esc(o.dominio??"")}"${querDominio(p)?' placeholder="Escreve o valor"':""}></label>
-        <label class="f full"><span>Prazo</span><input type="text" name="prazo" placeholder="Por exemplo: 2 semanas depois de recebermos os textos…" value="${esc(o.prazo??"")}"></label>
-        <label class="f full"><span>Mensagem para o cliente</span><textarea name="mensagem">${esc(o.mensagem??"")}</textarea></label>
+        <label class="f"><span>${ehApp(p)?"Valor da app (€)":"Montagem (€)"}</span><input type="number" name="valor" min="0" step="1" value="${esc(((_t=(_t=o.valor)!=null?_t:(p.respostas||{}).budgetMontagem)!=null?_t:(ehApp(p)?"":PRECO.montagem)))}"${ehApp(p)?' placeholder="Depende da app"':""}></label>
+        <label class="f"><span>Manutenção por mês (€) <span class="muted" style="font-weight:400">opcional</span></span><input type="number" name="mensal" min="0" step="1" value="${esc(((_t=o.mensal)!=null?_t:(/não preciso/i.test((p.respostas||{}).manutencao||"")?"":(((_t=(p.respostas||{}).budgetMensal)!=null?_t:(ehApp(p)?"":PRECO.mensal))))))}"></label>
+        <label class="f"${ehApp(p)?' style="display:none"':""}><span>Domínio, 1.º ano (€) <span class="muted" style="font-weight:400">${querDominio(p)?"a cliente quer que tratemos":"vazio se ela o registar"}</span></span><input type="number" name="dominio" min="0" step="1" value="${esc(((_t=o.dominio)!=null?_t:""))}"${querDominio(p)?' placeholder="Escreve o valor"':""}></label>
+        <label class="f full"><span>Prazo</span><input type="text" name="prazo" placeholder="Por exemplo: 2 semanas depois de recebermos os textos…" value="${esc(((_t=o.prazo)!=null?_t:""))}"></label>
+        <label class="f full"><span>Mensagem para o cliente</span><textarea name="mensagem">${esc(((_t=o.mensagem)!=null?_t:""))}</textarea></label>
         <p class="muted full">${ehApp(p)?"Pagamento: depois de aceitar, o cliente paga o valor da app na área dele, num formulário seguro do Stripe.":"Pagamento: depois de aceitares, a cliente paga na área dela, num formulário seguro do Stripe. A montagem e o domínio vão juntos num só pagamento."} A manutenção é à parte: só a ativa se quiser, como subscrição mensal, com ${Math.round(diasGratisCli(p)/30)} ${diasGratisCli(p)>30?"meses":"mês"} grátis.</p>
         <details class="full" style="margin:0 0 .8rem"><summary class="muted" style="cursor:pointer">Links do Stripe feitos à mão (opcional)</summary>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;margin-top:.6rem">
-        <label class="f"><span>Link de pagamento da montagem</span><input type="url" name="pagMontagem" placeholder="https://buy.stripe.com/…" value="${esc((p.pagamento||{}).montagem??"")}"></label>
-        <label class="f"><span>Link da mensalidade</span><input type="url" name="pagMensal" placeholder="https://buy.stripe.com/…" value="${esc((p.pagamento||{}).mensal??"")}"></label></div></details>
+        <label class="f"><span>Link de pagamento da montagem</span><input type="url" name="pagMontagem" placeholder="https://buy.stripe.com/…" value="${esc(((_t=(p.pagamento||{}).montagem)!=null?_t:""))}"></label>
+        <label class="f"><span>Link da mensalidade</span><input type="url" name="pagMensal" placeholder="https://buy.stripe.com/…" value="${esc(((_t=(p.pagamento||{}).mensal)!=null?_t:""))}"></label></div></details>
         <label class="f"><span><input type="checkbox" name="montagemPaga"${(p.pagamento||{}).montagemPaga?" checked":""}> ${ehApp(p)?"App paga":"Montagem paga"}</span></label>
         <label class="f"><span><input type="checkbox" name="mensalAtiva"${(p.pagamento||{}).mensalAtiva?" checked":""}> Mensalidade ativa${(p.pagamento||{}).mensalCancelada?` <b class="err">(cancelada${(p.pagamento||{}).mensalFim?", até "+fmtDate((p.pagamento||{}).mensalFim):""})</b>`:""}</span></label>
         <p class="err full" role="alert"></p>
@@ -2564,9 +2570,9 @@ function renderAdmin(all){
         <div class="ctas full">${ehApp(p)?`<button class="btn solid small" type="submit" value="enviar">Enviar orçamento</button>`:`<button class="btn solid small" type="submit" value="aceitar">Aceitar e pedir o pagamento</button><button class="btn small" type="submit" value="enviar">Enviar outro valor</button>`}<button class="btn small" type="submit" value="guardar">Guardar sem avisar</button></div>
       </form></details></div>
       ${p.estado==="aceite"?`<div class="pvp" data-pvp="site" data-pid="${p.id}"><details class="orcEdit" open><summary>Site e domínio <span class="muted">${p.siteUrl?esc(p.siteUrl.replace(/^https?:\/\//,"")):"sem endereço"}</span></summary>${adminProjHTML(p)}</details></div>`:""}
-      <div class="pvp" data-pvp="respostas" data-pid="${p.id}"><details class="orcEdit" open><summary>Respostas do pedido</summary>${p.respostas?.cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details></div>
+      <div class="pvp" data-pvp="respostas" data-pid="${p.id}"><details class="orcEdit" open><summary>Respostas do pedido</summary>${(p.respostas||{}).cupao?`<p><strong>Código usado:</strong> ${esc(p.respostas.cupao)}</p>`:""}${answersHTML(p)}</details></div>
     </article>`;}).join(""):`<p class="empty">${fechados.length?"Não há pedidos em aberto.":`Não há pedidos ${adminFilter==="todos"?"":"neste estado "}por agora.`}</p>`}
-    ${fechados.length?`<details class="orcEdit" style="margin-top:1.2rem"><summary>Concluídos <span class="muted">${fechados.length}</span></summary><ul class="fechados" style="list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.4rem">${fechados.map(p=>`<li style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px"><span><b>${esc(p.respostas?.negocio||p.nome||"Pedido")}</b> <span class="muted">· ${esc(p.nome)}${p.siteUrl?` · <a href="${esc(p.siteUrl)}" target="_blank" rel="noopener">${esc(p.siteUrl.replace(/^https?:\/\//,""))}</a>`:""}${p.fechadoEm?` · fechado a ${fmtDate(p.fechadoEm)}`:""}</span></span><button class="btn small" type="button" data-reabrir="${p.id}">Reabrir</button></li>`).join("")}</ul></details>`:""}`;
+    ${fechados.length?`<details class="orcEdit" style="margin-top:1.2rem"><summary>Concluídos <span class="muted">${fechados.length}</span></summary><ul class="fechados" style="list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.4rem">${fechados.map(p=>`<li style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px"><span><b>${esc((p.respostas||{}).negocio||p.nome||"Pedido")}</b> <span class="muted">· ${esc(p.nome)}${p.siteUrl?` · <a href="${esc(p.siteUrl)}" target="_blank" rel="noopener">${esc(p.siteUrl.replace(/^https?:\/\//,""))}</a>`:""}${p.fechadoEm?` · fechado a ${fmtDate(p.fechadoEm)}`:""}</span></span><button class="btn small" type="button" data-reabrir="${p.id}">Reabrir</button></li>`).join("")}</ul></details>`:""}`;
   $("filt").addEventListener("change",e=>{adminFilter=e.target.value;renderAdmin(all);});
   pvAtivar(a); montarConversas(a,true);
   a.querySelectorAll("[data-fechar]").forEach(b=>b.addEventListener("click",async()=>{ if(!confirm("Fechar este pedido? Sai da lista e fica em Concluídos. A conversa com o cliente continua a funcionar e podes reabri-lo quando quiseres.")) return;
@@ -2584,9 +2590,9 @@ function renderAdmin(all){
     const tsv=[it.cols.join("\t"),...(c.linhas||[]).map(l=>it.cols.map((_,i)=>String(l["c"+i]||"").replace(/\s+/g," ")).join("\t"))].join("\n");
     try{ await navigator.clipboard.writeText(tsv); b.textContent="Copiado ✓"; setTimeout(()=>b.textContent="Copiar para Excel",1500); }catch(e){ alert(tsv); } }));
   a.querySelectorAll("[data-json]").forEach(b=>b.addEventListener("click",()=>{ const p=all.find(x=>x.id===b.dataset.json);
-    const out={negocio:p.respostas?.negocio||"",modelo:p.template,respostas:p.respostas||{},conteudo:Object.fromEntries(itensDe(p).map(it=>{ const c=(p.conteudo||{})[it.k]||{};
+    const out={negocio:(p.respostas||{}).negocio||"",modelo:p.template,respostas:p.respostas||{},conteudo:Object.fromEntries(itensDe(p).map(it=>{ const c=(p.conteudo||{})[it.k]||{};
       return [it.k, it.tipo==="lista"?(c.linhas||[]).map(l=>Object.fromEntries(it.cols.map((h,i)=>[h,l["c"+i]||""]))):it.tipo==="campos"?(c.campos||{}):it.tipo==="texto"?(c.texto||""):it.tipo==="perguntas"?(c.r||{}):{nota:c.nota||"",ficheiros:(p.ficheiros||[]).filter(f=>f.item===it.k).map(f=>f.nome)}]; })),dominio:p.dominioCliente||{}};
-    const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"})); const l=document.createElement("a"); l.href=url; l.download=`conteudo-${(p.respostas?.negocio||"cliente").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }));
+    const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"})); const l=document.createElement("a"); l.href=url; l.download=`conteudo-${((p.respostas||{}).negocio||"cliente").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }));
   a.querySelectorAll("form[data-proj]").forEach(f=>f.addEventListener("submit",async e=>{
     e.preventDefault(); const er=f.querySelector(".err"); er.textContent=""; const d=Object.fromEntries(new FormData(f));
     if(d.siteUrl&&!pagUrl(d.siteUrl)){ er.textContent="O endereço do site tem de começar por https://"; return; }
@@ -2597,18 +2603,18 @@ function renderAdmin(all){
     try{ await store.updatePedido(f.dataset.proj,patch); renderApp(); }catch(ex){ er.textContent=errMsg(ex); b.disabled=false; }
   }));
   a.querySelectorAll("[data-cli]").forEach(b=>b.addEventListener("click",()=>{ const p=all.find(x=>x.id===b.dataset.cli), o=p.orcamento||{}, r=p.respostas||{};
-    cliDraft={nome:r.negocio||"",contacto:p.nome||"",email:p.email||"",telefone:p.telefone||"",template:p.template,montagem:o.valor??r.budgetMontagem??"",mensal:o.mensal??r.budgetMensal??"",estado:"ativo",pedidoId:p.id};
+    cliDraft={nome:r.negocio||"",contacto:p.nome||"",email:p.email||"",telefone:p.telefone||"",template:p.template,montagem:((_t=(_t=o.valor)!=null?_t:r.budgetMontagem)!=null?_t:""),mensal:((_t=(_t=o.mensal)!=null?_t:r.budgetMensal)!=null?_t:""),estado:"ativo",pedidoId:p.id};
     gtab="clientes"; renderApp(); }));
   a.querySelectorAll("form.orcForm[data-id]:not(.projForm)").forEach(f=>f.addEventListener("submit",async e=>{
     e.preventDefault(); const er=f.querySelector(".err"); er.textContent="";
     const d=Object.fromEntries(new FormData(f)), num=v=>v===""||v==null?null:Number(v);
     let patch;
-    if(e.submitter?.value==="aceitar"){
+    if((e.submitter||{}).value==="aceitar"){
       patch={estado:"aceite"};
       const p0=all.find(x=>x.id===f.dataset.id)||{}, o0=p0.orcamento||{};
-      patch.orcamento={...o0,valor:d.valor===""?(o0.valor??null):num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()};
+      patch.orcamento={...o0,valor:d.valor===""?(((_t=o0.valor)!=null?_t:null)):num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()};
     }
-    else if(e.submitter?.value==="enviar"){
+    else if((e.submitter||{}).value==="enviar"){
       if(d.valor===""){ er.textContent=ehApp(all.find(x=>x.id===f.dataset.id))?"Escreve o valor da app.":"Para a contraproposta, indica pelo menos o valor da montagem."; return; }
       patch={estado:"orcamento-enviado",orcamento:{valor:num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim(),enviadoEm:Date.now()}};
     } else { const o0=(all.find(x=>x.id===f.dataset.id)||{}).orcamento||{}; patch={estado:d.estado,orcamento:{...o0,valor:num(d.valor),mensal:num(d.mensal),dominio:num(d.dominio),prazo:d.prazo.trim(),mensagem:d.mensagem.trim()}}; }
@@ -2712,14 +2718,14 @@ function cxPalette(){
   const V=[["resumo","Resumo"],["pedidos","Orçamentos"],["suporte","Suporte"],["clientes","Clientes"],["player","Apps e contas"],["meus","Os meus pedidos"]];
   const items=[...V.map(([g,l])=>({t:l,s:"Vista",run:()=>cxGo(g)})),
     ...CX.C.map(c=>({t:c.nome||"Cliente",s:["Cliente",c.site,c.estado&&CLI_ESTADOS[c.estado]].filter(Boolean).join(" · "),run:()=>cxGo("ficha",c.id)})),
-    ...CX.P.map(p=>({t:p.respostas?.negocio||p.nome||"Orçamento",s:["Orçamento",ESTADOS[p.estado]||p.estado,p.nome].filter(Boolean).join(" · "),run:()=>cxGo("pedidos")})),
+    ...CX.P.map(p=>({t:(p.respostas||{}).negocio||p.nome||"Orçamento",s:["Orçamento",ESTADOS[p.estado]||p.estado,p.nome].filter(Boolean).join(" · "),run:()=>cxGo("pedidos")})),
     ...CX.S.map(x=>({t:`${x.tipo||"Suporte"}: ${x.site||""}`,s:["Suporte",SUP_ESTADOS[x.estado]||x.estado,x.nome].filter(Boolean).join(" · "),run:()=>cxGo("suporte")})),
     {t:"Atualizar dados",s:"Ação",run:()=>renderApp()},{t:"Ver o site",s:"Ação",run:()=>{location.hash="#topo";}}];
   const q=$("cxQ"), L=$("cxL"); let sel=0, shown=[];
   const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   const draw=()=>{ const v=norm(q.value.trim()); shown=(v?items.filter(it=>norm(it.t+" "+it.s).includes(v)):items).slice(0,40); sel=Math.min(sel,Math.max(0,shown.length-1));
     L.innerHTML=shown.length?shown.map((it,i)=>`<li role="option" id="cxo${i}" aria-selected="${i===sel}" data-i="${i}"><b>${esc(it.t)}</b><small>${esc(it.s)}</small>${cxIcon("go")}</li>`).join(""):`<li class="cx-none">Nada encontrado para “${esc(q.value)}”.</li>`;
-    q.setAttribute("aria-activedescendant",shown.length?"cxo"+sel:""); L.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest"}); };
+    q.setAttribute("aria-activedescendant",shown.length?"cxo"+sel:""); ((_t=L.querySelector('[aria-selected="true"]'))?_t.scrollIntoView({block:"nearest"}):undefined); };
   q.oninput=()=>{ sel=0; draw(); };
   q.onkeydown=e=>{ if(e.key==="ArrowDown"){ e.preventDefault(); sel=Math.min(shown.length-1,sel+1); draw(); } else if(e.key==="ArrowUp"){ e.preventDefault(); sel=Math.max(0,sel-1); draw(); } else if(e.key==="Enter"&&shown[sel]){ e.preventDefault(); const r=shown[sel].run; dlg.close(); r(); } };
   L.onclick=e=>{ const li=e.target.closest("[data-i]"); if(!li) return; const r=shown[+li.dataset.i].run; dlg.close(); r(); };
@@ -2727,9 +2733,9 @@ function cxPalette(){
 }
 document.addEventListener("keydown",e=>{
   if(!document.body.classList.contains("console")) return;
-  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")||document.activeElement?.isContentEditable;
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")||(document.activeElement||{}).isContentEditable;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); cxPalette(); return; }
-  if(typing||e.ctrlKey||e.metaKey||e.altKey||$("cxPal")?.open) return;
+  if(typing||e.ctrlKey||e.metaKey||e.altKey||($("cxPal")||{}).open) return;
   if(e.key==="/"){ e.preventDefault(); cxPalette(); return; }
   const V=["resumo","pedidos","suporte","clientes","player","meus"], n=+e.key;
   if(n>=1&&n<=6){ e.preventDefault(); cxGo(V[n-1]); }
@@ -2838,7 +2844,7 @@ async function renderPlayer(area){
   area.querySelectorAll("[data-pgok]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.playerReporteFeito(b.dataset.pgok); renderPlayer(area); }catch(e){ b.disabled=false; alert(errMsg(e)); } }));
 }
 function clienteForm(c,id){
-  const v=k=>esc(c?.[k]??"");
+  const v=k=>esc(((_t=(c||{})[k])!=null?_t:""));
   return `<form class="orcForm" data-cid="${id||""}">
     <label class="f"><span>Negócio</span><input name="nome" required value="${v("nome")}"></label>
     <label class="f"><span>Pessoa de contacto</span><input name="contacto" value="${v("contacto")}"></label>
@@ -2846,14 +2852,14 @@ function clienteForm(c,id){
     <label class="f"><span>Telemóvel</span><input type="tel" name="telefone" value="${v("telefone")}"></label>
     <label class="f"><span>Nome do site (como aparece no suporte)</span><input name="site" value="${v("site")}"></label>
     <label class="f"><span>Endereço do site</span><input type="url" name="url" placeholder="https://" value="${v("url")}"></label>
-    <label class="f"><span>Modelo</span><select name="template">${TEMPLATES.map(t=>`<option value="${t.id}"${c?.template===t.id?" selected":""}>${esc(t.nome)}</option>`).join("")}</select></label>
-    <label class="f"><span>Plano</span><select name="plano">${PLANOS.map(x=>`<option${c?.plano===x?" selected":""}>${x}</option>`).join("")}</select></label>
+    <label class="f"><span>Modelo</span><select name="template">${TEMPLATES.map(t=>`<option value="${t.id}"${(c||{}).template===t.id?" selected":""}>${esc(t.nome)}</option>`).join("")}</select></label>
+    <label class="f"><span>Plano</span><select name="plano">${PLANOS.map(x=>`<option${(c||{}).plano===x?" selected":""}>${x}</option>`).join("")}</select></label>
     <label class="f"><span>Montagem (€)</span><input type="number" name="montagem" min="0" step="1" value="${v("montagem")}"></label>
     <label class="f"><span>Manutenção por mês (€)</span><input type="number" name="mensal" min="0" step="1" value="${v("mensal")}"></label>
     <label class="f"><span>Início</span><input type="date" name="inicio" value="${v("inicio")}"></label>
     <label class="f"><span>Próxima renovação</span><input type="date" name="renovacao" value="${v("renovacao")}"></label>
-    <label class="f"><span>Estado</span><select name="estado">${Object.entries(CLI_ESTADOS).map(([k,l])=>`<option value="${k}"${(c?.estado||"ativo")===k?" selected":""}>${l}</option>`).join("")}</select></label>
-    <label class="f" style="flex-direction:row;align-items:center;gap:.6rem"><input type="checkbox" name="montagemPaga"${c?.montagemPaga?" checked":""} style="width:auto"><span>Montagem já paga</span></label>
+    <label class="f"><span>Estado</span><select name="estado">${Object.entries(CLI_ESTADOS).map(([k,l])=>`<option value="${k}"${((c||{}).estado||"ativo")===k?" selected":""}>${l}</option>`).join("")}</select></label>
+    <label class="f" style="flex-direction:row;align-items:center;gap:.6rem"><input type="checkbox" name="montagemPaga"${(c||{}).montagemPaga?" checked":""} style="width:auto"><span>Montagem já paga</span></label>
     <label class="f full"><span>Notas fixas (domínio, contas, o que falta, combinados)</span><textarea name="notas">${v("notas")}</textarea></label>
     <p class="err full" role="alert"></p><div class="ctas full"><button class="btn solid small" type="submit">${id?"Guardar ficha":"Criar cliente"}</button></div></form>`;
 }
@@ -2957,7 +2963,7 @@ function renderResumo(P,S,C){
   const supAtraso=S.filter(s=>s.estado==="aberto"&&agora-(s.criadoEm||agora)>DIA);
   const renov=M.ativos.filter(c=>c.renovacao&&new Date(c.renovacao)-agora<60*DIA).sort((x,y)=>new Date(x.renovacao)-new Date(y.renovacao));
   const al=[];
-  parados.forEach(p=>al.push({g:"pedidos",t:`Orçamento de ${esc(p.respostas?.negocio||p.nome||"cliente")} sem resposta há ${Math.floor((agora-p.criadoEm)/DIA)} dias`}));
+  parados.forEach(p=>al.push({g:"pedidos",t:`Orçamento de ${esc((p.respostas||{}).negocio||p.nome||"cliente")} sem resposta há ${Math.floor((agora-p.criadoEm)/DIA)} dias`}));
   supAtraso.forEach(s=>al.push({g:"suporte",t:`Suporte de ${esc(s.site||s.nome||"cliente")} por abrir há ${Math.floor((agora-s.criadoEm)/DIA)} dia(s)`}));
   C.filter(c=>c.estado==="ativo"&&Number(c.montagem)>0&&!c.montagemPaga).forEach(c=>al.push({g:"clientes",f:c.id,t:`${esc(c.nome)}: montagem de ${eur(c.montagem)} por cobrar`}));
   C.filter(c=>c.estado==="pausado").forEach(c=>al.push({g:"clientes",f:c.id,t:`${esc(c.nome)} está em pausa`}));
@@ -3004,7 +3010,7 @@ function renderResumo(P,S,C){
   $("ccRel").addEventListener("click",()=>imprimir(relatorioHTML(M,P,S,C)));
   $("ccMeta").addEventListener("click",()=>{const v=prompt("Meta de receita mensal recorrente (€)",meta||""); if(v===null) return; try{localStorage.setItem("aw-meta-mrr",String(Math.max(0,Number(v.replace(",","."))||0)));}catch(e){} renderApp();});
 }
-function fichaPedidos(c,P){ return P.filter(p=>(c.email&&p.email===c.email)||(p.respostas?.negocio&&p.respostas.negocio===c.nome)); }
+function fichaPedidos(c,P){ return P.filter(p=>(c.email&&p.email===c.email)||((p.respostas||{}).negocio&&p.respostas.negocio===c.nome)); }
 function fichaSuporte(c,S){ return S.filter(x=>(c.site&&x.site===c.site)||(c.email&&x.email===c.email)); }
 function fichaHTML(c,S,P){
   const ps=fichaPedidos(c,P), ss=fichaSuporte(c,S), hist=[...(c.historico||[])].sort((x,y)=>x.t-y.t);
