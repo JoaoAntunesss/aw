@@ -35,11 +35,11 @@ footer{border-top:1px solid var(--l);padding:32px 0 56px;font-size:14px;color:va
 <main class="w">
 <div class="hero"><h1>Your League companion, light on your PC</h1><p>Rota is a Windows app for League of Legends players. It suggests runes and builds before the game, shows a small overlay during it, and helps players learn from their own match history.</p><p class="st" style="font-size:16px;color:var(--t)">In development. Not available for download yet.</p></div>
 
-<section id="how"><h2>How it works</h2><p class="s">The interface is in Portuguese. These screens use invented sample data, except the build statistics.</p>
+<section id="how"><h2>How it works</h2><p class="s">The interface is in Portuguese. These screens use invented sample data.</p>
 <div class="f"><div><h3>1. Open the League client</h3><p>Rota reads the account that is already signed in on the same PC. There is no Rota account, and it never asks for a Riot password.</p></div><img src="img/inicio.webp" width="1280" height="800" alt="Home screen with rank, recent matches and a comparison of the last match with the player's own average"></div>
-<div class="f"><div><h3>2. Pick a champion</h3><p>In champion select, the player sees runes, summoner spells and items for that champion, for Summoner's Rift or ARAM. One click puts them in the client. The player can also turn on automatic import after locking in, which is off by default.</p></div><img src="img/build.webp" width="1280" height="800" loading="lazy" alt="Champion page with runes, spells and items for ARAM"></div>
-<div class="f"><div><h3>3. Play</h3><p>A small overlay shows the player's own score and CS, objective timers from public game events, the next item of the chosen build and its fixed skill order. Each block can be turned off, moved or resized. It takes no clicks and no keyboard focus.</p></div><img src="img/definicoes.webp" width="1280" height="800" loading="lazy" alt="Overlay settings with a live preview"></div>
-<div class="f"><div><h3>4. Check the scoreboard</h3><p>A shortcut opens a board with the ten players: score, items, rank and recent results. Players the game shows as anonymous stay anonymous.</p></div><img src="img/quadro.webp" width="1240" height="570" loading="lazy" alt="Board with the ten players of the match"></div>
+<div class="f"><div><h3>2. Pick a champion</h3><p>In champion select, the player sees runes, summoner spells and items for that champion, for Summoner's Rift or ARAM. There are several options, by rank and play style, and players can make and save their own. After the player locks in, Rota puts the chosen build in the client. This is on by default, and runes, spells and items can each be turned off.</p></div><img src="img/build.webp" width="1280" height="800" loading="lazy" alt="Champion page with several rune options, spells and items"></div>
+<div class="f"><div><h3>3. Play</h3><p>A thin bar shows objective timers from public game events, the first jungle spawn times, the next item of the chosen build, its fixed skill order and the player's own CS. Each block can be turned off, moved or resized. It takes no clicks and no keyboard focus.</p></div><img src="img/definicoes.webp" width="1280" height="800" loading="lazy" alt="Overlay settings with a live preview"></div>
+<div class="f"><div><h3>4. Check the scoreboard</h3><p>A shortcut opens a board with the ten players: score, items, rank and recent results. Players the game shows as anonymous stay anonymous.</p></div><img src="img/quadro.webp" width="1240" height="580" loading="lazy" alt="Board with the ten players of the match"></div>
 <div class="f"><div><h3>5. Review</h3><p>After the game, the tracker compares it with the player's own recent matches and keeps a history of LP gained and lost in ranked games.</p></div><img src="img/tracker.webp" width="1280" height="800" loading="lazy" alt="Tracker with session, trend charts and results by champion"></div>
 </section>
 
@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--l);padding:32px 0 56px;font-size:14px;color:va
 <tr><td>League Client, summoner and ranked</td><td>The player's profile, rank and LP, and the public rank of players in the same match</td></tr>
 <tr><td>League Client, match history</td><td>Recent matches, averages and post-game review</td></tr>
 <tr><td>League Client, champion select and gameflow</td><td>Knowing when to show the build and for which champion</td></tr>
-<tr><td>League Client, runes and item sets</td><td>Writing one rune page and one item set, both named Rota</td></tr>
+<tr><td>League Client, runes and item sets</td><td>Writing one rune page and one item set, both named Rota, and copying the player's current rune page when they ask</td></tr>
 <tr><td>League Client, game settings</td><td>Window mode, only when the player asks</td></tr>
 <tr><td>Live Client Data API</td><td>The overlay and the scoreboard</td></tr>
 <tr><td>Data Dragon</td><td>Champion, item and rune names and images</td></tr>
@@ -67,9 +67,9 @@ footer{border-top:1px solid var(--l);padding:32px 0 56px;font-size:14px;color:va
 
 <section id="privacy" class="lg"><h2>Privacy policy</h2><p class="s">Last updated 25 December 2026.</p>
 <h3>Who is responsible</h3><p>Rota is made by AW, in Portugal. For any question or request, write to <a href="mailto:awdigital.pt@gmail.com">awdigital.pt@gmail.com</a>.</p>
-<h3>What stays on your PC</h3><p>Match history, LP history, the last profile shown, cached builds and settings are saved only on your PC. They include the names of players from your recent matches. AW does not receive them.</p>
+<h3>What stays on your PC</h3><p>Match history, LP history, the last profile shown, cached and saved builds, theme images and settings are saved only on your PC. They include the names of players from your recent matches. AW does not receive them.</p>
 <h3>What leaves your PC</h3><ul><li>OP.GG receives the champion, role, game mode and rank bracket of the build you open.</li><li>Riot's Data Dragon receives requests for game images and names.</li><li>GitHub receives requests to check for and download new versions.</li></ul><p>As with any internet request, these services see your IP address and handle it under their own policies. Rota has no analytics, advertising or tracking.</p>
-<h3>Deleting your data</h3><p>In Settings, "Privacidade e sobre" has a button that deletes saved matches, LP and builds. Uninstalling Rota deletes everything it saved.</p>
+<h3>Deleting your data</h3><p>In Settings, "Privacidade e sobre" has a button that deletes saved matches, LP and cached builds. Builds you made yourself are deleted in the Builds page. Uninstalling Rota deletes everything it saved.</p>
 <h3>Your rights</h3><p>Under the GDPR you can ask for access, correction or deletion of personal data. As AW holds no data from the app, this mostly concerns emails you send us. You can also complain to the Portuguese authority, <a href="https://www.cnpd.pt" rel="noreferrer">CNPD</a>.</p></section>
 
 <section id="terms" class="lg"><h2>Terms of use</h2><p class="s">Last updated 25 December 2026.</p>
