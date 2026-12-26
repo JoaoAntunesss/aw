@@ -32,6 +32,7 @@
 .passos li::before{content:counter(ps) ". "}
 .passos li.ok{color:var(--ink);border-color:transparent;background:var(--sunk,rgba(127,127,127,.12))}
 .passos li.ok::before{content:"✓ "}
+.fn{margin:.3rem 0 .6rem;padding-left:1.1rem}.fn li{margin:.2rem 0}
 .passos li.agora{color:var(--brand-ink,#fff);background:var(--brand,#2547F5);border-color:transparent;font-weight:600}
 .prox{margin:.2rem 0 .9rem;padding:.7rem .9rem;border-radius:12px;background:var(--sunk,rgba(127,127,127,.1));border-left:3px solid var(--brand,#2547F5);font-size:.95rem}
 details.orcEdit{margin-top:.8rem;border:1px solid var(--line);border-radius:12px;padding:.2rem .9rem .6rem}
@@ -1407,6 +1408,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
       <nav aria-label="Principal" id="mainnav">
         <ul>
           <li><a href="#templates">Modelos</a></li>
+          <li><a href="funcionalidades/">Funcionalidades</a></li>
           <li><a href="#como">Como funciona</a></li>
           <li><a href="#planos">Preço</a></li>
           <li class="apps">
@@ -1469,11 +1471,11 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
   </script>
 
   <section class="ih-m ih-s" id="templates"><h2>Um modelo para cada negócio</h2><ul class="ih-gr">
-    <li><a class="ih-card" href="https://studio.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/studio.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Vernizes, um telemóvel com a página de marcação e um cartão de fidelização"></div><div class="ih-c"><h3 translate="no">Studio</h3><span>Ver demo</span></div><p class="ih-su">Salões e estética. A cliente escolhe serviço, dia e hora. Tu recebes o aviso.</p></a><p class="ih-ac"><a href="#pedir?modelo=studio">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="studio" aria-label="Ver o vídeo do modelo Studio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
-    <li><a class="ih-card" href="https://restaurante.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/restaurante.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Café, pastel de nata e o QR da mesa num suporte de madeira"></div><div class="ih-c"><h3 translate="no">Restaurante</h3><span>Ver demo</span></div><p class="ih-su">Restaurantes e cafés. O QR da mesa abre a ementa e o pedido chega ao painel.</p></a><p class="ih-ac"><a href="#pedir?modelo=restaurante">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="restaurante" aria-label="Ver o vídeo do modelo Restaurante"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
-    <li><a class="ih-card" href="demos/momento/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/momento.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Máquina fotográfica com fotografias impressas"></div><div class="ih-c"><h3 translate="no">Momento</h3><span>Ver demo</span></div><p class="ih-su">Fotografia e eventos. Portefólio e área privada para cada casal.</p></a><p class="ih-ac"><a href="#pedir?modelo=momento">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="momento" aria-label="Ver o vídeo do modelo Momento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
-    <li><a class="ih-card" href="demos/ninho/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/ninho.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Blocos de madeira com a palavra Ninho, argolas e uma bola"></div><div class="ih-c"><h3 translate="no">Ninho</h3><span>Ver demo</span></div><p class="ih-su">Babysitters. Dias livres à vista e pedidos num toque.</p></a><p class="ih-ac"><a href="#pedir?modelo=ninho">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="ninho" aria-label="Ver o vídeo do modelo Ninho"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
-    <li><a class="ih-card" href="demos/quadro/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/quadro.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Ardósia com uma equação, livros, maçã e lápis"></div><div class="ih-c"><h3 translate="no">Quadro</h3><span>Ver demo</span></div><p class="ih-su">Explicações. Turmas, vagas e inscrições no mesmo sítio.</p></a><p class="ih-ac"><a href="#pedir?modelo=quadro">Pedir este modelo</a></p><button class="ih-play" type="button" data-video="quadro" aria-label="Ver o vídeo do modelo Quadro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="https://studio.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/studio.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Vernizes, um telemóvel com a página de marcação e um cartão de fidelização"></div><div class="ih-c"><h3 translate="no">Studio</h3><span>Ver demo</span></div><p class="ih-su">Salões e estética. A cliente escolhe serviço, dia e hora. Tu recebes o aviso.</p></a><p class="ih-ac"><a href="#pedir?modelo=studio">Pedir este modelo</a><a href="funcionalidades/#studio">Funcionalidades</a></p><button class="ih-play" type="button" data-video="studio" aria-label="Ver o vídeo do modelo Studio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="https://restaurante.awdigital.pt/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/restaurante.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Café, pastel de nata e o QR da mesa num suporte de madeira"></div><div class="ih-c"><h3 translate="no">Restaurante</h3><span>Ver demo</span></div><p class="ih-su">Restaurantes e cafés. O QR da mesa abre a ementa e o pedido chega ao painel.</p></a><p class="ih-ac"><a href="#pedir?modelo=restaurante">Pedir este modelo</a><a href="funcionalidades/#restaurante">Funcionalidades</a></p><button class="ih-play" type="button" data-video="restaurante" aria-label="Ver o vídeo do modelo Restaurante"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="demos/momento/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/momento.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Máquina fotográfica com fotografias impressas"></div><div class="ih-c"><h3 translate="no">Momento</h3><span>Ver demo</span></div><p class="ih-su">Fotografia e eventos. Portefólio e área privada para cada casal.</p></a><p class="ih-ac"><a href="#pedir?modelo=momento">Pedir este modelo</a><a href="funcionalidades/#momento">Funcionalidades</a></p><button class="ih-play" type="button" data-video="momento" aria-label="Ver o vídeo do modelo Momento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="demos/ninho/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/ninho.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Blocos de madeira com a palavra Ninho, argolas e uma bola"></div><div class="ih-c"><h3 translate="no">Ninho</h3><span>Ver demo</span></div><p class="ih-su">Babysitters. Dias livres à vista e pedidos num toque.</p></a><p class="ih-ac"><a href="#pedir?modelo=ninho">Pedir este modelo</a><a href="funcionalidades/#ninho">Funcionalidades</a></p><button class="ih-play" type="button" data-video="ninho" aria-label="Ver o vídeo do modelo Ninho"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
+    <li><a class="ih-card" href="demos/quadro/" target="_blank" rel="noopener"><div class="ih-f"><img src="img/inicio/quadro.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Ardósia com uma equação, livros, maçã e lápis"></div><div class="ih-c"><h3 translate="no">Quadro</h3><span>Ver demo</span></div><p class="ih-su">Explicações. Turmas, vagas e inscrições no mesmo sítio.</p></a><p class="ih-ac"><a href="#pedir?modelo=quadro">Pedir este modelo</a><a href="funcionalidades/#quadro">Funcionalidades</a></p><button class="ih-play" type="button" data-video="quadro" aria-label="Ver o vídeo do modelo Quadro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg></button></li>
   </ul></section>
 
   <section class="ih-apps" id="apps"><div class="ih-m"><div class="ih-at"><div><h2>Também fazemos apps</h2><p class="ih-su ih-sub">Para a casa, o carro, as contas e a televisão.</p></div><div class="ih-ap"><p>Precisas de uma à tua medida?</p><a class="ih-b" href="#pedir?modelo=app">Pedir uma app</a></div></div><ul class="ih-al">
@@ -1735,7 +1737,7 @@ const TEMPLATES = [
     ]},
   { id:"studio", nome:"Studio", exemplo:"Studio Aurora", para:"Salões de beleza e estéticas", demo:"https://studio.awdigital.pt/", cliente:{ nome:"AT Beauty Studio", url:"https://beautystudio.pt" },
     desc:"Site com marcações online em três passos e a próxima vaga em tempo real. O painel junta agenda, clientes, faturação e vouchers, e cada nova marcação chega por mensagem ao telemóvel da dona.",
-    funcoes:["Marcações online em três passos","Agenda por profissional","Clientes, faturação e vouchers","Aviso no telemóvel a cada marcação"],
+    funcoes:["Marcações online em três passos, só com horas livres","Agenda por profissional, com férias e feriados","Fichas de clientes, avaliações e vouchers","Faturação do mês e por colaboradora","Aviso no Telegram a cada marcação"],
     perguntas:[
       { id:"tipoSalao", label:"Que tipo de espaço é?", type:"radio", opts:["Cabeleireiro","Estética","Unhas","Barbearia","Outro"], req:true },
       { id:"nServicos", label:"Quantos serviços tens na tabela de preços?", type:"select", opts:["Até 10","De 10 a 30","Mais de 30"] },
@@ -1756,8 +1758,8 @@ const TEMPLATES = [
       { id:"instagram", label:"Link do teu Instagram", type:"text" }
     ]},
   { id:"ninho", nome:"Ninho", exemplo:"Marta Silva, babysitter", para:"Babysitters e amas", demo:"demos/ninho/",
-    desc:"As famílias veem quando estás livre e fazem o pedido com as datas, as horas e as idades das crianças. Tu confirmas, guardas as rotinas de cada criança e sabes quanto cobrar no fim do mês.",
-    funcoes:["Calendário de disponibilidade","Pedidos com datas, horas e idades das crianças","Ficha privada de cada criança, visível só depois de confirmares o pedido","Conversa com cada família, que abre com o primeiro pedido","Registo de horas e valor a cobrar"],
+    desc:"As famílias veem quando estás livre e fazem o pedido com as datas, as horas e as idades das crianças. Tu confirmas, guardas as rotinas de cada criança e sabes quanto vale cada pedido.",
+    funcoes:["Calendário de disponibilidade","Pedidos com datas, horas e idades das crianças","Ficha privada de cada criança, visível só depois de confirmares o pedido","Conversa com cada família, que abre com o primeiro pedido","Valor de cada pedido já calculado, com horas, noites e número de crianças"],
     perguntas:[
       { id:"zona", label:"Em que zonas trabalhas?", type:"text", req:true, hint:"Por exemplo: centro da cidade, até 10 km" },
       { id:"idades", label:"Que idades aceitas?", type:"checks", opts:["Bebés até 1 ano","1 a 3 anos","4 a 6 anos","7 a 12 anos"] },
@@ -2110,6 +2112,7 @@ function renderPedir(root){
     <h2 tabindex="-1">${tit}</h2>
     ${n===0&&r.exemplo&&!app?`<div class="resumo" id="exLev"><p><b>Levamos o que fizeste no exemplo.</b> ${esc(r.exemplo.split("\n")[0])}</p><p><button class="linkbtn" type="button">Tirar do pedido</button></p></div>`:""}
     ${n===0?`<fieldset class="f tpl-pick"><legend>O que queres pedir? *</legend><div class="opts">${TEMPLATES.map(x=>`<label class="opt"><input type="radio" name="template" value="${x.id}"${x.id===rasc.t?" checked":""}><b>${x.nome}</b><small>${x.para}</small></label>`).join("")}</div></fieldset>`:""}
+    ${n===0?`<div id="fnBox">${fnHTML(t)}</div>`:""}
     ${sobTudo}<div id="pqs">${qs.map(q=>field(q,r[q.id])).join("")}</div>${conta}
     ${n===2?`<label class="consent"><input type="checkbox" name="consent"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos</a> e a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>. Usamos estes dados só para tratar do teu pedido.</span></label>`:""}
     <p class="err" id="pedErr" role="alert">${esc(pedErro)}</p>
@@ -2118,6 +2121,7 @@ function renderPedir(root){
   pedErro=""; bindPedir(root,n);
   if(passoAnt!==null&&passoAnt!==n) root.querySelector("h2").focus({preventScroll:true}); passoAnt=n;
 }
+const fnHTML=t=>t&&(t.funcoes||[]).length?`<div class="resumo"><p><b>O que o ${esc(t.nome)} faz</b></p><ul class="fn">${t.funcoes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><a href="funcionalidades/#${t.id}" target="_blank" rel="noopener">Ver todas as funcionalidades</a></p></div>`:"";
 function bindPedir(root,n){
   const f=$("pedido"), err=$("pedErr");
   const guarda=()=>{ passosDe(rascTpl())[n].forEach(q=>delete rasc.r[q.id]); Object.assign(rasc.r,collect(f,passosDe(rascTpl())[n]));
