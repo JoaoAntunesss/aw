@@ -126,6 +126,17 @@ dialog .rod{display:flex;justify-content:space-between;align-items:center;gap:14
   .msg{max-width:88%}
   .app{padding:24px 16px 70px}
 }
+/* Passagem suave entre páginas (e nada disto para quem pede menos movimento) */
+@view-transition{navigation:auto}
+@keyframes vt-sai{to{opacity:0}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-sai .16s ease both}
+::view-transition-new(root){animation:vt-entra .36s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* abas: o risco desliza e o conteúdo entra com calma */
+.abas button{position:relative;border-bottom-color:transparent!important}.abas button[aria-selected=true]::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--texto)}
+.painel:not([hidden]){animation:vt-entra .34s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.painel{animation:none!important}}
 </style>
 </head>
 <body>
@@ -283,7 +294,7 @@ const q = new URLSearchParams(location.search).get('c'); let guardado = null; tr
 if (q) entrar(q); else if (guardado) entrar(guardado, true);
 
 /* ---------- abas ---------- */
-function aba(n) { abaAtual = n; document.querySelectorAll('#abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === n)); document.querySelectorAll('.painel').forEach(p => p.hidden = p.id !== 'p-' + n); if (n === 'mensagens') { marcarVisto(); setTimeout(() => { $('fio').scrollTop = 1e9; $('tMsg').focus({ preventScroll: true }); }, 30); } if (n === 'entregas') marcarVisto(); }
+function aba(n) { const _a = document.querySelector('#abas [aria-selected=true]'), _d = _a && [_a.offsetLeft, _a.offsetWidth]; setTimeout(() => { const b = document.querySelector('#abas [aria-selected=true]'); if (_d && b && b !== _a && !matchMedia('(prefers-reduced-motion:reduce)').matches) try { b.animate([{ transform: `translateX(${_d[0] - b.offsetLeft}px) scaleX(${_d[1] / b.offsetWidth})`, transformOrigin: '0 50%' }, { transform: 'none', transformOrigin: '0 50%' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::after' }); } catch (e) {} }); abaAtual = n; document.querySelectorAll('#abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === n)); document.querySelectorAll('.painel').forEach(p => p.hidden = p.id !== 'p-' + n); if (n === 'mensagens') { marcarVisto(); setTimeout(() => { $('fio').scrollTop = 1e9; $('tMsg').focus({ preventScroll: true }); }, 30); } if (n === 'entregas') marcarVisto(); }
 $('abas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aba(b.dataset.p); });
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => aba(b.dataset.ir));
 function marcarVisto() { if (!COD) return; A.db.ref(`projetos/${COD}/visto/cliente`).set(A.agora()); }

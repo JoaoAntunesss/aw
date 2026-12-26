@@ -164,6 +164,13 @@ dialog#dataDlg{border:0;border-radius:20px;padding:1.4rem 1.5rem;width:min(92vw,
 dialog#dataDlg::backdrop{background:rgba(0,0,0,.5)}
 dialog#dataDlg h2{margin:0 0 .6rem}
 .navr a.plain{text-decoration:none;color:var(--muted);font-weight:500}
+/* Passagem suave entre páginas (e nada disto para quem pede menos movimento) */
+@view-transition{navigation:auto}
+@keyframes vt-sai{to{opacity:0}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-sai .16s ease both}
+::view-transition-new(root){animation:vt-entra .36s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>

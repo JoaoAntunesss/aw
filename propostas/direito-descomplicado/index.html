@@ -236,6 +236,13 @@ h2.t{font-weight:500;letter-spacing:-.01em}
 .ph img{filter:saturate(.9)}
 .about.lx{grid-template-columns:1fr 1fr;gap:3rem}.lex.big{font-size:clamp(1.6rem,3vw,2.3rem);max-width:none;margin:0;line-height:1.25}
 @media (max-width:640px){.about.lx{grid-template-columns:1fr}}
+/* Passagem suave entre páginas (e nada disto para quem pede menos movimento) */
+@view-transition{navigation:auto}
+@keyframes vt-sai{to{opacity:0}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-sai .16s ease both}
+::view-transition-new(root){animation:vt-entra .36s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>

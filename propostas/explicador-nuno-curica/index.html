@@ -232,6 +232,13 @@ body{font-family:var(--fb)}
 .ph .mas{position:absolute;right:-1rem;bottom:-1.2rem;width:42%;border-radius:50%;border:5px solid var(--bg);aspect-ratio:1;object-fit:cover}
 .ph .tag{bottom:auto;top:1.2rem;background:var(--ink);color:#fff;border:0}
 .facts b{color:var(--acc)}
+/* Passagem suave entre páginas (e nada disto para quem pede menos movimento) */
+@view-transition{navigation:auto}
+@keyframes vt-sai{to{opacity:0}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-sai .16s ease both}
+::view-transition-new(root){animation:vt-entra .36s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>

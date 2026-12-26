@@ -81,6 +81,13 @@ body{background:var(--fundo2)}
   .voltar{display:inline-flex;margin-bottom:14px}
   .dentro{padding:20px 16px 60px}.g2,.g3,.dl{grid-template-columns:1fr}.dl dt{margin-top:6px}
 }
+/* Passagem suave entre páginas (e nada disto para quem pede menos movimento) */
+@view-transition{navigation:auto}
+@keyframes vt-sai{to{opacity:0}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-sai .16s ease both}
+::view-transition-new(root){animation:vt-entra .36s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
