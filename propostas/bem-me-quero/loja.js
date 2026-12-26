@@ -197,8 +197,7 @@ window.LOJA = {
       "desc": "Protocolo definido depois da primeira avaliação.",
       "min": 60,
       "preco": 40,
-      "foto": "img/tratamento.jpg",
-      "fotoPos": "50% 45%"
+      "foto": "img/tratamento.jpg"
     },
     {
       "cat": "Corpo",
