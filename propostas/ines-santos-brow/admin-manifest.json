@@ -1,0 +1,16 @@
+{
+  "name": "Painel Inês Santos",
+  "short_name": "Painel Inês Santos",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#8A2F35",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Inês Santos Brow Designer",
+  "short_name": "Inês Santos",
+  "description": "Inês Santos, design de sobrancelhas, brow lamination, lifting de pestanas e dermaplaning em Vila Nova de Gaia. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#8A2F35",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
