@@ -1,0 +1,17 @@
+{
+  "name": "Glam Studio, Laura Pereira",
+  "short_name": "Glam Studio",
+  "description": "Glam Studio, extensão de pestanas por Laura Pereira em Válega, Ovar. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4EFED",
+  "theme_color": "#99406A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

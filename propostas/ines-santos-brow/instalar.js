@@ -48,11 +48,11 @@
       return;
     }
     if (iOS) {
-      caixa(topo('Instalar no iPhone') + `<ol><li>Toca em ${PARTILHAR} <b>Partilhar</b>, na barra do Safari.</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><p>Se estiver noutra app (Instagram, WhatsApp), abra primeiro este site no Safari.</p>`, '<button class="awi-sim" data-awi-fechar>Percebi</button>');
+      caixa(topo('Instalar no iPhone') + `<ol><li>Toca em ${PARTILHAR} <b>Partilhar</b>, na barra do Safari.</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><p>Se estiveres noutra app (Instagram, WhatsApp), abre primeiro este site no Safari.</p>`, '<button class="awi-sim" data-awi-fechar>Percebi</button>');
       return;
     }
     if (movel) {
-      caixa(topo('Instalar a app') + '<ol><li>Toca no menu <b>⋮</b> do navegador.</li><li>Escolhe <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.</li></ol><p>Se estiver dentro de outra app (Instagram, Facebook), abra primeiro o site no Chrome.</p>', '<button class="awi-sim" data-awi-fechar>Percebi</button>');
+      caixa(topo('Instalar a app') + '<ol><li>Toca no menu <b>⋮</b> do navegador.</li><li>Escolhe <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.</li></ol><p>Se estiver dentro de outra app (Instagram, Facebook), abre primeiro o site no Chrome.</p>', '<button class="awi-sim" data-awi-fechar>Percebi</button>');
       return;
     }
     const qr = window.qrcode ? (() => { const q = window.qrcode(0, 'M'); q.addData(siteUrl() + '?instalar=1'); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); })() : '';

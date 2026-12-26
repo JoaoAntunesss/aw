@@ -1,0 +1,16 @@
+{
+  "name": "Painel Bem Me Quero",
+  "short_name": "Painel Bem Me Quero",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#FAF5EF",
+  "theme_color": "#8C1D3A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -444,7 +444,7 @@ button,.btn,.tab,.day,.slot{touch-action:manipulation}
 
 <section id="marcar">
   <div class="wrap">
-    <div class="sec-head reveal"><div><h2>Marcar online</h2><p>Só aparecem as horas em que o serviço cabe na agenda. Recebe a confirmação logo a seguir.</p></div></div>
+    <div class="sec-head reveal"><div><h2>Marcar online</h2><p>Só aparecem as horas em que o serviço cabe na agenda. Recebes a confirmação logo a seguir.</p></div></div>
     <div class="book reveal">
       <aside class="book-side">
         <h3 id="steps-t">Três passos</h3>
@@ -524,7 +524,7 @@ button,.btn,.tab,.day,.slot{touch-action:manipulation}
     <button class="close" data-fechar="bookingModal" aria-label="Fechar">×</button>
     <h3 id="bk-t">Confirmar marcação</h3>
     <div class="sum"><span class="ic" id="sum-ic"></span><div><b id="sum-serv"></b><small id="modalInfo"></small><small id="sum-prof" style="display:block"></small></div><span class="pr" id="modalPrecoTotal"></span></div>
-    <div class="field"><label for="clienteNome">Nome</label><input id="clienteNome" maxlength="80" autocomplete="name" placeholder="O seu nome"></div>
+    <div class="field"><label for="clienteNome">Nome</label><input id="clienteNome" maxlength="80" autocomplete="name" placeholder="O teu nome"></div>
     <div class="field"><label for="clienteTelemovel">Telemóvel (WhatsApp)</label><input id="clienteTelemovel" type="tel" maxlength="20" autocomplete="tel" placeholder="9xx xxx xxx"></div>
     <div class="field"><label for="clienteEmail">Email <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="clienteEmail" type="email" maxlength="120" autocomplete="email" placeholder="para receber a confirmação"></div>
     <div class="field" id="f-nif"><label for="clienteNif">NIF <span style="font-weight:400;color:var(--muted)">(opcional, para fatura)</span></label><input id="clienteNif" maxlength="12" inputmode="numeric"></div>
@@ -880,7 +880,7 @@ button,.btn,.tab,.day,.slot{touch-action:manipulation}
     const s = L.servicos[servSel], blocos = A.blocosDe(s), preco = Math.round(precoFinal(s).final * 100) / 100;
     if (!$('rgpd').checked) { $('bk-err').textContent = 'Para continuar, aceite a política de privacidade.'; $('rgpd').focus(); return; }
     if (!nome) { $('bk-err').textContent = 'Escreva o teu nome.'; $('clienteNome').focus(); return; }
-    if (!A.telValido(tel)) { $('bk-err').textContent = 'Escreva um telemóvel com 9 dígitos.'; $('clienteTelemovel').focus(); return; }
+    if (!A.telValido(tel)) { $('bk-err').textContent = 'Escreve um telemóvel com 9 dígitos.'; $('clienteTelemovel').focus(); return; }
     const d = A.isoParaData(cel.dIso), i = A.HORAS.indexOf(cel.hora);
     if (!livresDe(d, blocos, cel.pid).includes(cel.hora)) { $('bk-err').textContent = 'Esta hora acabou de ficar ocupada. Escolhe outra.'; return; }
     const btn = $('btnConfirmar'); btn.disabled = true; btn.textContent = 'A confirmar…';
@@ -939,7 +939,7 @@ button,.btn,.tab,.day,.slot{touch-action:manipulation}
       const nota = +((document.querySelector('input[name="rv-n"]:checked') || {}).value || 0), nome = $('rv-nome').value.trim(), texto = $('rv-texto').value.trim();
       if (!nota) return void ($('rv-err').textContent = 'Escolhe de 1 a 5 estrelas.');
       if (!nome) return void ($('rv-err').textContent = 'Escreva o teu nome.');
-      if (texto.length < 3) return void ($('rv-err').textContent = 'Escreva uma frase sobre a visita.');
+      if (texto.length < 3) return void ($('rv-err').textContent = 'Escreve uma frase sobre a visita.');
       $('btn-rv-enviar').disabled = true; $('rv-err').textContent = '';
       try {
         await A.iniciar(false);
@@ -967,7 +967,7 @@ button,.btn,.tab,.day,.slot{touch-action:manipulation}
   const fechado = () => { try { return sessionStorage.getItem('pwaClosed'); } catch (e) { return null; } };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!fechado() && !/[?&]instalar=1/.test(location.search)) { banner.style.display = 'block'; $('btn-instalar-pwa').style.display = 'inline-block'; } });
   const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (iOS && !navigator.standalone && !fechado() && !/[?&]instalar=1/.test(location.search)) setTimeout(() => { $('pwa-texto-instrucao').innerHTML = 'No iPhone: toque em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.'; banner.style.display = 'block'; }, 4000);
+  if (iOS && !navigator.standalone && !fechado() && !/[?&]instalar=1/.test(location.search)) setTimeout(() => { $('pwa-texto-instrucao').innerHTML = 'No iPhone: toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.'; banner.style.display = 'block'; }, 4000);
   $('btn-instalar-pwa').onclick = () => { if (deferred) { deferred.prompt(); deferred = null; banner.style.display = 'none'; } };
   if (iOS) { $('btn-instalar-pwa').style.display = 'inline-block'; $('btn-instalar-pwa').textContent = 'Como instalar'; $('btn-instalar-pwa').onclick = () => { banner.style.display = 'none'; window.AWInstalar && window.AWInstalar.abrir(); }; }
   $('btn-fechar-pwa').onclick = () => { banner.style.display = 'none'; try { sessionStorage.setItem('pwaClosed', '1'); } catch (e) {} };

@@ -1,0 +1,17 @@
+{
+  "name": "Bem Me Quero, Ana Silva",
+  "short_name": "Bem Me Quero",
+  "description": "Bem Me Quero, estética avançada por Ana Silva em Argoncilhe. Tratamentos de rosto, corpo e unhas. Marcações online.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5EF",
+  "theme_color": "#8C1D3A",
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
