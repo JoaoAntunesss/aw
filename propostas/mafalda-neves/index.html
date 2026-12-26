@@ -176,6 +176,7 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
   .topo .btn-escuro{display:none}
 }
 @media (prefers-reduced-motion:reduce){ .pilha,.cartao,.nota,.selo,.mock{transition:none} .h-in{opacity:1;transform:none} .faixa .corre,.selo svg{animation:none} }
+.palco img[src$="sorriso.jpg"]{object-position:50% 12%}
 </style>
 </head>
 <body>
@@ -255,21 +256,21 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
 <section class="bloco ac" id="area-cliente">
   <div class="wrap ac-grid">
     <div>
-      <div class="cab" style="margin-bottom:30px"><span class="etq r3">Área de cliente</span><h2 class="r3">O teu evento, <em>num só sítio.</em></h2><p class="r3">Cada cliente tem um espaço privado. Sem perder mensagens no Instagram nem ficheiros no email.</p></div>
+      <div class="cab" style="margin-bottom:30px"><span class="etq r3">Área de cliente</span><h2 class="r3">A tua sessão, <em>num só sítio.</em></h2><p class="r3">Cada cliente tem um espaço privado. Sem perder mensagens no Instagram nem ficheiros no email.</p></div>
       <ul class="feats">
-        <li class="r3"><span class="ic">✉</span><b>Mensagens comigo</b><span>Uma conversa só para o teu evento, sempre à mão.</span></li>
-        <li class="r3"><span class="ic">✎</span><b>Notas para o dia</b><span>Horários, fotos de grupo, pessoas importantes e pedidos especiais.</span></li>
-        <li class="r3"><span class="ic">⧉</span><b>Ficheiros e links</b><span>Convite, programa, moodboard e referências.</span></li>
+        <li class="r3"><span class="ic">✉</span><b>Mensagens comigo</b><span>Uma conversa só para a tua sessão, sempre à mão.</span></li>
+        <li class="r3"><span class="ic">✎</span><b>Notas para o dia</b><span>Hora, local, roupa e pedidos especiais.</span></li>
+        <li class="r3"><span class="ic">⧉</span><b>Ficheiros e links</b><span>Ideias, moodboard e referências.</span></li>
         <li class="r3"><span class="ic">↓</span><b>Fotografias por WeTransfer</b><span>Recebes as fotografias aqui, com um guia passo a passo.</span></li>
       </ul>
       <a class="btn btn-linha r3" href="cliente.html">Experimentar a área de cliente <span class="seta">→</span></a>
     </div>
     <div class="mock-palco"><div class="mock" id="mock" aria-hidden="true">
-      <div class="m-top"><div><b>Ana &amp; Pedro</b><br><small>Casamento</small></div><span class="m-pill" id="mDias">Faltam 146 dias</span></div>
+      <div class="m-top"><div><b>Ana &amp; Pedro</b><br><small>Sessão exterior</small></div><span class="m-pill" id="mDias">Faltam 12 dias</span></div>
       <div class="m-passos"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
       <div class="m-lin">
-        <div class="m-cx"><h5>Mensagens</h5><div class="bal">Já vi o vosso moodboard. Adorei os tons!</div><div class="bal eu">Obrigada! Deixámos as fotos de grupo nas notas.</div></div>
-        <div class="m-cx"><h5>Notas para o dia</h5>Cerimónia · 16h00<br>Cocktail · 17h30<br>Fotos de grupo · 4<br>Pedido: foto com a avó Rosa</div>
+        <div class="m-cx"><h5>Mensagens</h5><div class="bal">Já vi o vosso moodboard. Adorei os tons!</div><div class="bal eu">Obrigada! Deixámos a roupa nas notas.</div></div>
+        <div class="m-cx"><h5>Notas para o dia</h5>Encontro · 16h00<br>Local · parque<br>Roupa · tons claros<br>Pedido: levar o cão</div>
       </div>
       <div class="wt"><span class="lg">WT</span><div><b>Sessão de noivado</b><br><small style="color:var(--suave)">45 fotografias · WeTransfer</small></div><span class="dl">Descarregar</span></div>
     </div></div>
@@ -285,10 +286,10 @@ form.pedido{background:var(--branco);border-radius:6px;padding:38px;box-shadow:0
       <div class="canais r3" id="canais"></div>
     </div>
     <form class="pedido r3" id="pedido" novalidate>
-      <div class="campo"><span class="rot">Que tipo de evento é?</span><div class="chips" id="tipos"></div></div>
+      <div class="campo"><span class="rot">Que sessão procuras?</span><div class="chips" id="tipos"></div></div>
       <div class="dois">
         <div class="campo"><label for="fData">Data (se já souberes)</label><input class="inp" id="fData" type="date"></div>
-        <div class="campo"><label for="fConv">Número de convidados</label><input class="inp" id="fConv" type="number" min="0" max="2000" inputmode="numeric"></div>
+        <div class="campo"><label for="fConv">Número de pessoas</label><input class="inp" id="fConv" type="number" min="0" max="2000" inputmode="numeric"></div>
       </div>
       <div class="campo"><label for="fLocal">Local ou cidade</label><input class="inp" id="fLocal" maxlength="120"></div>
       <div class="campo"><label for="fMsg">Conta-me a tua ideia</label><textarea class="inp" id="fMsg" maxlength="1500"></textarea></div>
