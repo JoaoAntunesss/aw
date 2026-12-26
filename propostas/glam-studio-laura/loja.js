@@ -173,21 +173,24 @@ window.LOJA = {
       "nome": "Extensão de pestanas",
       "desc": "Aplicação completa.",
       "min": 120,
-      "preco": 30
+      "preco": 30,
+      "foto": "img/verde.jpg"
     },
     {
       "cat": "Manutenção",
       "nome": "Manutenção às 2 semanas",
       "desc": "",
       "min": 60,
-      "preco": 20
+      "preco": 20,
+      "foto": "img/volume.jpg"
     },
     {
       "cat": "Manutenção",
       "nome": "Manutenção às 3 semanas",
       "desc": "",
       "min": 75,
-      "preco": 22
+      "preco": 22,
+      "foto": "img/brilhantes.jpg"
     },
     {
       "cat": "Manutenção",

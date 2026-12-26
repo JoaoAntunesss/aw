@@ -173,21 +173,25 @@ window.LOJA = {
       "nome": "Extensão de pestanas",
       "desc": "Preço da campanha de Natal.",
       "min": 120,
-      "preco": 25
+      "preco": 25,
+      "foto": "img/natural.jpg",
+      "fotoPos": "50% 42%"
     },
     {
       "cat": "Pestanas",
       "nome": "Volume brasileiro",
       "desc": "",
       "min": 150,
-      "preco": 35
+      "preco": 35,
+      "foto": "img/brasileiro.jpg"
     },
     {
       "cat": "Manutenção",
       "nome": "Manutenção",
       "desc": "Até 3 semanas.",
       "min": 75,
-      "preco": 20
+      "preco": 20,
+      "foto": "img/marcante.jpg"
     },
     {
       "cat": "Manutenção",

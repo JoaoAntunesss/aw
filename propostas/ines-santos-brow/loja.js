@@ -174,14 +174,17 @@ window.LOJA = {
       "nome": "Design de sobrancelhas",
       "desc": "Threading, com acabamento limpo e natural.",
       "min": 30,
-      "preco": 12
+      "preco": 12,
+      "foto": "img/threading.jpg",
+      "fotoPos": "50% 72%"
     },
     {
       "cat": "Sobrancelhas",
       "nome": "Design com henna",
       "desc": "",
       "min": 60,
-      "preco": 18
+      "preco": 18,
+      "foto": "img/henna.jpg"
     },
     {
       "cat": "Sobrancelhas",
@@ -195,28 +198,34 @@ window.LOJA = {
       "nome": "Design masculino",
       "desc": "Limpeza e definição, com resultado discreto.",
       "min": 30,
-      "preco": 12
+      "preco": 12,
+      "foto": "img/masculino.jpg",
+      "fotoPos": "50% 78%"
     },
     {
       "cat": "Pestanas",
       "nome": "Lifting de pestanas",
       "desc": "Efeito curvado, definido e natural.",
       "min": 60,
-      "preco": 30
+      "preco": 30,
+      "foto": "img/lifting.jpg",
+      "fotoPos": "50% 72%"
     },
     {
       "cat": "Pestanas",
       "nome": "Design com henna e lifting",
       "desc": "O combo para realçar o olhar.",
       "min": 90,
-      "preco": 45
+      "preco": 45,
+      "foto": "img/olhar.jpg"
     },
     {
       "cat": "Rosto",
       "nome": "Dermaplaning",
       "desc": "",
       "min": 60,
-      "preco": 30
+      "preco": 30,
+      "foto": "img/dermaplaning.jpg"
     }
   ],
   "pagamentos": [

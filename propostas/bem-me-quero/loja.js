@@ -174,7 +174,8 @@ window.LOJA = {
       "nome": "Limpeza de pele",
       "desc": "",
       "min": 60,
-      "preco": 35
+      "preco": 35,
+      "foto": "img/mascara.jpg"
     },
     {
       "cat": "Rosto",
@@ -195,7 +196,9 @@ window.LOJA = {
       "nome": "Tratamento corporal",
       "desc": "Protocolo definido depois da primeira avaliação.",
       "min": 60,
-      "preco": 40
+      "preco": 40,
+      "foto": "img/tratamento.jpg",
+      "fotoPos": "50% 45%"
     },
     {
       "cat": "Corpo",
@@ -216,21 +219,24 @@ window.LOJA = {
       "nome": "Aplicação de unhas de gel",
       "desc": "",
       "min": 120,
-      "preco": 30
+      "preco": 30,
+      "foto": "img/unhas-flores.jpg"
     },
     {
       "cat": "Unhas",
       "nome": "Manutenção de unhas de gel",
       "desc": "",
       "min": 90,
-      "preco": 22
+      "preco": 22,
+      "foto": "img/unhas-folhas.jpg"
     },
     {
       "cat": "Unhas",
       "nome": "Verniz gel",
       "desc": "",
       "min": 60,
-      "preco": 15
+      "preco": 15,
+      "foto": "img/unhas-vermelhas.jpg"
     },
     {
       "cat": "Unhas",
