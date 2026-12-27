@@ -3,6 +3,7 @@
    pecas.json é a lista das peças dos nossos sites, servidor e apps. Atualiza-a quando mudares versões. */
 const PECAS = require("./pecas.json");
 const LOCK = require("./package-lock.json");
+const { simples } = require("./explica.js");
 const KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
 const HIBP = "https://haveibeenpwned.com/api/v3/breaches";
 
@@ -26,11 +27,11 @@ const doDominio = (d, l) => l.some(s => d === s || d.endsWith("." + s));
 function correcao(n) { const u = (String(n || "").match(/https:\/\/[^\s;"'<>]+/g) || []).find(x => !/(^https:\/\/)([^/]*\.)?(cisa\.gov|nist\.gov|cve\.org)\//i.test(x)); return u && u.length < 400 ? { corr: u } : {}; }
 function lerKev(j) {
   return j.vulnerabilities.slice().sort((a, b) => b.dateAdded.localeCompare(a.dateAdded)).map(v => ({
-    id: v.cveID, nome: `${v.vendorProject} ${v.product}`.replace(/^(\S+) \1\b/, "$1").slice(0, 70), tipo: tipoDe(v.cwes), dia: v.dateAdded, resgate: v.knownRansomwareCampaignUse === "Known", nosso: TECNO.test(`${v.vendorProject} ${v.product}`), ...correcao(v.notes) }));
+    id: v.cveID, nome: `${v.vendorProject} ${v.product}`.replace(/^(\S+) \1\b/, "$1").slice(0, 70), tipo: tipoDe(v.cwes), dia: v.dateAdded, resgate: v.knownRansomwareCampaignUse === "Known", nosso: TECNO.test(`${v.vendorProject} ${v.product}`), ...correcao(v.notes), des: simples(v.shortDescription) }));
 }
 function lerHibp(j) {
   return j.filter(b => b.IsVerified && !b.IsSensitive && !b.IsSpamList && !b.IsStealerLog && !b.IsMalware).sort((a, b) => b.AddedDate.localeCompare(a.AddedDate)).map(b => ({
-    id: b.Name, nome: b.Title.slice(0, 60), dominio: b.Domain || "", contas: b.PwnCount, dados: dadosDe(b.DataClasses), dia: b.AddedDate.slice(0, 10), nosso: doDominio((b.Domain || "").toLowerCase(), SERVICOS), portugal: /\.pt$/i.test(b.Domain || "") }));
+    id: b.Name, nome: b.Title.slice(0, 60), dominio: b.Domain || "", contas: b.PwnCount, dados: dadosDe(b.DataClasses), dia: b.AddedDate.slice(0, 10), nosso: doDominio((b.Domain || "").toLowerCase(), SERVICOS), portugal: /\.pt$/i.test(b.Domain || ""), des: simples(b.Description) }));
 }
 /* Mostra as mais recentes, mas nunca deixa cair uma que nos toque nos últimos 45 dias. */
 function escolhe(l, n, agora) { const lim = new Date(agora - 45 * 864e5).toISOString().slice(0, 10), nossas = l.filter(x => (x.nosso || x.portugal) && x.dia >= lim).slice(0, 3); const nomes = new Set(); return [...new Set([...nossas, ...l])].filter(x => !nomes.has(x.nome || x.id) && nomes.add(x.nome || x.id)).slice(0, n).sort((a, b) => b.dia.localeCompare(a.dia)); }
@@ -68,7 +69,7 @@ async function verMundo(antes = {}, agora = Date.now()) {
   const kev = k.status === "fulfilled" ? k.value : null, hibp = h.status === "fulfilled" ? h.value : null, osv = o.status === "fulfilled" ? o.value : null;
   [k, h, o].forEach(x => x.status === "rejected" && console.warn("mundo", String(x.reason)));
   const semana = new Date(agora - 7 * 864e5).toISOString().slice(0, 10), mes = new Date(agora - 30 * 864e5).toISOString().slice(0, 10);
-  const d = {
+  const d = { v: 2,
     visto: kev || hibp ? agora : antes.visto || null,
     falhas: kev ? escolhe(kev, 6, agora) : antes.falhas || [], fugas: hibp ? escolhe(hibp, 6, agora) : antes.fugas || [],
     novas: kev ? kev.filter(x => x.dia >= semana).length : antes.novas ?? null, contas: hibp ? hibp.filter(x => x.dia >= mes).reduce((a, b) => a + b.contas, 0) : antes.contas ?? null,
