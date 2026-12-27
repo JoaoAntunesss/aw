@@ -101,9 +101,9 @@ function lerPagina(html, url) {
   const recursos = etiquetas(limpo, "script|img|iframe|link").map(m => /^<link/i.test(m) ? (/stylesheet|icon/i.test(attr(m, "rel") || "") ? attr(m, "href") : null) : attr(m, "src")).filter(Boolean);
   return {
     titulo: ent(titulo).slice(0, 200), desc: meta("description").slice(0, 400), partilha: meta("og:image") || meta("twitter:image"),
-    viewport: meta("viewport"), robots: meta("robots"), gerador: meta("generator").slice(0, 60), lingua: attr(etiquetas(limpo, "html", 1)[0] || "", "lang") || "",
+    viewport: meta("viewport"), robots: meta("robots"), csp: attr(metas.find(m => /content-security-policy"?'?[\s>]/i.test(m)) || "", "content") || "", gerador: meta("generator").slice(0, 60), lingua: attr(etiquetas(limpo, "html", 1)[0] || "", "lang") || "",
     h1: (semCodigo.match(/<h1\b/gi) || []).length, scripts: etiquetas(limpo, "script").filter(x => /\ssrc\s*=/i.test(x)).length, letras: texto.length, texto: texto.slice(0, 20000), links,
-    semAlt: imgs.filter(t => !/\salt\s*=/i.test(t)).length, nImgs: imgs.length, fontes, inseguros: recursos.filter(x => /^http:\/\//i.test(x)).length, formulario: /<form\b/i.test(semCodigo)
+    semAlt: imgs.filter(t => !/\salt(?=[\s=>/])/i.test(t)).length, nImgs: imgs.length, fontes, inseguros: recursos.filter(x => /^http:\/\//i.test(x)).length, formulario: /<form\b/i.test(semCodigo)
   };
 }
 const SEGUNDO = new Set(["com", "co", "org", "gov", "edu", "net", "nome", "publ", "int"]);
@@ -115,6 +115,7 @@ const EMPRESTADO = /(^|\.)(wixsite\.com|wixstudio\.com|weebly\.com|wordpress\.co
 async function recolher(alvo, f = {}) {
   const ab = f.abrir || abrir, pd = f.pedir || pedir, txt = f.txt || (d => dns.promises.resolveTxt(d)), mx = f.mx || (d => dns.promises.resolveMx(d));
   const S = new URL(alvo), H = new URL(alvo); S.protocol = "https:"; H.protocol = "http:";
+  if (REDES[dominioBase(S.hostname)]) return { erro: "rede", rede: REDES[dominioBase(S.hostname)] };
   let r, erro, seguro = true;
   const tentar = async (s, h) => { try { r = await ab(s); seguro = true; } catch (e) { erro = e; if (e.code === "PRIVADO" || e.code === "ENOTFOUND") return; try { r = await ab(h); seguro = r.url.protocol === "https:"; } catch (e2) { erro = e2; } } };
   await tentar(S, H);
@@ -129,19 +130,20 @@ async function recolher(alvo, f = {}) {
   const calado = p => p.catch(() => null);
   const spf = d => txt(d).then(l => l.map(x => x.join("")).find(x => /^v=spf1/i.test(x)) || "", e => ["ENODATA", "ENOTFOUND"].includes(e.code) ? "" : null);
   const dmarc = d => txt("_dmarc." + d).then(l => l.map(x => x.join("")).find(x => /^v=DMARC1/i.test(x)) || "", e => ["ENODATA", "ENOTFOUND"].includes(e.code) ? "" : null);
-  const [semCadeado, vSpf, vDmarc, vMx, fotos] = await Promise.all([
+  const [de2, semCadeado, vSpf, vDmarc, vMx, fotos] = await Promise.all([
+    calado(pd(r.url, { metodo: "HEAD", prazo: 6000, certSolto: true })), // segunda medição: conta a melhor, para um soluço não estragar a nota
     seguro ? calado(pd(new URL("http://" + S.hostname + "/"), { metodo: "HEAD", prazo: 6000 })) : null,
     emprestado ? null : spf(base), emprestado ? null : dmarc(base), emprestado ? null : mx(base).then(l => l.length > 0 && l.some(x => x.exchange && x.exchange !== "."), () => false),
     Promise.all(pag.fontes.slice(0, 12).map(x => calado((async () => { const u = new URL(x); if (!/^https?:$/.test(u.protocol) || u.port) return null; const i = await pd(u, { metodo: "HEAD", prazo: 6000 }); const n = +i.cab["content-length"]; return i.estado === 200 && n > 0 ? n : null; })())))
   ]);
-  return { host, base, emprestado, seguro, certMau: r.certMau, cert: r.cert, ms: r.ms, bytes: r.bytes, cab: r.cab, saltos: r.saltos, pag, spf: vSpf, dmarc: vDmarc, mx: vMx,
+  return { host, base, emprestado, seguro, certMau: r.certMau, cert: r.cert, ms: Math.min(r.ms, de2 && de2.estado < 400 && de2.ms ? de2.ms : r.ms), bytes: r.bytes, cab: r.cab, saltos: r.saltos, pag, spf: vSpf, dmarc: vDmarc, mx: vMx,
     redir: !semCadeado ? null : semCadeado.estado >= 300 && semCadeado.estado < 400 ? /^https:/i.test(semCadeado.cab.location || "") : semCadeado.estado < 300 ? false : null, fotos: fotos.filter(Boolean) };
 }
 
 /* ---- Avaliar: cada linha tem zona (z), estado (c), pontos (p), título (t), explicação (d) e o que fazer (f) ---- */
 const num = (x, c = 1) => x.toFixed(c).replace(".", ",").replace(/,0$/, ""), peso = b => b >= 1e6 ? num(b / 1e6) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB";
 function avaliar(x) {
-  const L = [], P = x.pag, c = x.cab, csp = String(c["content-security-policy"] || "");
+  const L = [], P = x.pag, c = x.cab, csp = String(c["content-security-policy"] || P.csp || "");
   const j = (z, p, estado, t, d, f) => L.push({ z, p, c: estado, t, d, ...(f && estado !== "bem" ? { f } : {}) });
   const vazia = P.letras < 250 && P.scripts > 0; // a página é montada por código no navegador: o texto não vem no ficheiro
 
@@ -159,8 +161,8 @@ function avaliar(x) {
   if (versao) j("cadeado", 2, "med", "Diz a toda a gente que versão usa", `Lê-se “${String(versao).slice(0, 50)}”. Facilita a vida a quem procura versões com falhas.`, "Esconde a versão e mantém o programa atualizado.");
 
   /* telemóvel */
-  const vp = P.viewport;
-  j("telemovel", 18, /width\s*=\s*device-width/i.test(vp) ? "bem" : "mal", /width\s*=\s*device-width/i.test(vp) ? "Está preparado para telemóvel" : "Não se adapta ao telemóvel", /width\s*=\s*device-width/i.test(vp) ? "A página diz ao telemóvel para usar a largura do ecrã." : "Aparece em ponto pequeno, e é preciso aumentar com os dedos para ler.", "O site precisa de um desenho próprio para ecrãs pequenos.");
+  const vp = P.viewport, cabe = /width\s*=\s*device-width|initial-scale\s*=\s*1(\.0*)?\b/i.test(vp);
+  j("telemovel", 18, cabe ? "bem" : "mal", cabe ? "Está preparado para telemóvel" : "Não se adapta ao telemóvel", cabe ? "A página diz ao telemóvel para usar a largura do ecrã." : "Aparece em ponto pequeno, e é preciso aumentar com os dedos para ler.", "O site precisa de um desenho próprio para ecrãs pequenos.");
   if (/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/i.test(vp)) j("telemovel", 2, "med", "Não deixa aumentar a letra", "Quem vê mal não consegue ampliar com os dedos.", "Tira user-scalable=no e maximum-scale=1 da página.");
 
   /* rapidez */
@@ -180,10 +182,10 @@ function avaliar(x) {
   if (!vazia && P.nImgs >= 3 && P.semAlt / P.nImgs > .5) j("google", 2, "med", "As fotografias não têm descrição", `${P.semAlt} de ${P.nImgs} não dizem o que mostram. O Google e quem não vê ficam sem saber.`, "Escreve um texto curto em cada fotografia (alt).");
 
   /* contacto */
-  const tel = P.links.some(l => /^tel:/i.test(l)), wa = P.links.some(l => /^(whatsapp:|https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com))/i.test(l)), numero = /(?:\+?351[\s.-]?)?\b[29]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b/.test(P.texto);
+  const tel = P.links.some(l => /^tel:/i.test(l)), wa = P.links.some(l => /^(whatsapp:|https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com))/i.test(l)), correio = P.links.some(l => /^mailto:/i.test(l)), numero = /(?:\+?351[\s.-]?)?\b[29]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b/.test(P.texto);
   if (vazia) L.push({ z: "contacto", p: 0, c: "info", t: "Não consegui ver os contactos", d: "Esta página só ganha texto depois de abrir, e daqui não a vejo completa. Isto não conta para a nota." });
   else {
-    j("contacto", 10, tel || wa ? "bem" : "mal", tel || wa ? `Dá para ${wa ? "escrever pelo WhatsApp" : "ligar"} com um toque` : numero ? "O número não se pode tocar" : "Não há telefone nem WhatsApp à vista", tel || wa ? "Quem está no telemóvel não precisa de copiar o número." : numero ? "No telemóvel, o cliente tem de o decorar ou copiar." : "Na página inicial não vi forma rápida de falar contigo.", "Põe um botão de ligar ou de WhatsApp logo na entrada.");
+    j("contacto", 10, tel || wa ? "bem" : correio || numero ? "med" : "mal", tel || wa ? `Dá para ${wa ? "escrever pelo WhatsApp" : "ligar"} com um toque` : numero ? "O número não se pode tocar" : correio ? "Só se vê um email" : "Não há telefone nem WhatsApp à vista", tel || wa ? "Quem está no telemóvel não precisa de copiar o número." : numero ? "No telemóvel, o cliente tem de o decorar ou copiar." : correio ? "Muita gente prefere ligar ou mandar mensagem, e desiste se não puder." : "Na página inicial não vi forma rápida de falar contigo.", "Põe um botão de ligar ou de WhatsApp logo na entrada.");
     const marcar = /\b(marcar|marca[çc][aã]o|marca[çc][oõ]es|agendar|agendamento|reservar?|reservas|encomendar|pedir or[çc]amento|comprar|carrinho|book(ing)?)\b/i.test(P.texto) || P.formulario;
     j("contacto", 5, marcar ? "bem" : "med", marcar ? "Tem por onde pedir ou marcar" : "Não vi por onde marcar ou pedir", marcar ? "Há um formulário ou um convite a marcar, pedir ou comprar." : "Quem chega à noite não tem como avançar sozinho.", "Marcações ou pedidos online apanham quem não quer telefonar.");
   }
@@ -197,7 +199,7 @@ function avaliar(x) {
 
   const V = { bem: 1, med: .5, mal: 0 }, conta = L.filter(l => l.c in V), tot = conta.reduce((a, l) => a + l.p, 0);
   let nota = 10 * conta.reduce((a, l) => a + l.p * V[l.c], 0) / tot; const tetos = [];
-  if (!x.seguro || x.certMau) tetos.push(4); if (!/device-width/i.test(vp)) tetos.push(5); if (no) tetos.push(6);
+  if (!x.seguro || x.certMau) tetos.push(4); if (!cabe) tetos.push(5); if (no) tetos.push(6);
   nota = Math.round(Math.min(nota, ...tetos, 10) * 10) / 10;
   const O = { mal: 0, med: 1, info: 2, bem: 3 };
   return { site: x.host.replace(/^www\./, ""), nota, titulo: P.titulo.slice(0, 80), desc: P.desc.slice(0, 160), linhas: L.sort((a, b) => O[a.c] - O[b.c] || b.p - a.p) };

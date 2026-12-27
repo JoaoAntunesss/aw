@@ -369,16 +369,7 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
    máximo 1,5 MB. Não guarda nada. */
 const dnsP = require("node:dns").promises;
 const net = require("node:net");
-function ipPrivado(ip) {
-  if (net.isIPv6(ip)) {
-    const v = ip.toLowerCase();
-    if (v.startsWith("::ffff:")) return ipPrivado(v.slice(7));
-    return v === "::1" || v === "::" || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80");
-  }
-  const [a, b] = ip.split(".").map(Number);
-  return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224;
-}
+const { raiox, limite, ipPrivado } = require("./raiox.js"); // na dúvida, conta como endereço interno
 async function urlPublico(u) {
   let x;
   try { x = new URL(u); } catch (e) { return null; }
@@ -389,6 +380,18 @@ async function urlPublico(u) {
   return x;
 }
 const ORIGENS = ["https://awdigital.pt", "https://www.awdigital.pt", "https://joaoantunesss.github.io", "http://localhost:8912", "http://localhost:8080"];
+/* Raio-X do teu site: lê a página inicial de um site público e devolve a nota e as recomendações. Não guarda nada. */
+exports.raioX = onRequest({ region: "europe-west1", maxInstances: 2, concurrency: 20, memory: "256MiB", timeoutSeconds: 45 }, async (req, res) => {
+  const o = req.get("origin") || "";
+  res.set("Access-Control-Allow-Origin", ORIGENS.includes(o) ? o : ORIGENS[0]); res.set("Vary", "Origin"); res.set("Cache-Control", "no-store");
+  if (req.method === "OPTIONS") { res.set("Access-Control-Allow-Methods", "POST"); return res.status(204).send(""); }
+  /* o endereço vem no corpo e não no link, para não ficar nos registos do servidor */
+  if (req.method !== "POST") return res.status(405).json({ erro: "metodo" });
+  const ip = String(req.get("x-forwarded-for") || req.ip || "").split(",").pop().trim();
+  if (!limite(ip)) return res.status(429).json({ erro: "limite" });
+  try { res.json(await raiox(String(req.rawBody || "").slice(0, 300))); }
+  catch (e) { console.error("raioX", e.message); res.status(500).json({ erro: "falhou" }); }
+});
 exports.lerLink = onRequest({ region: "europe-west1", maxInstances: 3, memory: "256MiB", timeoutSeconds: 15 }, async (req, res) => {
   const o = req.get("origin") || "";
   res.set("Access-Control-Allow-Origin", ORIGENS.includes(o) ? o : ORIGENS[0]);

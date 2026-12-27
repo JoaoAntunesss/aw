@@ -9,6 +9,7 @@ const net = require("node:net");
 const SITES = [
   { host: "awdigital.pt", nome: "Site da AW", marca: "sites cuidados" },
   { host: "awdigital.pt", caminho: "/academy/", nome: "AW Academy", marca: "academy_" },
+  { host: "awdigital.pt", caminho: "/raio-x/", nome: "Raio-X", marca: "raio-X do teu site" },
   { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
   { host: "engenharia.awdigital.pt", nome: "Engenharia Aberta", marca: "Engenharia Informática Aberta" },
   { host: "educacao.awdigital.pt", nome: "Educação Aberta", marca: "Educação Básica Aberta" },

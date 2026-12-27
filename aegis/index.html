@@ -49,6 +49,8 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
 .det h2{font-size:26px;letter-spacing:-.03em;line-height:1.1;font-weight:650}.det .end{color:var(--suave);overflow-wrap:anywhere;margin-top:4px;font-size:15px}.fechar{min-height:44px;margin-top:6px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--suave)}
 .graf{position:relative}.graf svg{display:block;width:100%;height:104px}.graf rect{fill:var(--luz);transform-box:fill-box;transform-origin:50% 100%;animation:cresce .7s var(--sai) both}.graf rect.f{fill:var(--mal)}@keyframes cresce{from{transform:scaleY(0)}}
 .eixo{display:flex;justify-content:space-between;color:var(--suave);font-size:12.5px;margin-top:7px}.leitura{position:absolute;top:-6px;right:0;font-size:13px;color:var(--gelo);background:var(--fundo);padding:2px 8px;border-radius:6px;opacity:0;transition:opacity .15s;pointer-events:none}.leitura.v{opacity:1}
+.gb{min-height:46px;padding:0 20px;border-radius:23px;background:#eaf2ff;color:#04101f;font-weight:650}@media(hover:hover){.gb:hover{background:#fff}}.det .gb{margin-top:12px}
+.guia{width:min(680px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));margin:auto;padding:0;border:1px solid var(--linha);border-radius:20px;background:#07101f;color:#eaf2ff;overflow:auto;overscroll-behavior:contain}.guia::backdrop{background:#02060ecc}.gc{padding:clamp(20px,4vw,38px);font-size:17px;line-height:1.5}.gcab{display:flex;justify-content:space-between;align-items:center;gap:16px}.gc h2{font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-.03em;font-weight:650;overflow-wrap:anywhere}.gc>h3{margin:24px 0 6px}.gc h3{font-size:17px;font-weight:650}.gc p{color:#c3d0e4;overflow-wrap:anywhere}.gc a{color:inherit;text-underline-offset:4px;text-decoration:underline;display:inline-flex;min-height:44px;align-items:center}.gc p a{display:inline;color:#fff}.gc ol{counter-reset:g;list-style:none;padding:0;margin:0}.gc li{counter-increment:g;display:grid;grid-template-columns:28px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--linha)}.gc li::before{content:counter(g);font-weight:650;color:#8fd0ff}.gia{margin:26px 0 14px;padding:16px 18px;border-radius:14px;background:#0f1b30}.gia p{margin-top:10px;font-size:15.5px}
 .det p.txt{font-size:19px;line-height:1.4;max-width:46ch}
 .det dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px}.det dt{color:var(--suave)}.det dd{text-align:right}.det dd.at{color:var(--ambar)}
 .baixo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:clamp(24px,4vw,72px);padding-block:clamp(48px,7vw,96px)}
@@ -84,7 +86,9 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
   <div><h2>Diário</h2><ul class="diario" id="diario"></ul></div>
 </section></div>
 <div class="f"><footer class="m"><a href="../">Voltar à AW</a><a href="../privacidade.html">Privacidade</a><button type="button" id="gestao">Gestão</button><span id="gmsg" role="status" style="align-self:center"></span></footer></div>
-<script>
+<script src="guia.js"></script>
+<script>let pronto3d=false,aberta=false; // tem de existir antes do 3D: sem WebGL, ele acaba logo
+
 (()=>{
 const $=i=>document.getElementById(i), CHAVE="AIzaSyBERdxp6p3bx_ADEOeoBgx80A-r4pZcnco";
 const URLP="https://firestore.googleapis.com/v1/projects/aw-sites-e31c3/databases/(default)/documents/vigia/publico?key="+CHAVE;
@@ -165,7 +169,7 @@ function detalheMundo(){const m=doMundo(),i=[...m.f,...m.u,...m.n].find(k=>k.id=
   if(i.t==="f"){t=`${esc(x.tipo)}. ${x.nosso?"É tecnologia que usamos ou que os nossos visitantes usam, por isso convém ter tudo atualizado.":"Não é tecnologia que usemos."}`;l=d("Em ataques desde",dia(x.dia))+d("Usada para pedir resgates",x.resgate?"Sim":"Não se sabe",x.resgate)+d("Referência",`<span class="n">${esc(x.id)}</span>`);u="https://nvd.nist.gov/vuln/detail/"+encodeURIComponent(x.id)}
   else if(i.t==="u"){t=`${x.dados.length?"Saíram "+esc(x.dados.join(", "))+".":"Saíram dados de clientes."} ${x.dados.includes("palavras-passe")?"Quem lá tem conta deve mudar a palavra-passe, e não a repetir noutros sítios.":"Quem lá tem conta deve desconfiar de mensagens em nome desta empresa."}`;l=d("Contas expostas",x.contas.toLocaleString("pt-PT"))+d("Conhecida desde",dia(x.dia))+(x.dominio?d("Site",esc(x.dominio)):"");u="https://haveibeenpwned.com/Breach/"+encodeURIComponent(x.id)}
   else{t=`${pl(x.quantas,"falha conhecida","falhas conhecidas")} nesta versão. ${x.corrige?`Resolve-se ao atualizar para a ${esc(x.corrige)} ou mais recente.`:"Ainda não há uma versão que as resolva todas."}`;l=d("Gravidade",NIV[x.nivel],x.nivel>=3)+d("Versão que usamos",esc(x.v))+d("Onde",esc(x.onde.join(", ")));u=`https://osv.dev/list?q=${encodeURIComponent(x.n)}`}
-  $("det").innerHTML=`<div class="cab"><div><h2>${esc(i.nome)}</h2></div><button class="fechar" type="button">Fechar</button></div><div class="graf"><p class="txt">${t}</p><a class="fonte" href="${u}" target="_blank" rel="noopener">Ver na fonte</a></div><dl>${l}</dl>`}
+  $("det").innerHTML=`<div class="cab"><div><h2>${esc(i.nome)}</h2></div><button class="fechar" type="button">Fechar</button></div><div class="graf"><p class="txt">${t}</p><button class="gb" type="button" data-guia>O que fazer</button></div><dl>${l}</dl>`;$("det").querySelector("[data-guia]").onclick=()=>guia(i.t,x,u)}
 function painel(){
   if(aba==="mundo"&&D){painelMundo();if(escolhido)detalheMundo();diario();fios();return}
   const foco=document.activeElement?.dataset?.id,V=velho(),Vi=vista(),S=Vi.filter(x=>x.tipo==="site"),A=Vi.filter(x=>x.tipo==="app");
@@ -289,7 +293,7 @@ async function gestao(manual){const m=$("gmsg");try{if(manual)m.textContent="A c
 $("gestao").onclick=()=>gestao(true);
 
 /* Entrada: espera pelos dados e pelo 3D e só então os painéis saem do núcleo, um a seguir ao outro */
-let pronto3d=false,aberta=false;const partes=()=>[$("esq"),$("drt")].flatMap(l=>[...l.querySelectorAll("h2,.lista>li")]).concat([...$("nums").children]);
+const partes=()=>[$("esq"),$("drt")].flatMap(l=>[...l.querySelectorAll("h2,.lista>li")]).concat([...$("nums").children]);
 document.body.classList.add("antes");
 function abre(){if(aberta||!D||!pronto3d)return;aberta=true;document.body.classList.remove("antes");fios(true);partes().forEach((e,i)=>sai(e,350+i*55))}
 setTimeout(()=>{pronto3d=true;abre()},4000);
