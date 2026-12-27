@@ -338,7 +338,7 @@ exports.avisoDominios = onSchedule({ schedule: "every day 09:00", timeZone: "Eur
 /* AW Aegis. Vigia de sites e apps (functions/vigia.js): de 10 em 10 minutos vê os sites da AW e dos clientes e avisa no Telegram só
    quando algo muda. À segunda-feira às 09:00 manda um resumo, para se saber que está viva.
    De 3 em 3 horas junta os alertas do mundo (functions/mundo.js) e avisa se algum tocar em peças ou serviços nossos. */
-const vigia = require("./vigia.js"), mundo = require("./mundo.js");
+const vigia = require("./vigia.js"), mundo = require("./mundo.js"), mes = require("./mes.js");
 const aviso = require("./aviso.js");
 async function avisarAegis(m) {
   const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN.value()}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: TG_CHAT.value(), ...m }) });
@@ -368,11 +368,20 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
   await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.id, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0), mundo: JSON.stringify(m), mundoVisto: verMundo ? agora : (estado.mundoVisto || 0) });
   await col.doc("publico").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, true), mundo: mundo.paraTodos(m) }) });
   await col.doc("gestao").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, false), mundo: { ...mundo.paraTodos(m), nossas: m.nossas || [] } }) });
+  /* relatório mensal: se isto falhar, os avisos saem na mesma */
+  const esteMes = mes.mesDe(agora);
+  try { const d = await ler("mes-" + esteMes); await col.doc("mes-" + esteMes).set({ json: JSON.stringify(mes.juntar(JSON.parse(d.json || "null"), sites, agora)) }); } catch (e) { console.error("mes", e); }
   for (const n of aviso.mensagens(novos.map(x => x.texto), agora)) await avisarAegis(n);
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", weekday: "short", hour: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
   const dia = `${p.year}-${p.month}-${p.day}`;
   if (p.weekday === "Mon" && +p.hour >= 9 && geral.dia !== dia) {
-    await col.doc("_resumo").set({ dia }); await avisarAegis(aviso.semana([...sites, ...apps]));
+    await col.doc("_resumo").set({ dia }, { merge: true }); await avisarAegis(aviso.semana([...sites, ...apps]));
+  }
+  /* no início do mês, avisa que os relatórios do mês anterior estão prontos (uma vez) */
+  if (+p.day <= 3 && +p.hour >= 9 && geral.mes !== esteMes) {
+    const passado = mes.anterior(esteMes), r = JSON.parse((await ler("mes-" + passado)).json || "null");
+    await col.doc("_resumo").set({ mes: esteMes }, { merge: true });
+    if (r) await avisarAegis(aviso.relatorios(passado, Object.values(r.sites).filter(x => x.cliente).map(x => x.nome)));
   }
 });
 

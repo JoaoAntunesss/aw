@@ -38,4 +38,7 @@ function semana(linhas) {
   t += `\n\n<blockquote expandable><b>Todos os serviços</b>\n${linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${h(s.nome)}`).join("\n")}</blockquote>`;
   return envio(t, [{ text: "Abrir o Aegis", url: PAINEL }], true);
 }
-module.exports = { mensagens, semana, duracao, ler };
+/* Dia 1: os relatórios do mês passado estão prontos. */
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const relatorios = (mes, nomes) => envio(`🟢 <b>AW Aegis</b> · Relatórios de ${MESES[+mes.slice(5) - 1]}\n\n${nomes.length ? `Já podes ver e enviar:\n${nomes.map(n => "• " + h(n)).join("\n")}` : "Ainda não há clientes para este mês."}`, [{ text: "Abrir os relatórios", url: PAINEL + "relatorio/?m=" + mes }], true);
+module.exports = { relatorios, mensagens, semana, duracao, ler };

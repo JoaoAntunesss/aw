@@ -288,7 +288,7 @@ async function gestao(manual){const m=$("gmsg");try{if(manual)m.textContent="A c
   const app=P.initializeApp({apiKey:CHAVE,authDomain:"aw-sites-e31c3.firebaseapp.com",projectId:"aw-sites-e31c3",appId:"1:235001912200:web:6c32f43eefaef83785783d"}),au=A.getAuth(app);await au.authStateReady();
   if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-aegis");return}
   const db=F.getFirestore(app);ler=async()=>JSON.parse((await F.getDoc(F.doc(db,"vigia","gestao"))).data().json);const d=await ler();
-  D=d;m.textContent="A mostrar tudo, clientes incluídos.";$("gestao").hidden=true;localStorage.setItem("aw-aegis","1");mostra()}
+  D=d;m.innerHTML='A mostrar tudo, clientes incluídos. <a href="relatorio/">Relatórios do mês</a>';$("gestao").hidden=true;localStorage.setItem("aw-aegis","1");mostra()}
   catch(e){ler=lerPublico;try{localStorage.removeItem("aw-aegis")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
 $("gestao").onclick=()=>gestao(true);
 
