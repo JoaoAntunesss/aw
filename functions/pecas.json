@@ -93,6 +93,14 @@
 {
 "n": "androidx.media3:media3-exoplayer",
 "e": "Maven",
+"v": "1.4.1",
+"o": [
+"SmartHub"
+]
+},
+{
+"n": "androidx.media3:media3-exoplayer",
+"e": "Maven",
 "v": "1.5.0",
 "o": [
 "AWplayer Android"
@@ -101,9 +109,25 @@
 {
 "n": "androidx.media3:media3-exoplayer-hls",
 "e": "Maven",
+"v": "1.4.1",
+"o": [
+"SmartHub"
+]
+},
+{
+"n": "androidx.media3:media3-exoplayer-hls",
+"e": "Maven",
 "v": "1.5.0",
 "o": [
 "AWplayer Android"
+]
+},
+{
+"n": "androidx.media3:media3-exoplayer-rtsp",
+"e": "Maven",
+"v": "1.4.1",
+"o": [
+"SmartHub"
 ]
 },
 {
@@ -217,6 +241,14 @@
 "v": "33.2.1",
 "o": [
 "AWplayer para PC"
+]
+},
+{
+"n": "electron",
+"e": "npm",
+"v": "45.8.2",
+"o": [
+"AW Runes"
 ]
 },
 {

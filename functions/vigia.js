@@ -8,12 +8,24 @@ const net = require("node:net");
 /* marca: texto que a página tem sempre. Se desaparecer, alguém trocou a página (ou ela mudou de nome). */
 const SITES = [
   { host: "awdigital.pt", nome: "Site da AW", marca: "sites cuidados" },
+  { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
+  { host: "engenharia.awdigital.pt", nome: "Engenharia Aberta", marca: "Engenharia Informática Aberta" },
+  { host: "educacao.awdigital.pt", nome: "Educação Aberta", marca: "Educação Básica Aberta" },
+  { host: "studio.awdigital.pt", nome: "Studio", marca: "Template Studio", grupo: "modelo" },
+  { host: "restaurante.awdigital.pt", nome: "Restaurante", marca: "Template Restaurant", grupo: "modelo" },
+  { host: "awdigital.pt", caminho: "/demos/momento/", nome: "Momento", marca: "Fotografia e eventos", grupo: "modelo" },
+  { host: "awdigital.pt", caminho: "/demos/ninho/", nome: "Ninho", marca: "template Ninho", grupo: "modelo" },
+  { host: "awdigital.pt", caminho: "/demos/quadro/", nome: "Quadro", marca: "template Quadro", grupo: "modelo" },
   { host: "beautystudio.pt", nome: "Site da Xana", marca: "Beauty Studio", cliente: true },
   { host: "inesdigitalstudio.pt", nome: "Site da Inês", marca: "Inês Digital Studio", cliente: true },
-  { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
-  { host: "studio.awdigital.pt", nome: "Modelo Studio", marca: "Template Studio" },
-  { host: "restaurante.awdigital.pt", nome: "Modelo Restaurante", marca: "Template Restaurant" }
-];
+  /* o servidor: não é uma página, basta que responda sem erro dele */
+  { host: "europe-west1-aw-sites-e31c3.cloudfunctions.net", caminho: "/appEstado", id: "servidor", nome: "Contas e pagamentos", grupo: "servico", api: true },
+  /* projetos do João fora da AW: só aparecem na gestão */
+  { host: "joaoantunesss.github.io", caminho: "/reelpick/", id: "reelpick", nome: "ReelPick", marca: "ReelPick", grupo: "outro" },
+  { host: "joaoantunesss.github.io", caminho: "/Radio/", id: "radio", nome: "Rádio da Secretaria", marca: "Rádio da Secretaria", grupo: "outro" },
+  { host: "joaoantunesss.github.io", caminho: "/kaizen-sec/", id: "kaizen", nome: "Quadro Kaizen", marca: "Kaizen", grupo: "outro" }
+].map(s => ({ grupo: s.cliente ? "cliente" : "site", ...s, id: s.id || (s.host + (s.caminho || "")).replace(/\/$/, "") }));
+const escondido = (s) => !!s.cliente || s.grupo === "outro";
 /* Apps Android: o ficheiro tem de existir e continuar assinado com a mesma chave. Uma versão nova nossa mantém a chave;
    um ficheiro trocado por outra pessoa não consegue. "nova" é a chave que substitui a antiga: a passagem para ela é
    aceite, mas depois de lá estar já não se volta atrás. */
@@ -23,7 +35,13 @@ const APPS = [
   { id: "cockpit", nome: "Cockpit", url: GH + "Cockpit/releases/latest/download/cockpit.apk" },
   { id: "onyx", nome: "Onyx", url: GH + "ledgerly/releases/latest/download/Onyx.apk", nova: "22fa95ec1e8d21169f2ccf595ae901346d01ddb935d5fd60d2b2e8568e19a819" },
   { id: "comando-tv", nome: "Comando TV", url: GH + "TV-Remote-designUNIQUE/releases/latest/download/ComandoTV.apk", nova: "3a83ec70408e8bf0b527e12fa03b8450dc5ed4fb756f744fd1811c1dc3e5e7df" },
-  { id: "awplayer-android", nome: "AWplayer Android", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer.apk", nova: "f9268d08a37ec2b9f9019927e241fcff0e9a7b4f114f59ff677fe07430366ba1" }
+  { id: "awplayer-android", nome: "AWplayer Android", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer.apk", nova: "f9268d08a37ec2b9f9019927e241fcff0e9a7b4f114f59ff677fe07430366ba1" },
+  { id: "smarthub", nome: "SmartHub", url: GH + "Smart-Home-Android-Panel/releases/latest/download/SmartHub.apk" },
+  { id: "tv-inicio", nome: "Início da TV", url: GH + "TV-Debloat-designUNIQUE/releases/latest/download/tvhome.apk", grupo: "outro" },
+  /* programas do Windows: não têm a assinatura do Android. Se o endereço tiver versão, o ficheiro dessa versão nunca pode mudar. */
+  { id: "aw-runes", nome: "AW Runes", url: GH + "rota/releases/latest/download/AW-Runes-Instalar.exe", pc: true },
+  { id: "awplayer-pc", nome: "AWplayer para PC", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer-instalador.exe", pc: true },
+  { id: "tv-debloat", nome: "TV Debloat", url: GH + "TV-Debloat-designUNIQUE/releases/latest/download/TVDebloat.exe", pc: true, grupo: "outro" }
 ];
 const FRASES = ["hacked by", "pwned by", "defaced by", "site apreendido", "pirateado por", "gothic panda"];
 const DIAS_CERT = 10, DIAS_DOMINIO = 30, FALHAS_PARA_AVISAR = 2, HIST = 144; // 144 = 24 horas de 10 em 10 minutos
@@ -114,7 +132,39 @@ async function lerApk(url) {
   if (pe.toString("latin1", 8) !== "APK Sig Block 42" || n > 4e6) return { existe: true, tamanho: total, chave: null };
   return { existe: true, tamanho: total, chave: certificadoDoBloco((await pedaco(final, cd - n, cd - 1)).buf) };
 }
+/* Instalador do Windows: versão (do endereço da release), tamanho e marca do ficheiro. */
+async function lerExe(url) {
+  const o = { headers: { "User-Agent": "AW-Aegis/1.0" }, signal: AbortSignal.timeout(20000) };
+  const v = await fetch(url, { ...o, redirect: "manual" }); await v.arrayBuffer().catch(() => {});
+  if (v.status === 404) return { existe: false };
+  const versao = ((v.headers.get("location") || "").match(/\/releases\/download\/(v?\d[^/]*)\//) || [])[1] || null;
+  const r = await fetch(url, { ...o, headers: { ...o.headers, Range: "bytes=0-1" } });
+  if (r.status === 404) return { existe: false };
+  if (r.status !== 206) throw new Error("estado " + r.status);
+  const mz = Buffer.from(await r.arrayBuffer()).toString("latin1") === "MZ", tamanho = +(r.headers.get("content-range") || "").split("/")[1];
+  return { existe: true, tamanho, versao, programa: mz, marca: `${tamanho}|${r.headers.get("etag") || ""}` };
+}
+async function verificarPc(app, antes = {}, f = {}) {
+  const { ler = lerExe, agora = Date.now() } = f, avisos = [], depois = { ...antes, visto: agora };
+  let r; try { r = await ler(app.url); } catch (e) { depois.duvidas = (antes.duvidas || 0) + 1; return { avisos, depois }; }
+  depois.duvidas = 0;
+  let problema = null;
+  if (!r.existe) problema = "sumiu";
+  else if (!r.programa || (r.versao && r.versao === antes.versao && antes.marca && r.marca !== antes.marca)) problema = "mudou";
+  else Object.assign(depois, { versao: r.versao, marca: r.marca });
+  depois.falhas = problema ? (antes.falhas || 0) + 1 : 0;
+  if (r.existe) depois.tamanho = r.tamanho;
+  if (problema && problema !== antes.avisado && (problema === "mudou" || depois.falhas >= FALHAS_PARA_AVISAR)) {
+    avisos.push(problema === "sumiu" ? `🔴 ${app.nome}: a transferência da app deixou de funcionar.`
+      : `🚨 ${app.nome}: o instalador mudou sem haver uma versão nova.\nNão o instales. Se não foste tu, apaga essa versão no GitHub e muda a palavra-passe.`);
+    depois.avisado = problema;
+  }
+  if (!problema && antes.avisado) { avisos.push(`🟢 ${app.nome}: a app voltou ao normal.`); depois.avisado = null; }
+  depois.problema = problema;
+  return { avisos, depois };
+}
 async function verificarApp(app, antes = {}, f = {}) {
+  if (app.pc) return verificarPc(app, antes, f);
   const { ler = lerApk, agora = Date.now() } = f, avisos = [], depois = { ...antes, visto: agora };
   let r; try { r = await ler(app.url); } catch (e) { depois.duvidas = (antes.duvidas || 0) + 1; return { avisos, depois }; }
   depois.duvidas = 0;
@@ -137,13 +187,13 @@ async function verificarApp(app, antes = {}, f = {}) {
 /* O que a central de segurança (awdigital.pt/aegis) mostra. publico = só os serviços da AW, sem clientes nem recomendações. */
 function painel(sites, apps, eventos, agora, publico) {
   const media = (h) => { const v = (h || []).filter(x => x >= 0); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-  const S = sites.filter(({ s }) => !publico || !s.cliente).map(({ s, d }) => ({
-    id: s.host, nome: s.nome, tipo: "site", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, desde: d.desde || null,
+  const S = sites.filter(({ s }) => !publico || !escondido(s)).map(({ s, d }) => ({
+    id: s.id || s.host, nome: s.nome, tipo: "site", grupo: s.grupo || (s.cliente ? "cliente" : "site"), fim: s.grupo === "servico" || s.grupo === "outro" ? null : s.host + (s.caminho || "").replace(/\/$/, ""), ok: !d.problema, problema: d.problema || null, visto: d.visto || null, desde: d.desde || null,
     ms: (d.hist || []).filter(x => x >= 0).slice(-1)[0] ?? null, media: media(d.hist), hist: d.hist || [],
     ativo: (d.hist || []).length ? Math.round(1000 * d.hist.filter(x => x >= 0).length / d.hist.length) / 10 : null, medidas: (d.hist || []).length,
     cert: d.cert ?? null, ...(publico ? {} : { dominio: d.dominio ?? null, dmarc: d.dmarc ?? null, fora: d.scripts || [], cliente: !!s.cliente })
   }));
-  const A = apps.map(({ s, d }) => ({ id: s.id, nome: s.nome, tipo: "app", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, tamanho: d.tamanho ?? null, assinada: !!d.chave && !d.problema, ...(publico ? {} : { chave: d.chave || null }) }));
+  const A = apps.filter(({ s }) => !publico || !escondido(s)).map(({ s, d }) => ({ id: s.id, nome: s.nome, tipo: "app", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, tamanho: d.tamanho ?? null, assinada: !!d.chave && !d.problema, ...(s.pc ? { pc: true, versao: d.versao || null } : {}), ...(s.grupo ? { grupo: s.grupo } : {}), ...(publico ? {} : { chave: d.chave || null }) }));
   const ids = new Set([...S, ...A].map(x => x.id).concat(publico ? [] : ["pecas", "mundo"]));
   return { agora, itens: [...S, ...A], eventos: (eventos || []).filter(e => ids.has(e.id)).slice(-(publico ? 8 : 25)) };
 }
@@ -160,7 +210,7 @@ function analisarPagina(site, pagina, antes = {}) {
 
 const TEXTOS = {
   dominio: (s) => `🔴 ${s.nome}: o domínio ${s.host} não existe.\nPode ter expirado ou sido retirado. Entra já no registo do domínio e confirma se está pago.`,
-  baixo: (s, d) => `🔴 ${s.nome}: ${s.host} não abre (${d}).\nJá tentei em duas verificações seguidas.`,
+  baixo: (s, d) => `🔴 ${s.nome}: ${s.api ? "o servidor" : s.host + (s.caminho || "")} não ${s.api ? "responde" : "abre"} (${d}).\nJá tentei em duas verificações seguidas.`,
   trocada: (s, d) => `🚨 ${s.nome}: a página de ${s.host} parece ter sido trocada.\n${d}\nSe não foste tu: muda a palavra-passe do GitHub/Firebase, termina as outras sessões e repõe a última versão boa.`,
   voltou: (s) => `🟢 ${s.nome}: ${s.host} voltou ao normal.`,
   certificado: (s, n) => `🟠 ${s.nome}: o certificado de ${s.host} ${n < 0 ? "já expirou" : `acaba em ${n} dia(s)`}. Sem ele, o navegador mostra "Inseguro".`,
@@ -175,13 +225,13 @@ async function verificar(site, antes = {}, f = {}) {
   let problema = null, detalhe = "", pagina = null;
   const t0 = Date.now();
   try {
-    pagina = await ab(`https://${site.host}/`);
-    if (pagina.estado >= 400) { problema = "baixo"; detalhe = `erro ${pagina.estado}`; }
+    pagina = await ab(`https://${site.host}${site.caminho || "/"}`);
+    if (pagina.estado >= (site.api ? 500 : 400)) { problema = "baixo"; detalhe = `erro ${pagina.estado}`; }
   } catch (e) {
     problema = (await existe(site.host)) === "nao" ? "dominio" : "baixo";
     detalhe = e.name === "TimeoutError" ? "demorou demasiado" : "sem resposta";
   }
-  if (!problema) {
+  if (!problema && !site.api) {
     const a = analisarPagina(site, pagina, antes);
     if (a.problema) { problema = a.problema; detalhe = a.detalhe; }
     else { if (a.novosScripts.length) avisos.push(TEXTOS.script(site, a.novosScripts)); depois.scripts = a.scripts; }
@@ -195,8 +245,8 @@ async function verificar(site, antes = {}, f = {}) {
   depois.problema = problema;
   depois.hist = [...(antes.hist || []), problema === "baixo" || problema === "dominio" ? -1 : Date.now() - t0].slice(-HIST);
 
-  /* Uma vez por dia: certificado e validade do domínio. */
-  if (agora - (antes.diario || 0) > 23 * 36e5) {
+  /* Uma vez por dia: certificado e validade do domínio (as páginas dentro de outro site já vão com ele). */
+  if (!site.caminho && agora - (antes.diario || 0) > 23 * 36e5) {
     depois.diario = agora;
     if (problema !== "dominio" && problema !== "baixo") {
       const n = await cert(site.host);
@@ -214,16 +264,16 @@ async function verificar(site, antes = {}, f = {}) {
 function resumo(linhas) {
   const maus = linhas.filter(l => l.d.problema);
   return `${maus.length ? "🔴" : "🟢"} Resumo da semana: ${linhas.length - maus.length} de ${linhas.length} serviços bem.\n` +
-    linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${s.host || s.nome}${d.problema ? " com problema" : ""}${d.dominio != null ? `, domínio renova em ${d.dominio} dias` : ""}`).join("\n");
+    linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${s.nome}${d.problema ? " com problema" : ""}${d.dominio != null ? `, domínio renova em ${d.dominio} dias` : ""}`).join("\n");
 }
 
 /* node functions/vigia.js : mostra o estado de todos agora, sem guardar nem avisar ninguém. */
 if (require.main === module) (async () => {
   for (const s of SITES) {
     const { avisos, depois: d } = await verificar(s, { falhas: 1 });
-    console.log(`${d.problema || "bem"} | ${s.host} | certificado ${d.cert ?? "-"} dias | domínio ${d.dominio ?? "-"} dias | código de fora: ${(d.scripts || []).join(", ") || "nenhum"}`);
+    console.log(`${d.problema || "bem"} | ${s.id} | certificado ${d.cert ?? "-"} dias | domínio ${d.dominio ?? "-"} dias | código de fora: ${(d.scripts || []).join(", ") || "nenhum"}`);
     avisos.forEach(a => console.log("   AVISO: " + a.replace(/\n/g, " / ")));
   }
-  for (const a of APPS) { try { const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
+  for (const a of APPS) { try { if (a.pc) { console.log(a.nome, JSON.stringify(await lerExe(a.url))); continue; } const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
 })();
-module.exports = { SITES, APPS, verificar, verificarApp, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, resumo, whoisPt, diasCertificado };
+module.exports = { SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, resumo, whoisPt, diasCertificado };

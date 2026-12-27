@@ -57,3 +57,20 @@ test("troca de chave: aceita a passagem para a nova e recusa a volta à antiga",
   a.equal((await verificarApp(app, r.depois, le("a"))).depois.problema, "assinatura");
   a.equal((await verificarApp(app, { chave: "a" }, le("z"))).depois.problema, "assinatura");
 });
+
+test("instalador do PC: versão nova é normal, o mesmo número com outro ficheiro avisa", async () => {
+  const app = { id: "p", nome: "P", url: "", pc: true }, le = (versao, marca, programa = true) => ({ ler: async () => ({ existe: true, tamanho: 1, versao, marca, programa }) });
+  let r = await verificarApp(app, {}, le("v1", "a")); a.equal(r.avisos.length, 0);
+  a.match((await verificarApp(app, r.depois, le("v1", "b"))).avisos[0], /sem haver uma versão nova/);
+  r = await verificarApp(app, r.depois, le("v2", "b")); a.equal(r.avisos.length, 0); a.equal(r.depois.versao, "v2");
+  a.equal((await verificarApp(app, r.depois, le("v2", "b", false))).depois.problema, "mudou");
+});
+test("servidor: 400 é resposta, 503 é falha; páginas de dentro não repetem o domínio", async () => {
+  const api = { id: "s", host: "x", caminho: "/y", nome: "S", api: true }, da = (estado) => f({ abrir: async () => ({ estado, html: "" }), whois: async () => { throw new Error("não devia"); } });
+  a.equal((await verificar(api, {}, da(400))).depois.problema, null); a.equal((await verificar(api, {}, da(503))).depois.problema, "baixo");
+});
+test("projetos fora da AW só na gestão, sem repetir identificadores", () => {
+  const { SITES, APPS } = require("./vigia.js"), S = SITES.map(s => ({ s, d: {} })), A = APPS.map(s => ({ s, d: {} })), pub = painel(S, A, [], 1, true), ges = painel(S, A, [], 1, false);
+  a.equal(/github|joao|kaizen|reelpick|rádio|debloat/i.test(JSON.stringify(pub)), false); a.equal(ges.itens.length, SITES.length + APPS.length);
+  a.equal(new Set(ges.itens.map(i => i.id)).size, ges.itens.length);
+});
