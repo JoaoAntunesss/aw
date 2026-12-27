@@ -122,6 +122,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // App da AW: cada telemóvel que aceitou avisos, ligado à conta de quem o registou. Ninguém os lê; só as funções enviam.
+    match /dispositivos/{token} {
+      allow create, update: if meu() && request.resource.data.keys().hasOnly(['uid','em']) && request.resource.data.em == request.time && token.size() < 400;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
     // Contador de downloads pelo site: qualquer um lê; cada clique no botão incrementa 1 (sem conta)
     match /downloads/{app} {
       allow read: if true;

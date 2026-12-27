@@ -16,16 +16,23 @@ async function avisar(texto) {
   if (!r.ok) console.error("Telegram falhou", r.status, await r.text());
 }
 const cortar = (s, n) => String(s || "").slice(0, n);
+/* avisos na app da AW: à equipa ou à pessoa (functions/push.js) */
+const { enviar, daEquipa } = require("./push.js");
+const fbAdmin = () => admin; // iniciado mais abaixo
+const avisarEquipa = async (o) => { const f = fbAdmin(); return enviar(f, await daEquipa(f), { onde: "projeto#gestao", ...o }); };
+const avisarPessoa = (uid, o) => enviar(fbAdmin(), [uid], { onde: "projeto#conta", ...o });
 const ehApp = (p) => p?.template === "app"; // app à medida: preço por orçamento, sem proposta do cliente
 const opts = { secrets: [TG_TOKEN, TG_CHAT], region: "europe-west1" };
 
 exports.novoPedido = onDocumentCreated({ ...opts, document: "pedidos/{id}" }, async (ev) => {
   const p = ev.data?.data() || {}, r = p.respostas || {};
   await avisar(`AW: novo orçamento\n${cortar(r.negocio, 60)} (${cortar(p.template, 20)})\n${cortar(p.nome, 40)} · ${cortar(p.telefone || p.email, 40)}\n${ehApp(p) ? `App à medida, por orçamento\n${cortar(r.appFaz, 300)}` : `Proposta: ${r.budgetMontagem ?? "?"} € + ${r.budgetMensal ?? "?"} €/mês`}\nhttps://awdigital.pt/#gestao`);
+  await avisarEquipa({ titulo: "Novo pedido", texto: `${cortar(p.nome, 40)}, ${cortar(r.negocio, 60)}`, grupo: "p" + ev.params.id });
 });
 exports.novoSuporte = onDocumentCreated({ ...opts, document: "suporte/{id}" }, async (ev) => {
   const p = ev.data?.data() || {};
   await avisar(`AW: novo pedido de suporte\n${cortar(p.site, 60)}: ${cortar(p.tipo, 60)}\n${cortar(p.nome, 40)} · ${cortar(p.telefone || p.email, 40)}\n${cortar(p.descricao, 200)}\nhttps://awdigital.pt/#gestao`);
+  await avisarEquipa({ titulo: "Pedido de ajuda", texto: `${cortar(p.nome, 40)}: ${cortar(p.descricao, 200)}`, grupo: "s" + ev.params.id });
 });
 
 
@@ -51,6 +58,7 @@ exports.respostaSuporte = onDocumentUpdated({ ...mailOpts, document: "suporte/{i
   const ola = `Olá ${cortar(d.nome, 40) || ""}`.trim() + ",";
   const linhas = [ola, respostaNova ? `Respondi ao teu pedido de suporte (${cortar(d.site, 60)}: ${cortar(d.tipo, 60)}).` : `O teu pedido de suporte (${cortar(d.site, 60)}: ${cortar(d.tipo, 60)}) ficou resolvido.`];
   if (respostaNova) linhas.push(`A minha resposta:\n${cortar(d.resposta, 1500)}`);
+  await avisarPessoa(d.uid, { titulo: "Respondemos ao teu pedido de ajuda", texto: cortar(d.site, 60) || "Abre para veres a resposta.", grupo: "s" + ev.params.id });
   await enviarEmail(d.email, "AW: respondi ao teu pedido de suporte", linhas, "Ver na minha conta");
 });
 
@@ -61,17 +69,22 @@ exports.novaMensagem = onDocumentCreated({ secrets: [TG_TOKEN, TG_CHAT, MAIL_USE
   const anexos = (m.anexos || []).map((a) => a.nome).join(", ");
   if (m.de === "cliente") {
     await avisar(`AW: mensagem de ${cortar(p.nome, 40)} (${cortar(r.negocio, 60)})\n${cortar(m.texto, 600)}${anexos ? `\nAnexos: ${cortar(anexos, 200)}` : ""}\nhttps://awdigital.pt/#gestao`);
+    await avisarEquipa({ titulo: `Mensagem de ${cortar(p.nome, 40)}`, texto: cortar(m.texto, 300) || "Enviou um ficheiro.", grupo: "m" + ev.params.id });
   } else if (m.de === "aw") {
     const ola = `Olá ${cortar(p.nome, 40) || ""}`.trim() + ",";
     const linhas = [ola, `Tens uma mensagem nova da AW sobre ${ehApp(p) ? "a tua app" : "o teu site"}${r.negocio ? ` (${cortar(r.negocio, 60)})` : ""}:`, cortar(m.texto, 1500)];
     if (anexos) linhas.push(`Documentos em anexo na tua área de cliente: ${cortar(anexos, 300)}`);
+    await avisarPessoa(p.uid, { titulo: "Mensagem da AW", texto: cortar(m.texto, 300) || "Enviámos-te um ficheiro.", grupo: "m" + ev.params.id });
     await enviarEmail(p.email, "AW: tens uma mensagem nova", linhas, "Ver na minha conta");
   }
 });
 
 exports.respostaOrcamento = onDocumentUpdated({ ...mailOpts, document: "pedidos/{id}" }, async (ev) => {
   const a = ev.data?.before?.data() || {}, d = ev.data?.after?.data() || {};
+  const FASE = { "a-fazer": "Já estamos a trabalhar nele.", revisao: "Está pronto para o veres.", publicado: "Está no ar!" };
+  if (d.estado === "aceite" && d.fase !== a.fase && FASE[d.fase]) await avisarPessoa(d.uid, { titulo: ehApp(d) ? "A tua app" : "O teu site", texto: d.fase === "publicado" && ehApp(d) ? "Está pronta!" : FASE[d.fase], grupo: "f" + ev.params.id });
   if (d.estado === a.estado) return;
+  if (a.estado !== "orcamento-enviado" && ["orcamento-enviado", "aceite", "recusado"].includes(d.estado)) await avisarPessoa(d.uid, { titulo: d.estado === "orcamento-enviado" ? "Tens uma proposta para ver" : "Respondemos ao teu pedido", texto: cortar((d.respostas || {}).negocio, 60) || "Abre para veres os detalhes.", grupo: "f" + ev.params.id });
   const r = d.respostas || {}, o = d.orcamento || {}, ola = `Olá ${cortar(d.nome, 40) || ""}`.trim() + ",", nome = cortar(r.negocio, 60);
   if (d.estado === "orcamento-enviado") {
     const l = [ola, ehApp(d) ? `Li o teu pedido para ${nome} e enviei-te um orçamento.` : `Analisei a tua proposta para ${nome} e enviei-te uma contraproposta.`, `${ehApp(d) ? "Valor da app" : "Montagem"}: ${o.valor ?? "a definir"} €${o.mensal != null ? `\nManutenção: ${o.mensal} € por mês` : ""}${o.prazo ? `\nPrazo: ${cortar(o.prazo, 80)}` : ""}`];
