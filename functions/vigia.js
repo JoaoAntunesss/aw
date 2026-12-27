@@ -8,8 +8,8 @@ const net = require("node:net");
 /* marca: texto que a página tem sempre. Se desaparecer, alguém trocou a página (ou ela mudou de nome). */
 const SITES = [
   { host: "awdigital.pt", nome: "Site da AW", marca: "sites cuidados" },
-  { host: "beautystudio.pt", nome: "Xana", marca: "Beauty Studio", cliente: true },
-  { host: "inesdigitalstudio.pt", nome: "Inês", marca: "Inês Digital Studio", cliente: true },
+  { host: "beautystudio.pt", nome: "Site da Xana", marca: "Beauty Studio", cliente: true },
+  { host: "inesdigitalstudio.pt", nome: "Site da Inês", marca: "Inês Digital Studio", cliente: true },
   { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
   { host: "studio.awdigital.pt", nome: "Modelo Studio", marca: "Template Studio" },
   { host: "restaurante.awdigital.pt", nome: "Modelo Restaurante", marca: "Template Restaurant" }
