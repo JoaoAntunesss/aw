@@ -37,5 +37,7 @@ async function explicar(mundo, feitos = {}, { ia = gemini, quantos = 4, agora = 
   const vivos = new Set(L.map(l => l[1])); for (const k in feitos) if (!vivos.has(k) && agora - feitos[k].t > 60 * 864e5) { delete feitos[k]; mudou = true; }
   return { feitos, mudou };
 }
-const juntar = (m, feitos = {}) => { const f = (p) => ({ des, ...x }) => { const e = feitos[p + x.id]; return e && e.o ? { ...x, ia: e.o } : x; }; return { ...m, falhas: (m.falhas || []).map(f("f:")), fugas: (m.fugas || []).map(f("u:")) }; };
+/* tira as frases que só dizem que a fonte não fala do assunto (para que serve, como podem ser usados) */
+const enxuto = (v) => { const f = v.split(/(?<=[.!?])\s+/), r = f.filter(s => !/n[ãa]o (explica|diz|indica|refere|esclarece)\b.*(para que serve|como .*(usad|usar))/i.test(s)); return (r.length ? r : f).join(" "); };
+const juntar = (m, feitos = {}) => { const f = (p) => ({ des, ...x }) => { const e = feitos[p + x.id]; return e && e.o ? { ...x, ia: Object.fromEntries(Object.entries(e.o).map(([k, v]) => [k, enxuto(v)])) } : x; }; return { ...m, falhas: (m.falhas || []).map(f("f:")), fugas: (m.fugas || []).map(f("u:")) }; };
 module.exports = { explicar, juntar, limpar, simples, gemini };
