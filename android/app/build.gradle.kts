@@ -5,7 +5,7 @@ val chaves = Properties().apply { val f = rootProject.file("local.properties"); 
 android {
     namespace = "pt.awdigital.app"
     compileSdk = 35
-    defaultConfig { applicationId = "pt.awdigital.app"; minSdk = 24; targetSdk = 35; versionCode = 2; versionName = "1.0.1"
+    defaultConfig { applicationId = "pt.awdigital.app"; minSdk = 24; targetSdk = 35; versionCode = 3; versionName = "1.0.2"
         buildConfigField("String", "FCM_APP", "\"${chaves.getProperty("FCM_APP", "")}\""); buildConfigField("String", "FCM_KEY", "\"${chaves.getProperty("FCM_KEY", "")}\"")
         buildConfigField("String", "INICIO", "\"${chaves.getProperty("INICIO", "https://awdigital.pt/app/")}\"") }
     buildFeatures { buildConfig = true }
