@@ -213,8 +213,8 @@ function analisarPagina(site, pagina, antes = {}) {
 const onde = (s) => s.host + (s.caminho || "").replace(/\/$/, "");
 const TEXTOS = {
   dominio: (s) => `🔴 ${s.nome}: domínio em falta.\nO endereço ${s.host} deixou de existir, por isso o site não abre. Pode ter expirado ou sido retirado.\n• Entrar na conta onde o domínio foi registado e ver se está pago\n• Se estiver pago, falar com o apoio de quem o registou`,
-  baixo: (s, d) => s.api ? `🔴 ${s.nome}: o servidor não responde.\nMotivo: ${d}. As contas e os pagamentos podem estar parados. Falhou duas vezes seguidas.\n• Ver as funções na consola do Firebase\n• Confirmar se há uma avaria geral em status.firebase.google.com`
-    : `🔴 ${s.nome}: o site não abre.\n${onde(s)} falhou duas vezes seguidas. Motivo: ${d}.\n• Abrir o site no telemóvel, com os dados móveis, para confirmar\n• Ver se a última alteração publicada correu bem\nhttps://${s.host}${s.caminho || "/"}`,
+  baixo: (s, d) => s.api ? `🔴 ${s.nome}: o servidor não responde.\nMotivo: ${d}. As contas e os pagamentos podem estar parados. Falhou três vezes seguidas, em dois minutos.\n• Ver as funções na consola do Firebase\n• Confirmar se há uma avaria geral em status.firebase.google.com`
+    : `🔴 ${s.nome}: o site não abre.\n${onde(s)} falhou três vezes seguidas, em dois minutos. Motivo: ${d}.\n• Abrir o site no telemóvel, com os dados móveis, para confirmar\n• Ver se a última alteração publicada correu bem\nhttps://${s.host}${s.caminho || "/"}`,
   trocada: (s, d) => `🚨 ${s.nome}: a página parece ter sido trocada.\n${onde(s)}: ${d}\n• Se foste tu a mudar a página, ignora\n• Se não, muda a palavra-passe do GitHub e do Firebase e termina as outras sessões\n• Repor a última versão boa do site\nhttps://${s.host}${s.caminho || "/"}`,
   voltou: (s, ms) => `🟢 ${s.nome}: voltou ao normal.${ms ? `\nEsteve com problemas durante ${duracao(ms)}.` : ""}`,
   certificado: (s, n) => `🟠 ${s.nome}: o certificado ${n < 0 ? "já expirou" : `acaba em ${n} ${n === 1 ? "dia" : "dias"}`}.\nSem ele, o navegador mostra "Não seguro" em ${s.host}.\n• Ver as definições de HTTPS onde o site está alojado`,
@@ -268,6 +268,15 @@ async function verificar(site, antes = {}, f = {}) {
   return { avisos, depois };
 }
 
+/* À primeira falha não espera pela volta seguinte: volta a tentar duas vezes, com 50 segundos de intervalo. Se falhar sempre, avisa já.
+   Parte sempre do estado anterior, para a volta contar como uma só verificação no gráfico. */
+const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
+async function insistir(f, s, antes = {}, pausa = () => espera(5e4)) {
+  let r = await f(s, antes);
+  for (let k = 0; k < 2 && r.depois.problema && r.depois.falhas === 1 + k && !r.depois.avisado; k++) { await pausa(); r = await f(s, { ...antes, falhas: k ? 1 : 0 }); if (!k && r.depois.problema && !r.depois.avisado) r.depois.falhas = 2; }
+  return r;
+}
+
 /* node functions/vigia.js : mostra o estado de todos agora, sem guardar nem avisar ninguém. */
 if (require.main === module) (async () => {
   for (const s of SITES) {
@@ -277,4 +286,4 @@ if (require.main === module) (async () => {
   }
   for (const a of APPS) { try { if (a.pc) { console.log(a.nome, JSON.stringify(await lerExe(a.url))); continue; } const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
 })();
-module.exports = { SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };
+module.exports = { insistir, escondido, SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };

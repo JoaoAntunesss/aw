@@ -55,12 +55,15 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
 .det dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px}.det dt{color:var(--suave)}.det dd{text-align:right}.det dd.at{color:var(--ambar)}
 .baixo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:clamp(24px,4vw,72px);padding-block:clamp(48px,7vw,96px)}
 .baixo h2{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-weight:650;margin-bottom:22px;text-wrap:balance}
+.tr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:14px clamp(24px,4vw,72px);padding-block:clamp(40px,5vw,72px)}.tr h2{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-weight:650}.trp{grid-column:1;color:var(--suave);max-width:40ch}.tr dl{grid-area:1/2/span 2;display:grid;grid-template-columns:repeat(3,1fr);align-content:start}.tr dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-inline:clamp(12px,2vw,32px)}.tr dl div+div{border-left:1px solid var(--linha)}.tr dl div:first-child{padding-left:0}.tr dd{font-size:clamp(26px,3vw,46px);line-height:1;letter-spacing:-.045em;font-weight:600}.tr dt{color:var(--suave);margin-top:10px}.tru{grid-column:2;list-style:none;margin-top:14px}.tru:empty{display:none}.tru li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:12px 0;border-top:1px solid var(--linha)}.tru span{color:var(--suave)}
 .faz{list-style:none;display:grid;gap:18px;max-width:62ch}.faz b{display:block;font-weight:600}.faz span{color:var(--suave)}
 .diario{list-style:none;display:grid;gap:16px}.diario time{display:block;font-size:13px;color:var(--suave)}.vazio{color:var(--suave);max-width:44ch}
 .f{border-top:1px solid var(--linha)}footer{padding-block:26px 40px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--suave);font-size:15px}footer a,footer button{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .antes .lado,.antes .base{visibility:hidden}
 @media(max-width:1020px){main{grid-template:auto/minmax(0,1fr) minmax(0,1fr);gap:26px 36px}.centro,.base{grid-column:1/-1}.centro{order:-2}.base{order:-1;border-bottom:1px solid var(--linha)}.lado{align-self:start}.nucleo{max-width:min(100%,56dvh)}.palco{min-height:0}.det{grid-template-columns:1fr 1fr}.membros{grid-column:1/-1}.det .graf,.det p.txt{grid-column:1/-1;grid-row:2}}
 @media(max-width:820px){header{flex-wrap:wrap;gap:0 16px;padding-top:6px}.abas{order:3;width:100%;margin:4px 0 6px}.abas button{flex:1;padding:0 8px}}
+@media(max-width:820px){.tr{grid-template-columns:minmax(0,1fr)}.tr>*{grid-area:auto!important}.tr dl{margin-top:14px}}
+@media(max-width:480px){.tr dl{grid-template-columns:minmax(0,1fr)}.tr dl div{flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0!important;border-top:1px solid var(--linha)}.tr dl div+div{border-left:0}.tr dt{margin:0}.tr dd{font-size:26px;white-space:nowrap}.tru li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}.nucleo{max-width:min(100%,48dvh)}.nums{grid-template-columns:1fr 1fr;align-items:stretch}.nums>div{justify-content:flex-end}.nums div{padding:16px 0}.nums div:nth-child(even){padding-left:18px}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--linha)}.det{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.det .graf,.det p.txt{grid-row:auto}.det .cab{display:flex;justify-content:space-between;gap:16px;align-items:start}.fechar{margin:-8px 0 0}.baixo{grid-template-columns:minmax(0,1fr);gap:48px}.logo span{display:none}}
 @media(prefers-reduced-motion:reduce){#fios .p{display:none}*{transition:none!important;animation:none!important}}
 </style></head><body data-e="espera">
@@ -74,14 +77,16 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
   <div class="base"><dl class="nums" id="nums" hidden></dl><section class="det" id="det" aria-live="polite" hidden></section></div>
 </main>
 </div>
+<div class="f" id="tr" hidden><section class="m tr"><h2>Tempo de resposta</h2><p class="trp" id="trp"></p><dl id="trn"></dl><ul class="tru" id="tru"></ul></section></div>
 <div class="f"><section class="m baixo">
   <div><h2>O que o Aegis confirma</h2><ul class="faz">
-    <li><b>O site abre</b><span>Se falhar duas vezes seguidas, recebemos logo um aviso.</span></li>
+    <li><b>O site abre</b><span>Se não abrir, volta a tentar duas vezes em dois minutos. Se continuar sem abrir, recebemos logo o aviso.</span></li>
     <li><b>A página é a nossa</b><span>Se alguém trocar o conteúdo por outra mensagem, ou juntar código de um sítio desconhecido, o Aegis dá por isso.</span></li>
     <li><b>A ligação é segura</b><span>Confirma o certificado, que é o que faz aparecer o cadeado no navegador.</span></li>
     <li><b>O domínio está registado</b><span>Avisa 30 dias antes de acabar, para nenhum endereço se perder.</span></li>
     <li><b>As apps mantêm a mesma assinatura</b><span>Cada app leva uma assinatura. Se o ficheiro for trocado por outro com uma assinatura diferente, o Aegis avisa.</span></li>
     <li><b>O que acontece lá fora</b><span>Compara as peças dos nossos sites e apps com as falhas conhecidas no mundo, para as corrigirmos a tempo.</span></li>
+    <li><b>O próprio Aegis</b><span>Outro programa confirma todas as manhãs que o Aegis está a trabalhar, e avisa se tiver parado.</span></li>
   </ul></div>
   <div><h2>Diário</h2><ul class="diario" id="diario"></ul></div>
 </section></div>
@@ -156,6 +161,15 @@ const valor=x=>x.membros?(x.ok?x.membros.length+" bem":pl(x.membros.filter(k=>!k
 const mini=x=>{const h=(x.hist||[]).slice(-20);if(!h.length)return"";const M=Math.max(300,...h);return`<svg viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">${h.map((v,i)=>{const a=v<0?20:Math.max(2,20*Math.sqrt(v/M));return`<rect class="${v<0?"f":""}" x="${(20-h.length+i)*3}" y="${20-a}" width="1.6" height="${a}"/>`}).join("")}</svg>`};
 const dia=d=>new Date(d+"T12:00:00Z").toLocaleDateString("pt-PT",{day:"numeric",month:"short"}).replace(".","").replace(" de "," ");
 const gente=n=>n>=1e6?[+(n/1e6).toFixed(n>=1e7?0:1),n>=1.95e6?"milhões":"milhão"]:n>=1e3?[Math.round(n/1e3),"mil"]:[n,""];
+const prob=v=>v<.01?"menos de 1%":v>.99?"mais de 99%":Math.round(v*100)+"%";
+const dura=ms=>{const m=Math.max(1,Math.round(ms/6e4)),H=Math.floor(m/60),d=Math.floor(H/24);return d?pl(d,"dia","dias")+(H%24?" e "+H%24+" h":""):H?H+" h"+(m%60?" "+m%60+" min":""):m+" min"};
+/* quanto demorámos a dar por cada problema e a resolvê-lo, contado sempre pelo pior */
+function respostas(){const r=D&&D.tempos;$("tr").hidden=!r;if(!r)return;const desde=new Date(Math.max(r.ini,D.agora-90*DIA)).toLocaleDateString("pt-PT",{timeZone:"Europe/Lisbon",day:"numeric",month:"long"}),N=[];
+  N.push([r.dar!=null?dura(r.dar):"cerca de 12 min",r.dar!=null?"Até darmos por isso, em média":"Até darmos por um site em baixo, no pior caso"]);
+  N.push([r.resolver!=null?dura(r.resolver):"Sem casos","Do aviso até ficar resolvido, em média"]);N.push([r.n+r.abertos,"Problemas desde "+desde+(r.abertos?", "+pl(r.abertos,"por resolver","por resolver"):"")]);
+  $("trp").textContent="Contamos pelo pior: desde a última vez que o serviço estava bem, e não desde que o aviso saiu."+(r.corrigir!=null?" Peças com falhas corrigidas em "+dura(r.corrigir)+", em média.":"");
+  $("trn").innerHTML=N.map(x=>`<div><dt>${esc(x[1])}</dt><dd>${esc(x[0])}</dd></div>`).join("");
+  $("tru").innerHTML=r.ult.map(x=>`<li><b>${esc(x.nome)}</b><span>${x.dar!=null?"visto em "+dura(x.dar)+", ":""}resolvido em ${dura(x.resolver)}</span></li>`).join("")}
 const NIV=["","Baixa","Média","Alta","Crítica"];
 /* tudo o que se pode abrir na aba do mundo, com a mesma forma */
 function doMundo(){const w=D&&D.mundo;if(!w)return{f:[],u:[],n:[]};
@@ -166,9 +180,9 @@ function painelMundo(){const g=(t,l)=>l.length?`<div class="p"><h2>${t}</h2><ul 
   const w=D.mundo||{},N=[];if(w.fugas30!=null)N.push(["nv",w.fugas30,"","Fugas de dados em 30 dias"]);if(w.contas!=null){const q=gente(w.contas);N.push(["ct",q[0],q[1],"Contas expostas em 30 dias"])}if(w.pecas!=null)N.push(["pc",w.pecas,"","Peças nossas comparadas"]);
   N.push(["to",(w.falhas||[]).concat(w.fugas||[]).filter(x=>x.nosso||x.portugal).length,"","Alertas para termos em conta"]);poeNumeros(N)}
 function detalheMundo(){const m=doMundo(),i=[...m.f,...m.u,...m.n].find(k=>k.id===escolhido);if(!i)return;const x=i.x,d=(k,v,a)=>`<dt>${k}</dt><dd class="${a?"at":""}">${v}</dd>`;let t,l,u="";
-  if(i.t==="f"){t=`${esc(x.tipo)}. ${x.nosso?"É tecnologia que usamos ou que os nossos visitantes usam, por isso convém ter tudo atualizado.":"Não é tecnologia que usemos."}`;l=d("Em ataques desde",dia(x.dia))+d("Usada para pedir resgates",x.resgate?"Sim":"Não se sabe",x.resgate)+d("Referência",`<span class="n">${esc(x.id)}</span>`);u="https://nvd.nist.gov/vuln/detail/"+encodeURIComponent(x.id)}
+  if(i.t==="f"){t=`${esc(x.tipo)}. ${x.nosso?"É tecnologia que usamos ou que os nossos visitantes usam, por isso convém ter tudo atualizado.":"Não é tecnologia que usemos."}`;l=d("Em ataques desde",dia(x.dia))+(x.epss!=null?d("Probabilidade de ataques nos próximos 30 dias",prob(x.epss),x.epss>=.1):"")+d("Usada para pedir resgates",x.resgate?"Sim":"Não se sabe",x.resgate)+d("Referência",`<span class="n">${esc(x.id)}</span>`);u="https://nvd.nist.gov/vuln/detail/"+encodeURIComponent(x.id)}
   else if(i.t==="u"){t=`${x.dados.length?"Saíram "+esc(x.dados.join(", "))+".":"Saíram dados de clientes."} ${x.dados.includes("palavras-passe")?"Quem lá tem conta deve mudar a palavra-passe, e não a repetir noutros sítios.":"Quem lá tem conta deve desconfiar de mensagens em nome desta empresa."}`;l=d("Contas expostas",x.contas.toLocaleString("pt-PT"))+d("Conhecida desde",dia(x.dia))+(x.dominio?d("Site",esc(x.dominio)):"");u="https://haveibeenpwned.com/Breach/"+encodeURIComponent(x.id)}
-  else{t=`${pl(x.quantas,"falha conhecida","falhas conhecidas")} nesta versão. ${x.corrige?`Resolve-se ao atualizar para a ${esc(x.corrige)} ou mais recente.`:"Ainda não há uma versão que as resolva todas."}`;l=d("Gravidade",NIV[x.nivel],x.nivel>=3)+d("Versão que usamos",esc(x.v))+d("Onde",esc(x.onde.join(", ")));u=`https://osv.dev/list?q=${encodeURIComponent(x.n)}`}
+  else{t=`${pl(x.quantas,"falha conhecida","falhas conhecidas")} nesta versão. ${x.corrige?`Resolve-se ao atualizar para a ${esc(x.corrige)} ou mais recente.`:"Ainda não há uma versão que as resolva todas."}`;l=d("Gravidade",NIV[x.nivel],x.nivel>=3)+(x.epss!=null?d("Probabilidade de ataques nos próximos 30 dias",prob(x.epss),x.epss>=.1):"")+d("Versão que usamos",esc(x.v))+d("Onde",esc(x.onde.join(", ")));u=`https://osv.dev/list?q=${encodeURIComponent(x.n)}`}
   $("det").innerHTML=`<div class="cab"><div><h2>${esc(i.nome)}</h2></div><button class="fechar" type="button">Fechar</button></div><div class="graf"><p class="txt">${t}</p><button class="gb" type="button" data-guia>O que fazer</button></div><dl>${l}</dl>`;$("det").querySelector("[data-guia]").onclick=()=>guia(i.t,x,u)}
 function painel(){
   if(aba==="mundo"&&D){painelMundo();if(escolhido)detalheMundo();diario();fios();return}
@@ -298,7 +312,7 @@ document.body.classList.add("antes");
 function abre(){if(aberta||!D||!pronto3d)return;aberta=true;document.body.classList.remove("antes");fios(true);partes().forEach((e,i)=>sai(e,350+i*55))}
 setTimeout(()=>{pronto3d=true;abre()},4000);
 let ultima=0;
-function mostra(){cabeca();painel();acorda();
+function mostra(){cabeca();painel();respostas();acorda();
   /* uma verificação nova: o núcleo manda um impulso a cada serviço */
   if(D&&aberta&&ultima&&D.agora!==ultima&&cena)document.querySelectorAll(".ponto").forEach((p,i)=>{const b=p.getBoundingClientRect();if(b.top>0&&b.bottom<innerHeight)cena.lanca(b.left+4,b.top+4,{quantos:26,dura:.9,atraso:i*.05})});
   if(D)ultima=D.agora;abre()}

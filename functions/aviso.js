@@ -38,7 +38,14 @@ function semana(linhas) {
   t += `\n\n<blockquote expandable><b>Todos os serviços</b>\n${linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${h(s.nome)}`).join("\n")}</blockquote>`;
   return envio(t, [{ text: "Abrir o Aegis", url: PAINEL }], true);
 }
+/* Todas as manhãs, enviado por outro programa: diz que o Aegis está a trabalhar, ou que parou. g = o documento da gestão. */
+function vida(g, agora = Date.now()) {
+  const b = [{ text: "Abrir o Aegis", url: PAINEL }];
+  if (!g || !g.agora || agora - g.agora > 35 * 6e4) return envio(`🔴 <b>AW Aegis</b> · Urgente\n\n<b>O Aegis parou</b>\n${g && g.agora ? `A última verificação foi há ${duracao(agora - g.agora)}.` : "Não há nenhuma verificação guardada."} Até voltar, ninguém está a vigiar os sites.\n\n<b>O que fazer</b>\n1. Ver a função vigiaSites na consola do Firebase\n2. Confirmar se há uma avaria geral em status.firebase.google.com`, b, false);
+  const m = g.itens.filter(x => !x.ok);
+  return envio(`${m.length ? "🟠" : "🟢"} <b>AW Aegis</b> · Sinal de vida\n\n${m.length ? `${g.itens.length - m.length} de ${g.itens.length} serviços bem. Por resolver:\n${m.map(x => `• ${h(x.nome)}: ${PROB[x.problema] || "com problema"}`).join("\n")}` : `Os ${g.itens.length} serviços estão bem.`}\n\n<i>Última verificação às ${hora(g.agora)}</i>`, b, true);
+}
 /* Dia 1: os relatórios do mês passado estão prontos. */
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const relatorios = (mes, nomes) => envio(`🟢 <b>AW Aegis</b> · Relatórios de ${MESES[+mes.slice(5) - 1]}\n\n${nomes.length ? `Já podes ver e enviar:\n${nomes.map(n => "• " + h(n)).join("\n")}` : "Ainda não há clientes para este mês."}`, [{ text: "Abrir os relatórios", url: PAINEL + "relatorio/?m=" + mes }], true);
-module.exports = { relatorios, mensagens, semana, duracao, ler };
+module.exports = { vida, relatorios, mensagens, semana, duracao, ler };

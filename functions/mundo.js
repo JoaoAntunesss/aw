@@ -51,7 +51,7 @@ function juntar(p, vulns) {
     const f = (d.affected || []).filter(a => a.package && a.package.name === p.n).flatMap(a => (a.ranges || []).flatMap(r => r.events.map(e => e.fixed).filter(Boolean))).filter(v => /^\d+(\.\d+)*$/.test(v) && maior(v, p.v) > 0).sort(maior)[0];
     if (!f) semCorrecao = true; else if (!corrige || maior(f, corrige) > 0) corrige = f;
   }
-  return { n: p.n, v: p.v, onde: p.o, quantas: vulns.length, nivel, corrige: semCorrecao ? null : corrige };
+  return { n: p.n, v: p.v, onde: p.o, quantas: vulns.length, nivel, corrige: semCorrecao ? null : corrige, cves: [...new Set(vulns.flatMap(d => [d.id, ...(d.aliases || [])]).filter(c => /^CVE-\d+-\d+$/.test(c)))] };
 }
 const buscar = async (u, o = {}) => { const r = await fetch(u, { signal: AbortSignal.timeout(25000), headers: { "User-Agent": "AW-Aegis/1.0" }, ...o }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
 async function verFalhas(pecas = todasAsPecas()) {
@@ -63,18 +63,29 @@ async function verFalhas(pecas = todasAsPecas()) {
   }
   return { total: pecas.length, falhas: saida.filter(x => x.quantas).sort((a, b) => b.nivel - a.nivel || b.quantas - a.quantas) };
 }
+/* EPSS (FIRST): probabilidade, de 0 a 1, de cada falha ser usada em ataques nos próximos 30 dias. Se não responder, fica a que havia. */
+async function epss(d, antes = {}, pedir = buscar) {
+  const ids = [...new Set([...d.falhas.map(x => x.id), ...d.nossas.flatMap(x => x.cves || [])])].filter(c => /^CVE-\d+-\d+$/.test(c)), p = {};
+  try { for (let i = 0; i < ids.length; i += 60) for (const x of (await pedir("https://api.first.org/data/v1/epss?cve=" + ids.slice(i, i + 60).join(","))).data || []) if (+x.epss >= 0) p[x.cve] = +x.epss; } catch (e) { console.warn("epss", e.message); }
+  const velho = Object.fromEntries([...(antes.falhas || []).map(x => [x.id, x.epss]), ...(antes.nossas || []).map(x => [x.n + x.v, x.epss])]);
+  for (const x of d.falhas) { const v = p[x.id] ?? velho[x.id]; if (v != null) x.epss = v; }
+  for (const x of d.nossas) { const l = (x.cves || []).map(c => p[c]).filter(v => v != null), v = l.length ? Math.max(...l) : velho[x.n + x.v]; if (v != null) x.epss = v; }
+  d.nossas = d.nossas.slice().sort((a, b) => b.nivel - a.nivel || (b.epss || 0) - (a.epss || 0));
+  return d;
+}
 /* antes = o guardado da última vez. Cada fonte falha sozinha: se uma não responder, fica o que havia. */
 async function verMundo(antes = {}, agora = Date.now()) {
   const [k, h, o] = await Promise.allSettled([buscar(KEV).then(lerKev), buscar(HIBP).then(lerHibp), verFalhas()]);
   const kev = k.status === "fulfilled" ? k.value : null, hibp = h.status === "fulfilled" ? h.value : null, osv = o.status === "fulfilled" ? o.value : null;
   [k, h, o].forEach(x => x.status === "rejected" && console.warn("mundo", String(x.reason)));
   const semana = new Date(agora - 7 * 864e5).toISOString().slice(0, 10), mes = new Date(agora - 30 * 864e5).toISOString().slice(0, 10);
-  const d = { v: 2,
+  const d = { v: 3,
     visto: kev || hibp ? agora : antes.visto || null,
     falhas: kev ? escolhe(kev, 6, agora) : antes.falhas || [], fugas: hibp ? escolhe(hibp, 6, agora) : antes.fugas || [],
     novas: kev ? kev.filter(x => x.dia >= semana).length : antes.novas ?? null, contas: hibp ? hibp.filter(x => x.dia >= mes).reduce((a, b) => a + b.contas, 0) : antes.contas ?? null,
     fugas30: hibp ? hibp.filter(x => x.dia >= mes).length : antes.fugas30 ?? null, pecas: osv ? osv.total : antes.pecas ?? null, vistoPecas: osv ? agora : antes.vistoPecas || null, nossas: osv ? osv.falhas : antes.nossas || []
   };
+  await epss(d, antes);
   /* Avisos: só o que é novo e nos toca. Na primeira vez, um resumo em vez de uma chuva de mensagens. */
   const avisos = [], sabidos = new Set(antes.sabidos || []), chaves = [], primeira = !antes.sabidos;
   if (osv) { const graves = osv.falhas.filter(x => x.nivel >= 3), novo = graves.filter(x => !sabidos.has(`o:${x.n}@${x.v}:${x.nivel}`)); graves.forEach(x => chaves.push(`o:${x.n}@${x.v}:${x.nivel}`));
@@ -90,5 +101,5 @@ async function verMundo(antes = {}, agora = Date.now()) {
 }
 /* O que qualquer pessoa pode ver: as notícias. As nossas falhas nunca saem daqui. */
 const paraTodos = (d) => ({ visto: d.visto, falhas: d.falhas, fugas: d.fugas, novas: d.novas, contas: d.contas, fugas30: d.fugas30, pecas: d.pecas, vistoPecas: d.vistoPecas });
-module.exports = { verMundo, lerKev, lerHibp, juntar, paraTodos, maior, escolhe };
+module.exports = { epss, verMundo, lerKev, lerHibp, juntar, paraTodos, maior, escolhe };
 if (require.main === module) verMundo().then(({ d, avisos }) => { console.log(JSON.stringify(paraTodos(d), null, 1)); console.log(JSON.stringify(d.nossas)); avisos.forEach(a => console.log("AVISO", a.texto)); });
