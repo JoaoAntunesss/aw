@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><style name="AW" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@drawable/abertura</item><item name="android:windowSplashScreenBackground">#050A16</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/centro</item><item name="android:colorPrimary">#5B7BFF</item><item name="android:colorAccent">#8FB0FF</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@color/fundo</item></style></resources>

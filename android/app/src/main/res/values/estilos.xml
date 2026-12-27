@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="fundo">#050A16</color>
+<style name="AW" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@drawable/abertura</item><item name="android:colorPrimary">#5B7BFF</item><item name="android:colorAccent">#8FB0FF</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@color/fundo</item></style></resources>
