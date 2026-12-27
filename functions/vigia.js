@@ -33,6 +33,7 @@ const escondido = (s) => !!s.cliente || s.grupo === "outro";
    aceite, mas depois de lá estar já não se volta atrás. */
 const GH = "https://github.com/JoaoAntunesss/";
 const APPS = [
+  { id: "aw", nome: "AW para Android", url: "https://awdigital.pt/app/AW.apk", nova: "7b17c8c78e5add616fb627e1a0941654204a83e4dae9b4bddb07659db0efbd1a" },
   { id: "freezer", nome: "Freezer", url: GH + "Freezer/releases/latest/download/freezer.apk" },
   { id: "cockpit", nome: "Cockpit", url: GH + "Cockpit/releases/latest/download/cockpit.apk" },
   { id: "onyx", nome: "Onyx", url: GH + "ledgerly/releases/latest/download/Onyx.apk", nova: "22fa95ec1e8d21169f2ccf595ae901346d01ddb935d5fd60d2b2e8568e19a819" },
