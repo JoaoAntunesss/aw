@@ -348,7 +348,7 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
       return { s, d: depois };
     } catch (e) { console.error("vigia", id(s), e); return { s, d: antes }; }
   }));
-  const sites = await correr(vigia.SITES, s => s.host, vigia.verificar);
+  const sites = await correr(vigia.SITES, s => s.id, vigia.verificar);
   /* As apps mudam pouco: uma vez por hora chega. */
   const verApps = agora - (estado.apps || 0) > 55 * 6e4;
   const apps = await correr(vigia.APPS, s => s.id, verApps ? vigia.verificarApp : async (s, d) => ({ avisos: [], depois: d }));
@@ -356,7 +356,7 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
   if (verMundo) try { const r = await mundo.verMundo(m, agora); m = r.d; novos.push(...r.avisos.map(a => ({ ...a, t: agora }))); } catch (e) { console.error("mundo", e); verMundo = false; }
   const eventos = [...JSON.parse(estado.eventos || "[]"), ...novos].slice(-60);
   /* Guarda primeiro e avisa depois: se o Telegram falhar, não repete o mesmo aviso de 10 em 10 minutos. */
-  await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.host, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0), mundo: JSON.stringify(m), mundoVisto: verMundo ? agora : (estado.mundoVisto || 0) });
+  await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.id, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0), mundo: JSON.stringify(m), mundoVisto: verMundo ? agora : (estado.mundoVisto || 0) });
   await col.doc("publico").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, true), mundo: mundo.paraTodos(m) }) });
   await col.doc("gestao").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, false), mundo: { ...mundo.paraTodos(m), nossas: m.nossas || [] } }) });
   for (const n of novos) await avisarAegis(n.texto);
