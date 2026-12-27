@@ -266,7 +266,7 @@ EXTRA.push(['Porta','Número onde um serviço escuta. O 443 é o dos sites cifra
 
 /* ---- o caminho a seguir ---- */
 const CAMINHO=[
-['Mês 1','As bases','Os vinte e seis capítulos do treino base e as dez operações, ao ritmo de meia hora por dia. No fim, faz a auditoria ao teu próprio site.'],
+['Mês 1','As bases','Os vinte e seis capítulos do treino base e as dez operações, ao ritmo de meia hora por dia. Quando algo de redes ou de código te travar, vai à sala desse tema e volta. No fim, faz a auditoria ao teu próprio site.'],
 ['Mês 2','As mãos no teclado','Monta o laboratório da sala W1 e repete lá os comandos. Faz as salas de hacker ético e a missão da livraria.'],
 ['Mês 3','Alvos de treino','Instala o Juice Shop no teu computador e resolve os desafios de uma estrela. Junta uma sala por semana no TryHackMe.'],
 ['Meses 4 a 6','Programar um pouco','Faz as doze salas de Python, com os programas a correr no teu computador, e muda cada um até fazer outra coisa. Segue em paralelo com o hacking a fundo, o hardware e a especialização.'],
