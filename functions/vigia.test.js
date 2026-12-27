@@ -49,3 +49,11 @@ test("o painel público não mostra clientes nem recomendações", () => {
   const pub = painel([{ s, d: { hist: [10, -1], dmarc: false } }, { s: c, d: {} }], [], [{ id: "cliente.pt", t: 1, texto: "x" }], 1, true);
   a.equal(pub.itens.length, 1); a.equal(pub.eventos.length, 0); a.equal("dmarc" in pub.itens[0], false); a.equal(pub.itens[0].ativo, 50);
 });
+
+test("troca de chave: aceita a passagem para a nova e recusa a volta à antiga", async () => {
+  const app = { id: "x", nome: "X", url: "", nova: "n" }, le = (chave) => ({ ler: async () => ({ existe: true, tamanho: 1, chave }) });
+  const r = await verificarApp(app, { chave: "a" }, le("n"));
+  a.equal(r.avisos.length, 0); a.equal(r.depois.chave, "n");
+  a.equal((await verificarApp(app, r.depois, le("a"))).depois.problema, "assinatura");
+  a.equal((await verificarApp(app, { chave: "a" }, le("z"))).depois.problema, "assinatura");
+});

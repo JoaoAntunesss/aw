@@ -15,14 +15,15 @@ const SITES = [
   { host: "restaurante.awdigital.pt", nome: "Modelo Restaurante", marca: "Template Restaurant" }
 ];
 /* Apps Android: o ficheiro tem de existir e continuar assinado com a mesma chave. Uma versão nova nossa mantém a chave;
-   um ficheiro trocado por outra pessoa não consegue. */
+   um ficheiro trocado por outra pessoa não consegue. "nova" é a chave que substitui a antiga: a passagem para ela é
+   aceite, mas depois de lá estar já não se volta atrás. */
 const GH = "https://github.com/JoaoAntunesss/";
 const APPS = [
   { id: "freezer", nome: "Freezer", url: GH + "Freezer/releases/latest/download/freezer.apk" },
   { id: "cockpit", nome: "Cockpit", url: GH + "Cockpit/releases/latest/download/cockpit.apk" },
-  { id: "onyx", nome: "Onyx", url: GH + "ledgerly/releases/latest/download/Onyx.apk" },
-  { id: "comando-tv", nome: "Comando TV", url: GH + "TV-Remote-designUNIQUE/releases/latest/download/ComandoTV.apk" },
-  { id: "awplayer-android", nome: "AWplayer Android", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer.apk" }
+  { id: "onyx", nome: "Onyx", url: GH + "ledgerly/releases/latest/download/Onyx.apk", nova: "22fa95ec1e8d21169f2ccf595ae901346d01ddb935d5fd60d2b2e8568e19a819" },
+  { id: "comando-tv", nome: "Comando TV", url: GH + "TV-Remote-designUNIQUE/releases/latest/download/ComandoTV.apk", nova: "3a83ec70408e8bf0b527e12fa03b8450dc5ed4fb756f744fd1811c1dc3e5e7df" },
+  { id: "awplayer-android", nome: "AWplayer Android", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer.apk", nova: "f9268d08a37ec2b9f9019927e241fcff0e9a7b4f114f59ff677fe07430366ba1" }
 ];
 const FRASES = ["hacked by", "pwned by", "defaced by", "site apreendido", "pirateado por", "gothic panda"];
 const DIAS_CERT = 10, DIAS_DOMINIO = 30, FALHAS_PARA_AVISAR = 2, HIST = 144; // 144 = 24 horas de 10 em 10 minutos
@@ -119,7 +120,7 @@ async function verificarApp(app, antes = {}, f = {}) {
   depois.duvidas = 0;
   let problema = null;
   if (!r.existe) problema = "sumiu";
-  else if (!r.chave || (antes.chave && r.chave !== antes.chave)) problema = "assinatura";
+  else if (!r.chave || (r.chave !== app.nova && antes.chave && r.chave !== antes.chave)) problema = "assinatura";
   else depois.chave = r.chave;
   depois.falhas = problema ? (antes.falhas || 0) + 1 : 0;
   if (r.existe) depois.tamanho = r.tamanho;
