@@ -1,0 +1,142 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "turnos": {
+      "criadores": { "$uid": { ".read": "auth != null && auth.uid === $uid" } },
+      "contas": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$eq": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.val() === true && $eq.length < 40" }
+        }
+      },
+      "eq": {
+        "$eq": {
+          ".read": "auth != null && data.child('admins').child(auth.uid).exists()",
+          ".write": "auth != null && ((!data.exists() && root.child('turnos/criadores').child(auth.uid).val() === true && newData.child('admins').child(auth.uid).val() === true) || (data.child('admins').child(auth.uid).exists() && !newData.exists()))",
+          ".validate": "newData.hasChildren(['info', 'admins', 'membros', 'pessoas'])",
+          "info": {
+            ".read": "auth != null && data.parent().child('membros').child(auth.uid).exists()",
+            ".write": "auth != null && data.parent().child('admins').child(auth.uid).exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['nome', 'conta', 'm', 't'])",
+            "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+            "conta": { ".validate": "newData.val() === 'uteis' || newData.val() === 'todos'" },
+            "m": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
+            "t": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
+            "$x": { ".validate": false }
+          },
+          "admins": {
+            ".read": "auth != null && data.parent().child('membros').child(auth.uid).exists()",
+            "$uid": {
+              ".write": "auth != null && ((data.parent().child(auth.uid).exists() && ((newData.val() === true && newData.parent().parent().child('membros').child($uid).exists()) || (!newData.exists() && newData.parent().exists()))) || ($uid === auth.uid && !data.exists() && newData.val() === true && !data.parent().parent().child('membros').child(auth.uid).exists() && newData.parent().parent().child('membros').child(auth.uid).child('conv').isString() && data.parent().parent().child('convites').child(newData.parent().parent().child('membros').child(auth.uid).child('conv').val()).child('adm').val() === true))",
+              ".validate": "newData.val() === true"
+            }
+          },
+          "membros": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && ((!newData.exists() && (auth.uid === $uid || data.parent().parent().child('admins').child(auth.uid).exists()) && !newData.parent().parent().child('admins').child($uid).exists()) || (auth.uid === $uid && !data.exists() && newData.child('conv').isString() && newData.child('conv').val().length > 15 && data.parent().parent().child('convites').child(newData.child('conv').val()).child('pid').val() === newData.child('pid').val() && data.parent().parent().child('convites').child(newData.child('conv').val()).child('ate').val() > now && !newData.parent().parent().child('convites').child(newData.child('conv').val()).exists() && newData.parent().parent().child('pessoas').child(newData.child('pid').val()).child('u').val() === auth.uid))",
+              ".validate": "newData.hasChild('pid')",
+              "pid": { ".validate": "newData.isString() && newData.parent().parent().parent().child('pessoas').child(newData.val()).exists()" },
+              "conv": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "$x": { ".validate": false }
+            }
+          },
+          "pessoas": {
+            ".read": "auth != null && data.parent().child('membros').child(auth.uid).exists()",
+            "$pid": {
+              ".write": "auth != null && data.parent().parent().child('admins').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['n', 'h', 'fd']) && $pid.length < 40",
+              "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+              "f": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "h": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 80" },
+              "fd": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 366" },
+              "x": { ".validate": "newData.isBoolean()" },
+              "o": { ".validate": "newData.isNumber()" },
+              "u": {
+                ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && !data.parent().parent().parent().child('membros').child(auth.uid).exists() && newData.parent().parent().parent().child('membros').child(auth.uid).child('pid').val() === $pid) || (data.val() === auth.uid && !newData.exists() && !newData.parent().parent().parent().child('membros').child(auth.uid).exists()))",
+                ".validate": "newData.isString() && newData.val().length <= 128"
+              },
+              "$x": { ".validate": false }
+            }
+          },
+          "convites": {
+            "$cod": {
+              ".read": "auth != null",
+              ".write": "auth != null && (data.parent().parent().child('admins').child(auth.uid).exists() || (data.exists() && !newData.exists() && !data.parent().parent().child('membros').child(auth.uid).exists() && newData.parent().parent().child('membros').child(auth.uid).child('conv').val() === $cod))",
+              ".validate": "$cod.length > 15 && $cod.length <= 60 && newData.hasChildren(['pid', 'adm', 'ate', 'eq', 'n'])",
+              "pid": { ".validate": "newData.isString() && newData.parent().parent().parent().child('pessoas').child(newData.val()).exists()" },
+              "adm": { ".validate": "newData.isBoolean()" },
+              "ate": { ".validate": "newData.isNumber() && newData.val() > now && newData.val() < now + 1296000000" },
+              "eq": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "n": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "$x": { ".validate": false }
+            }
+          },
+          "rasc": {
+            ".write": false,
+            "$s": {
+              ".write": "auth != null && data.parent().parent().child('admins').child(auth.uid).exists()",
+              ".validate": "$s.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
+              "$pid": { "$d": {
+                ".validate": "$d.matches(/^d[0-6]$/) && newData.hasChildren(['i', 'f', 'p'])",
+                "i": { ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)" },
+                "f": { ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)" },
+                "p": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 600" },
+                "$x": { ".validate": false }
+              } }
+            }
+          },
+          "pub": {
+            ".read": "auth != null && data.parent().child('membros').child(auth.uid).exists()",
+            "$s": {
+              ".write": "auth != null && data.parent().parent().child('admins').child(auth.uid).exists()",
+              ".validate": "$s.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && newData.hasChild('em')",
+              "em": { ".validate": "newData.isNumber()" },
+              "t": { "$pid": { "$d": {
+                ".validate": "$d.matches(/^d[0-6]$/) && newData.hasChildren(['i', 'f', 'p'])",
+                "i": { ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)" },
+                "f": { ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)" },
+                "p": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 600" },
+                "$x": { ".validate": false }
+              } } },
+              "$x": { ".validate": false }
+            }
+          },
+          "ferias": {
+            ".read": "auth != null && data.parent().child('membros').child(auth.uid).exists()",
+            "$id": {
+              ".write": "auth != null && data.parent().parent().child('admins').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['pid', 'd', 'ate']) && newData.child('d').val() <= newData.child('ate').val()",
+              "pid": { ".validate": "newData.isString() && newData.val().length < 40" },
+              "d": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)" },
+              "ate": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)" },
+              "$x": { ".validate": false }
+            }
+          },
+          "ped": {
+            ".indexOn": ["pid", "com"],
+            ".read": "auth != null && data.parent().child('membros').child(auth.uid).exists() && (query.orderByChild === 'pid' || query.orderByChild === 'com') && query.equalTo === data.parent().child('membros').child(auth.uid).child('pid').val()",
+            "$id": {
+              ".write": "auth != null && (data.parent().parent().child('admins').child(auth.uid).exists() || (!data.exists() && data.parent().parent().child('membros').child(auth.uid).exists() && newData.child('pid').val() === data.parent().parent().child('membros').child(auth.uid).child('pid').val() && ((newData.child('tp').val() === 'ferias' && newData.child('est').val() === 'admin') || (newData.child('tp').val() === 'troca' && newData.child('est').val() === 'colega'))))",
+              ".validate": "newData.hasChildren(['tp', 'pid', 'd', 'est', 'em']) && ((newData.child('tp').val() === 'ferias' && newData.hasChild('ate')) || (newData.child('tp').val() === 'troca' && newData.hasChild('com') && newData.child('com').val() !== newData.child('pid').val()))",
+              "tp": { ".validate": "newData.val() === 'ferias' || newData.val() === 'troca'" },
+              "pid": { ".validate": "newData.isString() && newData.val().length < 40" },
+              "com": { ".validate": "newData.isString() && newData.parent().parent().parent().child('pessoas').child(newData.val()).exists()" },
+              "d": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)" },
+              "ate": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && newData.val() >= newData.parent().child('d').val()" },
+              "nota": { ".validate": "newData.isString() && newData.val().length <= 200" },
+              "em": { ".validate": "newData.isNumber()" },
+              "est": {
+                ".write": "auth != null && newData.exists() && ((data.parent().child('pid').val() === data.parent().parent().parent().child('membros').child(auth.uid).child('pid').val() && (data.val() === 'colega' || data.val() === 'admin') && newData.val() === 'anulado') || (data.parent().child('com').val() === data.parent().parent().parent().child('membros').child(auth.uid).child('pid').val() && data.val() === 'colega' && (newData.val() === 'admin' || newData.val() === 'nao')))",
+                ".validate": "newData.isString() && newData.val().matches(/^(colega|admin|sim|nao|anulado)$/)"
+              },
+              "$x": { ".validate": false }
+            }
+          },
+          "$x": { ".validate": false }
+        }
+      }
+    }
+  }
+}
