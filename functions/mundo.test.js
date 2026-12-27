@@ -14,3 +14,5 @@ test("KEV e HIBP", () => {
 });
 test("as nossas não caem da lista", () => { const l = [..."abcdefgh"].map((c, i) => ({ id: c, dia: `2026-12-${20 - i}`, nosso: c === "h" })); a.ok(escolhe(l, 4, Date.parse("2026-12-21")).some(x => x.id === "h")); });
 test("o público não vê as nossas falhas", () => { const p = paraTodos({ falhas: [], fugas: [], nossas: [{ n: "x" }], sabidos: ["o:x"] }); a.equal("nossas" in p, false); a.equal("sabidos" in p, false); });
+require("node:test")("correção do fabricante: só a dele, e só https", () => { const a = require("node:assert/strict"), { lerKev } = require("./mundo.js"), v = n => lerKev({ vulnerabilities: [{ cveID: "CVE-1", vendorProject: "X", product: "Y", dateAdded: "2026-12-01", cwes: ["CWE-470"], notes: n }] })[0];
+  a.equal(v("https://support.apple.com/en-us/150281 ; BOD: https://www.cisa.gov/x ; https://nvd.nist.gov/vuln/detail/CVE-1").corr, "https://support.apple.com/en-us/150281"); a.equal(v("https://nvd.nist.gov/vuln/detail/CVE-1").corr, undefined); a.equal(v("javascript:alert(1) http://x.pt").corr, undefined); a.equal(v("").tipo, "Deixa correr código de fora"); });

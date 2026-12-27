@@ -10,7 +10,7 @@ const HIBP = "https://haveibeenpwned.com/api/v3/breaches";
 const TECNO = /\b(android|chromium|chrome|webkit|firebase|github|node\.?js|npm|windows|electron|capacitor|nodemailer|stripe|telegram)\b/i;
 const SERVICOS = ["dominios.pt", "ovh.com", "github.com", "google.com", "firebase.com", "stripe.com", "telegram.org", "instagram.com", "tiktok.com", "facebook.com", "npmjs.com", "jsdelivr.com", "emailjs.com", "improvmx.com", "elevenlabs.io", "canva.com", "adobe.com"];
 
-const TIPOS = [[["CWE-78", "CWE-77"], "Deixa correr comandos no servidor"], [["CWE-94", "CWE-95", "CWE-502", "CWE-1321"], "Deixa correr código de fora"], [["CWE-89"], "Dá acesso à base de dados"],
+const TIPOS = [[["CWE-78", "CWE-77"], "Deixa correr comandos no servidor"], [["CWE-94", "CWE-95", "CWE-502", "CWE-1321", "CWE-470", "CWE-98", "CWE-829", "CWE-1336"], "Deixa correr código de fora"], [["CWE-89"], "Dá acesso à base de dados"],
   [["CWE-79"], "Mete código estranho nas páginas"], [["CWE-22", "CWE-23", "CWE-36", "CWE-73"], "Deixa ler ficheiros que deviam estar fechados"], [["CWE-434"], "Deixa enviar ficheiros maliciosos"],
   [["CWE-287", "CWE-288", "CWE-306", "CWE-290", "CWE-303", "CWE-305"], "Deixa entrar sem palavra-passe"], [["CWE-798", "CWE-1392", "CWE-259"], "Tem uma palavra-passe de fábrica"],
   [["CWE-269", "CWE-264", "CWE-862", "CWE-863", "CWE-284", "CWE-266", "CWE-639"], "Dá permissões a quem não as devia ter"], [["CWE-416", "CWE-787", "CWE-125", "CWE-119", "CWE-120", "CWE-121", "CWE-122", "CWE-190", "CWE-843", "CWE-362"], "Estraga a memória e pode abrir caminho a código de fora"],
@@ -22,9 +22,11 @@ const PESO = ["palavras-passe", "cartões", "contas bancárias", "documentos de 
 function dadosDe(l = []) { const t = l.map(x => DADOS[x]).filter(Boolean); t.sort((a, b) => (PESO.indexOf(a) + 1 || 99) - (PESO.indexOf(b) + 1 || 99)); return t.slice(0, 4); }
 
 const doDominio = (d, l) => l.some(s => d === s || d.endsWith("." + s));
+/* A página do fabricante com a correção vem nas notas da CISA, antes dos links gerais. */
+function correcao(n) { const u = (String(n || "").match(/https:\/\/[^\s;"'<>]+/g) || []).find(x => !/(^https:\/\/)([^/]*\.)?(cisa\.gov|nist\.gov|cve\.org)\//i.test(x)); return u && u.length < 400 ? { corr: u } : {}; }
 function lerKev(j) {
   return j.vulnerabilities.slice().sort((a, b) => b.dateAdded.localeCompare(a.dateAdded)).map(v => ({
-    id: v.cveID, nome: `${v.vendorProject} ${v.product}`.replace(/^(\S+) \1\b/, "$1").slice(0, 70), tipo: tipoDe(v.cwes), dia: v.dateAdded, resgate: v.knownRansomwareCampaignUse === "Known", nosso: TECNO.test(`${v.vendorProject} ${v.product}`) }));
+    id: v.cveID, nome: `${v.vendorProject} ${v.product}`.replace(/^(\S+) \1\b/, "$1").slice(0, 70), tipo: tipoDe(v.cwes), dia: v.dateAdded, resgate: v.knownRansomwareCampaignUse === "Known", nosso: TECNO.test(`${v.vendorProject} ${v.product}`), ...correcao(v.notes) }));
 }
 function lerHibp(j) {
   return j.filter(b => b.IsVerified && !b.IsSensitive && !b.IsSpamList && !b.IsStealerLog && !b.IsMalware).sort((a, b) => b.AddedDate.localeCompare(a.AddedDate)).map(b => ({
