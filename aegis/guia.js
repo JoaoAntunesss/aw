@@ -35,7 +35,7 @@ const O={
  'Mostra informação que devia ser privada':['O programa conta mais do que devia, num erro, numa resposta ou no tempo que demora. Juntando pistas, chega-se a dados privados.','É como alguém que não diz o segredo, mas responde “está quente” ou “está frio”.'],
  'Faz ações em nome de quem está com sessão aberta':['O site aceita um pedido sem confirmar que saiu da sua própria página. Outra página pode fazê-lo por ti, com a tua sessão.','É como alguém usar uma folha que tu já tinhas assinado em branco.']};
 const SEM=['A fonte oficial ainda não diz que tipo de erro é, só que já está a ser usado em ataques. Na página do fabricante costuma haver mais detalhe.',''];
-const eu='Não sei programar e uso IA para fazer os meus projetos. Explica em português de Portugal, com palavras simples. ';
+const eu='Explica em português de Portugal, com palavras simples e sem termos técnicos por explicar. ';
 function falha(x){const p=P.find(k=>k[0].test(x.nome))||[0,...OUTRO],t=T[x.tipo]||['Atualizar depressa o que está à vista da internet.',8];
   return{o:O[x.tipo]||SEM,corr:x.corr,q:p[1],passos:p[2],projeto:t[0],sala:t[1],ia:`${eu}Saiu a falha ${x.id}, em ${x.nome}, que já está a ser usada em ataques. Procura informação oficial sobre ela e diz-me de onde a tiraste. Depois diz: 1) que versões têm a falha e qual a corrige; 2) como vejo se a uso no meu projeto ou no meu computador, passo a passo; 3) o que faço para a corrigir e como confirmo que ficou. Não alteres nada sem eu dizer que sim. Se não tiveres a certeza de alguma coisa, diz.`}}
 function fuga(x){const d=x.dados||[],tem=(...l)=>l.some(k=>d.includes(k)),s=[];
