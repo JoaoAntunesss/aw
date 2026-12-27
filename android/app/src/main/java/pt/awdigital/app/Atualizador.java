@@ -22,13 +22,13 @@ import java.net.URL;
 
 /** Atualizações dentro da app: descarrega com barra e entrega ao instalador do Android, que só aceita a mesma assinatura. */
 final class Atualizador {
-    private static final String BASE = "https://github.com/JoaoAntunesss/aw/releases/latest/download/", FEITO = "pt.awdigital.app.INSTALADO";
+    private static final String BASE = "https://awdigital.pt/app/", FEITO = "pt.awdigital.app.INSTALADO";
     private static final long CADA = 12 * 3600_000L;
     private final Principal a;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private volatile boolean ocupado, cancelado;
     private boolean esperaAutorizacao;
-    private long tamanho;
+    private long tamanho, codigo;
     private BroadcastReceiver fim;
 
     Atualizador(Principal p) { a = p; }
@@ -40,11 +40,11 @@ final class Atualizador {
             JSONObject r = new JSONObject();
             try {
                 r.put("a", "versao").put("pedida", pedida);
-                HttpURLConnection c = abrir(BASE + "versao.json");
+                HttpURLConnection c = abrir(BASE + "versao.json?t=" + System.currentTimeMillis());
                 if (c.getResponseCode() == 404) r.put("nova", false);
                 else {
                     JSONObject j = new JSONObject(new String(ler(c.getInputStream(), 20000), "UTF-8"));
-                    tamanho = j.optLong("tamanho");
+                    tamanho = j.optLong("tamanho"); codigo = j.optLong("codigo");
                     r.put("nova", j.optInt("codigo") > BuildConfig.VERSION_CODE).put("versao", j.optString("versao")).put("notas", j.optString("notas"));
                 }
                 p.edit().putLong("vista", System.currentTimeMillis()).apply();
@@ -65,7 +65,7 @@ final class Atualizador {
             PackageInstaller pi = a.getPackageManager().getPackageInstaller();
             int id = -1;
             try {
-                HttpURLConnection c = abrir(BASE + "AW.apk");
+                HttpURLConnection c = abrir(BASE + "AW.apk?v=" + codigo);
                 long total = c.getContentLengthLong() > 0 ? c.getContentLengthLong() : tamanho, lido = 0;
                 tamanho = total;
                 PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
