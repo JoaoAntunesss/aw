@@ -1,8 +1,8 @@
 const test = require("node:test"), a = require("node:assert");
-const { verificar, lerWhois, hostsDeScripts, resumo } = require("./vigia.js");
+const { verificarApp, certificadoDoBloco, painel, verificar, lerWhois, hostsDeScripts, resumo } = require("./vigia.js");
 const s = { host: "exemplo.pt", nome: "Exemplo", marca: "Inês Digital" };
 const bom = "<title>Inês Digital</title><script src='https://cdn.a.com/x.js'></script>";
-const f = (o = {}) => ({ abrir: async () => ({ estado: 200, html: bom }), existe: async () => "sim", cert: async () => 60, whois: async () => ({ registado: true, dias: 200 }), ...o });
+const f = (o = {}) => ({ abrir: async () => ({ estado: 200, html: bom }), existe: async () => "sim", cert: async () => 60, whois: async () => ({ registado: true, dias: 200 }), dmarc: async () => true, ...o });
 const cai = async () => { throw new Error("x"); };
 test("site bom: calado", async () => { const r = await verificar(s, {}, f()); a.deepEqual(r.avisos, []); a.equal(r.depois.falhas, 0); });
 test("falha só avisa à segunda, uma vez, e avisa quando volta", async () => {
@@ -26,3 +26,26 @@ test("certificado e domínio a acabar avisam uma vez", async () => {
 });
 test("whois", () => { a.equal(lerWhois("x.pt - No Match").registado, false); a.ok(lerWhois("Expiration Date: 13/11/2099 21:50:37").dias > 1000); a.equal(lerWhois(""), null); });
 test("scripts e resumo", () => { a.deepEqual(hostsDeScripts(bom), ["cdn.a.com"]); a.match(resumo([{ s, d: {} }]), /1 de 1/); });
+
+test("app: mesma chave calada, chave diferente avisa logo, dúvida de rede não avisa", async () => {
+  const app = { id: "x", nome: "X", url: "" }, l = (o) => ({ ler: async () => o });
+  let r = await verificarApp(app, {}, l({ existe: true, tamanho: 9, chave: "aa" })); a.equal(r.avisos.length, 0); a.equal(r.depois.chave, "aa");
+  r = await verificarApp(app, r.depois, l({ existe: true, tamanho: 10, chave: "aa" })); a.equal(r.avisos.length, 0);
+  const mau = await verificarApp(app, r.depois, l({ existe: true, tamanho: 10, chave: "bb" })); a.match(mau.avisos[0], /não está assinado/); a.equal(mau.depois.chave, "aa");
+  const rede = await verificarApp(app, r.depois, { ler: cai }); a.equal(rede.avisos.length, 0);
+  let s1 = await verificarApp(app, r.depois, l({ existe: false })); a.equal(s1.avisos.length, 0);
+  s1 = await verificarApp(app, s1.depois, l({ existe: false })); a.match(s1.avisos[0], /transferência/);
+});
+test("bloco de assinatura", () => {
+  const lp = (b) => { const n = Buffer.alloc(4); n.writeUInt32LE(b.length); return Buffer.concat([n, b]); };
+  const cert = Buffer.from("certificado"), dados = Buffer.concat([lp(Buffer.from("abcd")), lp(lp(cert))]);
+  const v2 = lp(lp(lp(dados))), par = Buffer.alloc(12); par.writeBigUInt64LE(BigInt(4 + v2.length)); par.writeUInt32LE(0x7109871a, 8);
+  const corpo = Buffer.concat([par, v2]), t = Buffer.alloc(8); t.writeBigUInt64LE(BigInt(corpo.length + 24));
+  const bloco = Buffer.concat([t, corpo, t, Buffer.from("APK Sig Block 42")]);
+  a.equal(certificadoDoBloco(bloco), require("node:crypto").createHash("sha256").update(cert).digest("hex"));
+});
+test("o painel público não mostra clientes nem recomendações", () => {
+  const c = { host: "cliente.pt", nome: "C", cliente: true };
+  const pub = painel([{ s, d: { hist: [10, -1], dmarc: false } }, { s: c, d: {} }], [], [{ id: "cliente.pt", t: 1, texto: "x" }], 1, true);
+  a.equal(pub.itens.length, 1); a.equal(pub.eventos.length, 0); a.equal("dmarc" in pub.itens[0], false); a.equal(pub.itens[0].ativo, 50);
+});

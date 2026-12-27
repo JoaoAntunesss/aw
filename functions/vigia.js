@@ -7,15 +7,25 @@ const net = require("node:net");
 
 /* marca: texto que a página tem sempre. Se desaparecer, alguém trocou a página (ou ela mudou de nome). */
 const SITES = [
-  { host: "awdigital.pt", nome: "AW", marca: "sites cuidados" },
-  { host: "beautystudio.pt", nome: "Xana", marca: "Beauty Studio" },
-  { host: "inesdigitalstudio.pt", nome: "Inês", marca: "Inês Digital Studio" },
+  { host: "awdigital.pt", nome: "Site da AW", marca: "sites cuidados" },
+  { host: "beautystudio.pt", nome: "Xana", marca: "Beauty Studio", cliente: true },
+  { host: "inesdigitalstudio.pt", nome: "Inês", marca: "Inês Digital Studio", cliente: true },
   { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
   { host: "studio.awdigital.pt", nome: "Modelo Studio", marca: "Template Studio" },
   { host: "restaurante.awdigital.pt", nome: "Modelo Restaurante", marca: "Template Restaurant" }
 ];
+/* Apps Android: o ficheiro tem de existir e continuar assinado com a mesma chave. Uma versão nova nossa mantém a chave;
+   um ficheiro trocado por outra pessoa não consegue. */
+const GH = "https://github.com/JoaoAntunesss/";
+const APPS = [
+  { id: "freezer", nome: "Freezer", url: GH + "Freezer/releases/latest/download/freezer.apk" },
+  { id: "cockpit", nome: "Cockpit", url: GH + "Cockpit/releases/latest/download/cockpit.apk" },
+  { id: "onyx", nome: "Onyx", url: GH + "ledgerly/releases/latest/download/Onyx.apk" },
+  { id: "comando-tv", nome: "Comando TV", url: GH + "TV-Remote-designUNIQUE/releases/latest/download/ComandoTV.apk" },
+  { id: "awplayer-android", nome: "AWplayer Android", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer.apk" }
+];
 const FRASES = ["hacked by", "pwned by", "defaced by", "site apreendido", "pirateado por", "gothic panda"];
-const DIAS_CERT = 10, DIAS_DOMINIO = 30, FALHAS_PARA_AVISAR = 2;
+const DIAS_CERT = 10, DIAS_DOMINIO = 30, FALHAS_PARA_AVISAR = 2, HIST = 144; // 144 = 24 horas de 10 em 10 minutos
 
 const semAcentos = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const hostsDeScripts = (html) => [...new Set([...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']?(?:https?:)?\/\/([^/"'\s>:]+)/gi)].map(m => m[1].toLowerCase()))].sort();
@@ -57,6 +67,86 @@ function whoisPt(dominio) {
   });
 }
 
+/* Regra DMARC: sem ela, é mais fácil mandar emails falsos em nome do domínio. */
+async function temDmarc(d) {
+  try { return (await dns.resolveTxt("_dmarc." + d)).some(r => /^v=DMARC1/i.test(r.join(""))); }
+  catch (e) { return ["ENOTFOUND", "ENODATA"].includes(e.code) ? false : null; }
+}
+
+/* ---- Assinatura dos APK ---- */
+const crypto = require("node:crypto");
+/* Lê o certificado do bloco de assinatura v2/v3 do APK (o que está entre o conteúdo e o índice do zip). */
+function certificadoDoBloco(bloco) {
+  const fim = bloco.length - 24; // no fim: tamanho (8) + "APK Sig Block 42" (16)
+  if (fim < 8 || bloco.toString("latin1", bloco.length - 16) !== "APK Sig Block 42") return null;
+  const parte = (b, o) => { const n = b.readUInt32LE(o); if (o + 4 + n > b.length) throw new Error("bloco estragado"); return b.subarray(o + 4, o + 4 + n); };
+  const achados = {};
+  for (let o = 8; o + 12 <= fim;) {
+    const n = Number(bloco.readBigUInt64LE(o)), id = bloco.readUInt32LE(o + 8);
+    if (n < 4 || o + 8 + n > fim) break;
+    achados[id] = bloco.subarray(o + 12, o + 8 + n); o += 8 + n;
+  }
+  const v = achados[0xf05368c0] || achados[0x7109871a]; // v3, senão v2
+  if (!v) return null;
+  const assinante = parte(parte(v, 0), 0), dados = parte(assinante, 0);
+  const resumos = parte(dados, 0), certs = parte(dados, 4 + resumos.length);
+  return crypto.createHash("sha256").update(parte(certs, 0)).digest("hex");
+}
+async function pedaco(url, a, b) {
+  const r = await fetch(url, { headers: { Range: `bytes=${a}-${b}`, "User-Agent": "AW-Vigia/1.0" }, signal: AbortSignal.timeout(20000) });
+  if (r.status !== 206) throw new Error("sem intervalo: " + r.status);
+  const cr = r.headers.get("content-range") || "";
+  return { buf: Buffer.from(await r.arrayBuffer()), total: +cr.split("/")[1], url: r.url };
+}
+/* Só descarrega uns KB: o índice do zip diz onde está o bloco de assinatura. */
+async function lerApk(url) {
+  const c = await fetch(url, { headers: { Range: "bytes=0-3", "User-Agent": "AW-Vigia/1.0" }, signal: AbortSignal.timeout(20000) });
+  if (c.status === 404) return { existe: false };
+  if (c.status !== 206) throw new Error("estado " + c.status);
+  await c.arrayBuffer();
+  const total = +(c.headers.get("content-range") || "").split("/")[1], final = c.url;
+  const cauda = (await pedaco(final, Math.max(0, total - 65557), total - 1)).buf;
+  const e = cauda.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6]));
+  if (e < 0) return { existe: true, tamanho: total, chave: null };
+  const cd = cauda.readUInt32LE(e + 16);
+  const pe = (await pedaco(final, cd - 24, cd - 1)).buf, n = Number(pe.readBigUInt64LE(0)) + 8;
+  if (pe.toString("latin1", 8) !== "APK Sig Block 42" || n > 4e6) return { existe: true, tamanho: total, chave: null };
+  return { existe: true, tamanho: total, chave: certificadoDoBloco((await pedaco(final, cd - n, cd - 1)).buf) };
+}
+async function verificarApp(app, antes = {}, f = {}) {
+  const { ler = lerApk, agora = Date.now() } = f, avisos = [], depois = { ...antes, visto: agora };
+  let r; try { r = await ler(app.url); } catch (e) { depois.duvidas = (antes.duvidas || 0) + 1; return { avisos, depois }; }
+  depois.duvidas = 0;
+  let problema = null;
+  if (!r.existe) problema = "sumiu";
+  else if (!r.chave || (antes.chave && r.chave !== antes.chave)) problema = "assinatura";
+  else depois.chave = r.chave;
+  depois.falhas = problema ? (antes.falhas || 0) + 1 : 0;
+  if (r.existe) depois.tamanho = r.tamanho;
+  if (problema && problema !== antes.avisado && (problema === "assinatura" || depois.falhas >= FALHAS_PARA_AVISAR)) {
+    avisos.push(problema === "sumiu" ? `🔴 ${app.nome}: a transferência da app deixou de funcionar.`
+      : `🚨 ${app.nome}: o ficheiro da app não está assinado com a nossa chave.\nNão o instales. Se não foste tu, apaga essa versão no GitHub e muda a palavra-passe.`);
+    depois.avisado = problema;
+  }
+  if (!problema && antes.avisado) { avisos.push(`🟢 ${app.nome}: a app voltou ao normal.`); depois.avisado = null; }
+  depois.problema = problema;
+  return { avisos, depois };
+}
+
+/* O que a central de segurança (awdigital.pt/vigia) mostra. publico = só os serviços da AW, sem clientes nem recomendações. */
+function painel(sites, apps, eventos, agora, publico) {
+  const media = (h) => { const v = (h || []).filter(x => x >= 0); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const S = sites.filter(({ s }) => !publico || !s.cliente).map(({ s, d }) => ({
+    id: s.host, nome: s.nome, tipo: "site", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, desde: d.desde || null,
+    ms: (d.hist || []).filter(x => x >= 0).slice(-1)[0] ?? null, media: media(d.hist), hist: (d.hist || []).slice(-72),
+    ativo: (d.hist || []).length ? Math.round(1000 * d.hist.filter(x => x >= 0).length / d.hist.length) / 10 : null, medidas: (d.hist || []).length,
+    cert: d.cert ?? null, ...(publico ? {} : { dominio: d.dominio ?? null, dmarc: d.dmarc ?? null, fora: d.scripts || [], cliente: !!s.cliente })
+  }));
+  const A = apps.map(({ s, d }) => ({ id: s.id, nome: s.nome, tipo: "app", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, tamanho: d.tamanho ?? null, assinada: !!d.chave && !d.problema, ...(publico ? {} : { chave: d.chave || null }) }));
+  const ids = new Set([...S, ...A].map(x => x.id));
+  return { agora, itens: [...S, ...A], eventos: (eventos || []).filter(e => ids.has(e.id)).slice(-(publico ? 8 : 25)) };
+}
+
 /* Olha para a página e diz se ainda parece nossa. */
 function analisarPagina(site, pagina, antes = {}) {
   const t = semAcentos(pagina.html), scripts = hostsDeScripts(pagina.html);
@@ -79,9 +169,10 @@ const TEXTOS = {
 
 /* Verifica um site. antes = o que ficou guardado da última vez. Devolve { avisos, depois }. */
 async function verificar(site, antes = {}, f = {}) {
-  const { abrir: ab = abrir, existe = dominioExiste, cert = diasCertificado, whois = whoisPt, agora = Date.now() } = f;
+  const { abrir: ab = abrir, existe = dominioExiste, cert = diasCertificado, whois = whoisPt, dmarc = temDmarc, agora = Date.now() } = f;
   const avisos = [], depois = { ...antes, visto: agora };
   let problema = null, detalhe = "", pagina = null;
+  const t0 = Date.now();
   try {
     pagina = await ab(`https://${site.host}/`);
     if (pagina.estado >= 400) { problema = "baixo"; detalhe = `erro ${pagina.estado}`; }
@@ -101,6 +192,7 @@ async function verificar(site, antes = {}, f = {}) {
   }
   if (!problema && antes.avisado) { avisos.push(TEXTOS.voltou(site)); depois.avisado = null; depois.desde = null; }
   depois.problema = problema;
+  depois.hist = [...(antes.hist || []), problema === "baixo" || problema === "dominio" ? -1 : Date.now() - t0].slice(-HIST);
 
   /* Uma vez por dia: certificado e validade do domínio. */
   if (agora - (antes.diario || 0) > 23 * 36e5) {
@@ -110,6 +202,7 @@ async function verificar(site, antes = {}, f = {}) {
       if (n !== null) { depois.cert = n; if (n > DIAS_CERT) depois.certAvisado = false; else if (!antes.certAvisado) { avisos.push(TEXTOS.certificado(site, n)); depois.certAvisado = true; } }
     }
     if (site.host.split(".").length === 2 && site.host.endsWith(".pt")) {
+      const dm = await dmarc(site.host); if (dm !== null) depois.dmarc = dm;
       const w = await whois(site.host);
       if (w && w.registado) { depois.dominio = w.dias; if (w.dias > DIAS_DOMINIO) depois.expiraAvisado = false; else if (!antes.expiraAvisado) { avisos.push(TEXTOS.expira(site, w.dias)); depois.expiraAvisado = true; } }
     }
@@ -119,8 +212,8 @@ async function verificar(site, antes = {}, f = {}) {
 
 function resumo(linhas) {
   const maus = linhas.filter(l => l.d.problema);
-  return `${maus.length ? "🔴" : "🟢"} Vigia da semana: ${linhas.length - maus.length} de ${linhas.length} sites bem.\n` +
-    linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${s.host}${d.problema ? " com problema" : ""}${d.dominio != null ? `, domínio renova em ${d.dominio} dias` : ""}`).join("\n");
+  return `${maus.length ? "🔴" : "🟢"} Vigia da semana: ${linhas.length - maus.length} de ${linhas.length} serviços bem.\n` +
+    linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${s.host || s.nome}${d.problema ? " com problema" : ""}${d.dominio != null ? `, domínio renova em ${d.dominio} dias` : ""}`).join("\n");
 }
 
 /* node functions/vigia.js : mostra o estado de todos agora, sem guardar nem avisar ninguém. */
@@ -130,5 +223,6 @@ if (require.main === module) (async () => {
     console.log(`${d.problema || "bem"} | ${s.host} | certificado ${d.cert ?? "-"} dias | domínio ${d.dominio ?? "-"} dias | código de fora: ${(d.scripts || []).join(", ") || "nenhum"}`);
     avisos.forEach(a => console.log("   AVISO: " + a.replace(/\n/g, " / ")));
   }
+  for (const a of APPS) { try { const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
 })();
-module.exports = { SITES, verificar, analisarPagina, lerWhois, hostsDeScripts, resumo, whoisPt, diasCertificado };
+module.exports = { SITES, APPS, verificar, verificarApp, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, resumo, whoisPt, diasCertificado };

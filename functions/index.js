@@ -325,21 +325,33 @@ exports.avisoDominios = onSchedule({ schedule: "every day 09:00", timeZone: "Eur
 /* Vigia de sites (functions/vigia.js): de 10 em 10 minutos vê os sites da AW e dos clientes e avisa no Telegram só
    quando algo muda. À segunda-feira às 09:00 manda um resumo, para se saber que a vigia está viva. */
 const vigia = require("./vigia.js");
-exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europe/Lisbon", region: "europe-west1", memory: "256MiB", timeoutSeconds: 120, maxInstances: 1, secrets: [TG_TOKEN, TG_CHAT] }, async () => {
-  const col = admin.firestore().collection("vigia");
-  const linhas = await Promise.all(vigia.SITES.map(async (s) => {
-    const ref = col.doc(s.host), antes = (await ref.get()).data() || {};
+exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europe/Lisbon", region: "europe-west1", memory: "256MiB", timeoutSeconds: 180, maxInstances: 1, secrets: [TG_TOKEN, TG_CHAT] }, async () => {
+  const col = admin.firestore().collection("vigia"), agora = Date.now();
+  const ler = async (id) => (await col.doc(id).get()).data() || {};
+  const [estado, geral] = await Promise.all([ler("_estado"), ler("_resumo")]);
+  const guardado = JSON.parse(estado.json || "{}"), novos = [];
+  const correr = (lista, id, f) => Promise.all(lista.map(async (s) => {
+    const antes = guardado[id(s)] || {};
     try {
-      const { avisos, depois } = await vigia.verificar(s, antes);
-      for (const a of avisos) await avisar(`AW Vigia\n${a}`);
-      await ref.set(depois);
+      const { avisos, depois } = await f(s, antes);
+      novos.push(...avisos.map(texto => ({ id: id(s), t: agora, texto })));
       return { s, d: depois };
-    } catch (e) { console.error("vigia", s.host, e); return { s, d: antes }; }
+    } catch (e) { console.error("vigia", id(s), e); return { s, d: antes }; }
   }));
+  const sites = await correr(vigia.SITES, s => s.host, vigia.verificar);
+  /* As apps mudam pouco: uma vez por hora chega. */
+  const verApps = agora - (estado.apps || 0) > 55 * 6e4;
+  const apps = await correr(vigia.APPS, s => s.id, verApps ? vigia.verificarApp : async (s, d) => ({ avisos: [], depois: d }));
+  const eventos = [...JSON.parse(estado.eventos || "[]"), ...novos].slice(-60);
+  /* Guarda primeiro e avisa depois: se o Telegram falhar, não repete o mesmo aviso de 10 em 10 minutos. */
+  await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.host, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0) });
+  await col.doc("publico").set({ json: JSON.stringify(vigia.painel(sites, apps, eventos, agora, true)) });
+  await col.doc("gestao").set({ json: JSON.stringify(vigia.painel(sites, apps, eventos, agora, false)) });
+  for (const n of novos) await avisar(`AW Vigia\n${n.texto}`);
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", weekday: "short", hour: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  const dia = `${p.year}-${p.month}-${p.day}`, geral = col.doc("_resumo");
-  if (p.weekday === "Mon" && +p.hour >= 9 && (await geral.get()).data()?.dia !== dia) {
-    await avisar(`AW Vigia\n${vigia.resumo(linhas)}`); await geral.set({ dia });
+  const dia = `${p.year}-${p.month}-${p.day}`;
+  if (p.weekday === "Mon" && +p.hour >= 9 && geral.dia !== dia) {
+    await col.doc("_resumo").set({ dia }); await avisar(`AW Vigia\n${vigia.resumo([...sites, ...apps])}`);
   }
 });
 
