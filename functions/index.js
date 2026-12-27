@@ -322,6 +322,51 @@ exports.avisoDominios = onSchedule({ schedule: "every day 09:00", timeZone: "Eur
   }
 });
 
+/* AW Aegis. Vigia de sites e apps (functions/vigia.js): de 10 em 10 minutos vê os sites da AW e dos clientes e avisa no Telegram só
+   quando algo muda. À segunda-feira às 09:00 manda um resumo, para se saber que está viva.
+   De 3 em 3 horas junta os alertas do mundo (functions/mundo.js) e avisa se algum tocar em peças ou serviços nossos. */
+const vigia = require("./vigia.js"), mundo = require("./mundo.js");
+/* Avisos do Aegis: nome em cima, o que se passou a negrito e a explicação por baixo. */
+async function avisarAegis(texto) {
+  const h = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), [titulo, ...resto] = texto.split("\n");
+  const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN.value()}/sendMessage`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: TG_CHAT.value(), parse_mode: "HTML", disable_web_page_preview: true, text: `🛡 <b>AW Aegis</b>\n\n<b>${h(titulo)}</b>${resto.length ? "\n" + h(resto.join("\n")) : ""}` })
+  });
+  if (!r.ok) console.error("Telegram falhou", r.status, await r.text());
+}
+exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europe/Lisbon", region: "europe-west1", memory: "512MiB", timeoutSeconds: 240, maxInstances: 1, secrets: [TG_TOKEN, TG_CHAT] }, async () => {
+  const col = admin.firestore().collection("vigia"), agora = Date.now();
+  const ler = async (id) => (await col.doc(id).get()).data() || {};
+  const [estado, geral] = await Promise.all([ler("_estado"), ler("_resumo")]);
+  const guardado = JSON.parse(estado.json || "{}"), novos = [];
+  const correr = (lista, id, f) => Promise.all(lista.map(async (s) => {
+    const antes = guardado[id(s)] || {};
+    try {
+      const { avisos, depois } = await f(s, antes);
+      novos.push(...avisos.map(texto => ({ id: id(s), t: agora, texto })));
+      return { s, d: depois };
+    } catch (e) { console.error("vigia", id(s), e); return { s, d: antes }; }
+  }));
+  const sites = await correr(vigia.SITES, s => s.host, vigia.verificar);
+  /* As apps mudam pouco: uma vez por hora chega. */
+  const verApps = agora - (estado.apps || 0) > 55 * 6e4;
+  const apps = await correr(vigia.APPS, s => s.id, verApps ? vigia.verificarApp : async (s, d) => ({ avisos: [], depois: d }));
+  let m = JSON.parse(estado.mundo || "null") || {}, verMundo = agora - (estado.mundoVisto || 0) > 175 * 6e4;
+  if (verMundo) try { const r = await mundo.verMundo(m, agora); m = r.d; novos.push(...r.avisos.map(a => ({ ...a, t: agora }))); } catch (e) { console.error("mundo", e); verMundo = false; }
+  const eventos = [...JSON.parse(estado.eventos || "[]"), ...novos].slice(-60);
+  /* Guarda primeiro e avisa depois: se o Telegram falhar, não repete o mesmo aviso de 10 em 10 minutos. */
+  await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.host, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0), mundo: JSON.stringify(m), mundoVisto: verMundo ? agora : (estado.mundoVisto || 0) });
+  await col.doc("publico").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, true), mundo: mundo.paraTodos(m) }) });
+  await col.doc("gestao").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, false), mundo: { ...mundo.paraTodos(m), nossas: m.nossas || [] } }) });
+  for (const n of novos) await avisarAegis(n.texto);
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", weekday: "short", hour: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const dia = `${p.year}-${p.month}-${p.day}`;
+  if (p.weekday === "Mon" && +p.hour >= 9 && geral.dia !== dia) {
+    await col.doc("_resumo").set({ dia }); await avisarAegis(`${vigia.resumo([...sites, ...apps])}`);
+  }
+});
+
 /* lerLink: para o construtor do primeiro ecrã do site. Recebe o link do negócio do visitante (site, Facebook, Google
    Maps…) e devolve o nome, uma imagem e a cor da marca que a própria página anuncia (Open Graph e theme-color).
    Só aceita endereços públicos (nada da rede interna), segue no máximo 4 redireções, desiste ao fim de 7 s e lê no

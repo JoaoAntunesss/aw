@@ -116,6 +116,12 @@ service cloud.firestore {
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']);
     }
 
+    // Vigia de segurança: o resumo público qualquer um lê; o completo (clientes incluídos) só tu. Só as funções escrevem.
+    match /vigia/{id} {
+      allow read: if id == 'publico' || isAdmin();
+      allow write: if false;
+    }
+
     // Contador de downloads pelo site: qualquer um lê; cada clique no botão incrementa 1 (sem conta)
     match /downloads/{app} {
       allow read: if true;

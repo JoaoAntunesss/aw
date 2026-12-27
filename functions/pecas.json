@@ -1,0 +1,271 @@
+[
+{
+"n": "@capacitor/android",
+"e": "npm",
+"v": "6.2.4",
+"o": [
+"AWplayer Android",
+"Onyx"
+]
+},
+{
+"n": "@capacitor/core",
+"e": "npm",
+"v": "6.2.4",
+"o": [
+"AWplayer Android",
+"Onyx"
+]
+},
+{
+"n": "@emailjs/browser",
+"e": "npm",
+"v": "4.4.1",
+"o": [
+"Sites"
+]
+},
+{
+"n": "androidx.activity:activity-compose",
+"e": "Maven",
+"v": "1.8.0",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "androidx.activity:activity-compose",
+"e": "Maven",
+"v": "1.9.3",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "androidx.camera:camera-core",
+"e": "Maven",
+"v": "1.4.1",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "androidx.core:core-ktx",
+"e": "Maven",
+"v": "1.10.1",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "androidx.credentials:credentials",
+"e": "Maven",
+"v": "1.3.0",
+"o": [
+"Cockpit",
+"Freezer"
+]
+},
+{
+"n": "androidx.exifinterface:exifinterface",
+"e": "Maven",
+"v": "1.3.7",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "androidx.lifecycle:lifecycle-runtime-ktx",
+"e": "Maven",
+"v": "2.6.1",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "androidx.lifecycle:lifecycle-viewmodel-compose",
+"e": "Maven",
+"v": "2.8.7",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "androidx.media3:media3-exoplayer",
+"e": "Maven",
+"v": "1.5.0",
+"o": [
+"AWplayer Android"
+]
+},
+{
+"n": "androidx.media3:media3-exoplayer-hls",
+"e": "Maven",
+"v": "1.5.0",
+"o": [
+"AWplayer Android"
+]
+},
+{
+"n": "androidx.media3:media3-ui",
+"e": "Maven",
+"v": "1.5.0",
+"o": [
+"AWplayer Android"
+]
+},
+{
+"n": "androidx.navigation:navigation-compose",
+"e": "Maven",
+"v": "2.7.7",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "androidx.room:room-runtime",
+"e": "Maven",
+"v": "2.6.1",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "androidx.work:work-runtime-ktx",
+"e": "Maven",
+"v": "2.10.0",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "androidx.work:work-runtime-ktx",
+"e": "Maven",
+"v": "2.9.1",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "com.google.android.gms:play-services-auth",
+"e": "Maven",
+"v": "21.0.0",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "com.google.android.gms:play-services-location",
+"e": "Maven",
+"v": "21.3.0",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "com.google.code.gson:gson",
+"e": "Maven",
+"v": "2.11.0",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "com.google.firebase:firebase-bom",
+"e": "Maven",
+"v": "33.0.0",
+"o": [
+"Freezer"
+]
+},
+{
+"n": "com.google.firebase:firebase-bom",
+"e": "Maven",
+"v": "33.7.0",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "com.google.mlkit:barcode-scanning",
+"e": "Maven",
+"v": "17.3.0",
+"o": [
+"Cockpit",
+"Freezer"
+]
+},
+{
+"n": "com.google.mlkit:text-recognition",
+"e": "Maven",
+"v": "16.0.1",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "com.google.zxing:core",
+"e": "Maven",
+"v": "3.5.3",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "electron",
+"e": "npm",
+"v": "33.2.1",
+"o": [
+"AWplayer para PC"
+]
+},
+{
+"n": "firebase",
+"e": "npm",
+"v": "10.12.2",
+"o": [
+"Sites"
+]
+},
+{
+"n": "firebase",
+"e": "npm",
+"v": "10.14.1",
+"o": [
+"AWplayer Android",
+"Onyx"
+]
+},
+{
+"n": "io.coil-kt:coil-compose",
+"e": "Maven",
+"v": "2.7.0",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "io.coil-kt:coil-svg",
+"e": "Maven",
+"v": "2.7.0",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "org.osmdroid:osmdroid-android",
+"e": "Maven",
+"v": "6.1.20",
+"o": [
+"Cockpit"
+]
+},
+{
+"n": "three",
+"e": "npm",
+"v": "0.170.0",
+"o": [
+"Sites"
+]
+}
+]
