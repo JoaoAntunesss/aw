@@ -238,16 +238,9 @@
 {
 "n": "electron",
 "e": "npm",
-"v": "33.2.1",
-"o": [
-"AWplayer para PC"
-]
-},
-{
-"n": "electron",
-"e": "npm",
 "v": "45.8.2",
 "o": [
+"AWplayer para PC",
 "AW Runes"
 ]
 },
