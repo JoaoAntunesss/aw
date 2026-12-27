@@ -267,9 +267,9 @@ EXTRA.push(['Porta','Número onde um serviço escuta. O 443 é o dos sites cifra
 /* ---- o caminho a seguir ---- */
 const CAMINHO=[
 ['Mês 1','As bases','Os doze capítulos do treino base e as dez operações, ao ritmo de meia hora por dia. No fim, faz a auditoria ao teu próprio site.'],
-['Mês 2','As mãos no teclado','Instala o Linux numa máquina virtual e repete lá os comandos. Faz as dezoito salas de hacker ético e as duas missões.'],
+['Mês 2','As mãos no teclado','Instala o Linux numa máquina virtual e repete lá os comandos. Faz as salas de hacker ético e a missão da livraria.'],
 ['Mês 3','Alvos de treino','Instala o Juice Shop no teu computador e resolve os desafios de uma estrela. Junta uma sala por semana no TryHackMe.'],
-['Meses 4 a 6','Programar um pouco','Aprende Python até conseguires ler um ficheiro de registos e contar entradas falhadas. É a ferramenta que mais te vai render.'],
-['Meses 6 a 12','Mostrar o que sabes','Escreve três relatórios de testes a coisas tuas, publica-os sem dados sensíveis e escolhe uma certificação de entrada.']];
+['Meses 4 a 6','Programar um pouco','Faz as oito salas de Python, com os programas a correr no teu computador, e muda cada um até fazer outra coisa. Segue em paralelo com a especialização.'],
+['Meses 6 a 12','Mostrar o que sabes','Escreve três relatórios de testes a coisas tuas e publica-os sem dados sensíveis. Quando fizeres 18 em 20 no exame, escolhe uma certificação de entrada.']];
 const EMP=[['Analista de SOC','Vigia alertas e investiga. É uma das portas de entrada na área.'],['Pentester','Testa com autorização e escreve relatórios.'],['Resposta a incidentes','Entra quando já aconteceu: conter, investigar e recuperar.'],['Governação e conformidade','Regras, riscos e RGPD. Pesa muito na administração pública, com o novo regime de cibersegurança.'],['Segurança de aplicações','Trabalha com quem programa, para as falhas não chegarem a existir.']];
 const CERT=[['Google Cybersecurity Certificate e ISC2 CC','Entrada, sem experiência. A campanha gratuita da ISC2 deixou de aceitar inscrições em maio de 2026.'],['CompTIA Security+','Uma das certificações gerais mais conhecidas.'],['eJPT ou PenTest+','Primeira certificação de testes de intrusão.'],['OSCP','Prova prática longa e difícil. É para quem já trabalha na área.']];
