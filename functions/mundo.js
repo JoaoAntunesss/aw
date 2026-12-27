@@ -50,7 +50,7 @@ function juntar(p, vulns) {
   }
   return { n: p.n, v: p.v, onde: p.o, quantas: vulns.length, nivel, corrige: semCorrecao ? null : corrige };
 }
-const buscar = async (u, o = {}) => { const r = await fetch(u, { signal: AbortSignal.timeout(25000), headers: { "User-Agent": "AW-Sentinela/1.0" }, ...o }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
+const buscar = async (u, o = {}) => { const r = await fetch(u, { signal: AbortSignal.timeout(25000), headers: { "User-Agent": "AW-Aegis/1.0" }, ...o }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
 async function verFalhas(pecas = todasAsPecas()) {
   const r = await buscar("https://api.osv.dev/v1/querybatch", { method: "POST", body: JSON.stringify({ queries: pecas.map(p => ({ package: { name: p.n, ecosystem: p.e }, version: p.v })) }) }), saida = [];
   for (let i = 0; i < pecas.length; i++) {

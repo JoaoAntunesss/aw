@@ -32,7 +32,7 @@ const hostsDeScripts = (html) => [...new Set([...html.matchAll(/<script\b[^>]*\b
 const dominioBase = (host) => host.split(".").slice(-2).join(".");
 
 async function abrir(url) {
-  const r = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "User-Agent": "AW-Sentinela/1.0", "Cache-Control": "no-cache" } });
+  const r = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "User-Agent": "AW-Aegis/1.0", "Cache-Control": "no-cache" } });
   return { estado: r.status, html: (await r.text()).slice(0, 2e6) };
 }
 
@@ -93,14 +93,14 @@ function certificadoDoBloco(bloco) {
   return crypto.createHash("sha256").update(parte(certs, 0)).digest("hex");
 }
 async function pedaco(url, a, b) {
-  const r = await fetch(url, { headers: { Range: `bytes=${a}-${b}`, "User-Agent": "AW-Sentinela/1.0" }, signal: AbortSignal.timeout(20000) });
+  const r = await fetch(url, { headers: { Range: `bytes=${a}-${b}`, "User-Agent": "AW-Aegis/1.0" }, signal: AbortSignal.timeout(20000) });
   if (r.status !== 206) throw new Error("sem intervalo: " + r.status);
   const cr = r.headers.get("content-range") || "";
   return { buf: Buffer.from(await r.arrayBuffer()), total: +cr.split("/")[1], url: r.url };
 }
 /* Só descarrega uns KB: o índice do zip diz onde está o bloco de assinatura. */
 async function lerApk(url) {
-  const c = await fetch(url, { headers: { Range: "bytes=0-3", "User-Agent": "AW-Sentinela/1.0" }, signal: AbortSignal.timeout(20000) });
+  const c = await fetch(url, { headers: { Range: "bytes=0-3", "User-Agent": "AW-Aegis/1.0" }, signal: AbortSignal.timeout(20000) });
   if (c.status === 404) return { existe: false };
   if (c.status !== 206) throw new Error("estado " + c.status);
   await c.arrayBuffer();
@@ -133,7 +133,7 @@ async function verificarApp(app, antes = {}, f = {}) {
   return { avisos, depois };
 }
 
-/* O que a central de segurança (awdigital.pt/vigia) mostra. publico = só os serviços da AW, sem clientes nem recomendações. */
+/* O que a central de segurança (awdigital.pt/aegis) mostra. publico = só os serviços da AW, sem clientes nem recomendações. */
 function painel(sites, apps, eventos, agora, publico) {
   const media = (h) => { const v = (h || []).filter(x => x >= 0); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const S = sites.filter(({ s }) => !publico || !s.cliente).map(({ s, d }) => ({

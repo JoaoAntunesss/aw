@@ -2,11 +2,11 @@
 <html lang="pt-PT"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AW Sentinela: a segurança dos nossos sites e apps</title>
-<meta name="description" content="A AW Sentinela confirma de 10 em 10 minutos se os nossos sites abrem e não foram alterados, e se as apps mantêm a mesma assinatura. Junta também as fugas de dados e as falhas mais recentes no mundo.">
+<title>AW Aegis: a segurança dos nossos sites e apps</title>
+<meta name="description" content="O AW Aegis confirma de 10 em 10 minutos se os nossos sites abrem e não foram alterados, e se as apps mantêm a mesma assinatura. Junta também as fugas de dados e as falhas mais recentes no mundo.">
 <meta name="theme-color" content="#071536">
-<link rel="canonical" href="https://awdigital.pt/sentinela/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="AW Sentinela"><meta property="og:url" content="https://awdigital.pt/sentinela/"><meta property="og:image" content="https://awdigital.pt/img/og.jpg">
+<link rel="canonical" href="https://awdigital.pt/aegis/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="AW Aegis"><meta property="og:url" content="https://awdigital.pt/aegis/"><meta property="og:image" content="https://awdigital.pt/img/og.jpg">
 <style>
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:500;font-display:swap;src:url(../fonts/geist-mono-latin-500-normal.woff2) format("woff2")}
@@ -61,21 +61,21 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
 </style></head><body data-e="espera">
 <div class="palco"><canvas id="cena" aria-hidden="true"></canvas>
 <svg id="fios" aria-hidden="true"></svg>
-<header class="m"><a class="logo" href="../" aria-label="AW, voltar ao início">AW <span>Sentinela</span></a><div class="abas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="ab-n" aria-selected="true" aria-controls="quadro" data-a="nossos">Nossos serviços</button><button type="button" role="tab" id="ab-m" aria-selected="false" tabindex="-1" aria-controls="quadro" data-a="mundo">Alertas do mundo</button></div><p class="prox" id="prox" hidden>Próxima verificação <span class="n" id="sub"></span></p></header>
+<header class="m"><a class="logo" href="../" aria-label="AW, voltar ao início">AW <span translate="no">Aegis</span></a><div class="abas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="ab-n" aria-selected="true" aria-controls="quadro" data-a="nossos">Nossos serviços</button><button type="button" role="tab" id="ab-m" aria-selected="false" tabindex="-1" aria-controls="quadro" data-a="mundo">Alertas do mundo</button></div><p class="prox" id="prox" hidden>Próxima verificação <span class="n" id="sub"></span></p></header>
 <main class="m" id="quadro" role="tabpanel" aria-labelledby="ab-n">
   <div class="lado" id="esq"></div>
-  <div class="centro"><div class="nucleo" id="vaga"><canvas id="c" aria-hidden="true"></canvas></div><h1 id="titulo" role="status">A ligar à Sentinela</h1><p class="sob" id="sob"></p></div>
+  <div class="centro"><div class="nucleo" id="vaga"><canvas id="c" aria-hidden="true"></canvas></div><h1 id="titulo" role="status">A ligar ao Aegis</h1><p class="sob" id="sob"></p></div>
   <div class="lado" id="drt"></div>
   <div class="base"><dl class="nums" id="nums" hidden></dl><section class="det" id="det" aria-live="polite" hidden></section></div>
 </main>
 </div>
 <div class="f"><section class="m baixo">
-  <div><h2>O que a Sentinela confirma</h2><ul class="faz">
+  <div><h2>O que o Aegis confirma</h2><ul class="faz">
     <li><b>O site abre</b><span>Se falhar duas vezes seguidas, recebemos logo um aviso.</span></li>
-    <li><b>A página é a nossa</b><span>Se alguém trocar o conteúdo por outra mensagem, ou juntar código de um sítio desconhecido, a Sentinela dá por isso.</span></li>
+    <li><b>A página é a nossa</b><span>Se alguém trocar o conteúdo por outra mensagem, ou juntar código de um sítio desconhecido, o Aegis dá por isso.</span></li>
     <li><b>A ligação é segura</b><span>Confirma o certificado, que é o que faz aparecer o cadeado no navegador.</span></li>
     <li><b>O domínio está registado</b><span>Avisa 30 dias antes de acabar, para nenhum endereço se perder.</span></li>
-    <li><b>As apps mantêm a mesma assinatura</b><span>Cada app leva uma assinatura. Se o ficheiro for trocado por outro com uma assinatura diferente, a Sentinela avisa.</span></li>
+    <li><b>As apps mantêm a mesma assinatura</b><span>Cada app leva uma assinatura. Se o ficheiro for trocado por outro com uma assinatura diferente, o Aegis avisa.</span></li>
     <li><b>O que acontece lá fora</b><span>Compara as peças dos nossos sites e apps com as falhas conhecidas no mundo, para as corrigirmos a tempo.</span></li>
   </ul></div>
   <div><h2>Diário</h2><ul class="diario" id="diario"></ul></div>
@@ -100,7 +100,7 @@ const velho=()=>D&&Date.now()-D.agora>ATRASO;
 async function lerPublico(){const r=await fetch(URLP,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return JSON.parse((await r.json()).fields.json.stringValue)}
 
 function estado(){
-  if(!D)return erro?{e:"duvida",t:"Sem ligação à Sentinela",s:"Volta a tentar dentro de momentos."}:{e:"espera",t:"A ligar à Sentinela",s:""};
+  if(!D)return erro?{e:"duvida",t:"Sem ligação ao Aegis",s:"Volta a tentar dentro de momentos."}:{e:"espera",t:"A ligar ao Aegis",s:""};
   if(velho())return{e:"duvida",t:"Sem dados recentes",s:"Última verificação às "+fmtH.format(D.agora)};
   const m=D.itens.filter(x=>!x.ok);
   return m.length?{e:"mal",t:m.length===1?m[0].nome+" precisa de atenção":m.length+" serviços precisam de atenção"}:{e:"bem",t:"Tudo a funcionar"};
@@ -265,10 +265,10 @@ cv.addEventListener("click",e=>{const b=cv.getBoundingClientRect(),px=e.clientX-
 async function gestao(manual){const m=$("gmsg");try{if(manual)m.textContent="A confirmar a tua conta";
   const b="https://www.gstatic.com/firebasejs/10.12.2/",[P,A,F]=await Promise.all(["app","auth","firestore"].map(n=>import(b+`firebase-${n}.js`)));
   const app=P.initializeApp({apiKey:CHAVE,authDomain:"aw-sites-e31c3.firebaseapp.com",projectId:"aw-sites-e31c3",appId:"1:235001912200:web:6c32f43eefaef83785783d"}),au=A.getAuth(app);await au.authStateReady();
-  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-sentinela");return}
+  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-aegis");return}
   const db=F.getFirestore(app);ler=async()=>JSON.parse((await F.getDoc(F.doc(db,"vigia","gestao"))).data().json);const d=await ler();
-  D=d;m.textContent="A mostrar tudo, clientes incluídos.";$("gestao").hidden=true;localStorage.setItem("aw-sentinela","1");mostra()}
-  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-sentinela")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
+  D=d;m.textContent="A mostrar tudo, clientes incluídos.";$("gestao").hidden=true;localStorage.setItem("aw-aegis","1");mostra()}
+  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-aegis")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
 $("gestao").onclick=()=>gestao(true);
 
 /* Entrada: espera pelos dados e pelo 3D e só então os painéis saem do núcleo, um a seguir ao outro */
@@ -284,6 +284,6 @@ function mostra(){cabeca();painel();acorda();
 async function atualiza(){lidoEm=Date.now();try{D=await ler();erro=false}catch(e){erro=true}mostra()}
 setInterval(()=>{if(document.hidden)return;if(D){relogio();acorda()}cabeca();const depois=D?D.agora+PASSO+2e4:0;if(Date.now()>depois&&Date.now()-lidoEm>3e4)atualiza()},1000);
 document.fonts?.ready.then(acorda);
-atualiza().then(()=>{try{if(localStorage.getItem("aw-sentinela"))gestao(false)}catch(e){}});
+atualiza().then(()=>{try{if(localStorage.getItem("aw-aegis"))gestao(false)}catch(e){}});
 })();
 </script></body></html>
