@@ -93,7 +93,7 @@ async function temDmarc(d) {
 }
 
 /* ---- Assinatura dos APK ---- */
-const crypto = require("node:crypto");
+const crypto = require("node:crypto"), { duracao } = require("./aviso.js");
 /* Lê o certificado do bloco de assinatura v2/v3 do APK (o que está entre o conteúdo e o índice do zip). */
 function certificadoDoBloco(bloco) {
   const fim = bloco.length - 24; // no fim: tamanho (8) + "APK Sig Block 42" (16)
@@ -155,11 +155,10 @@ async function verificarPc(app, antes = {}, f = {}) {
   depois.falhas = problema ? (antes.falhas || 0) + 1 : 0;
   if (r.existe) depois.tamanho = r.tamanho;
   if (problema && problema !== antes.avisado && (problema === "mudou" || depois.falhas >= FALHAS_PARA_AVISAR)) {
-    avisos.push(problema === "sumiu" ? `🔴 ${app.nome}: a transferência da app deixou de funcionar.`
-      : `🚨 ${app.nome}: o instalador mudou sem haver uma versão nova.\nNão o instales. Se não foste tu, apaga essa versão no GitHub e muda a palavra-passe.`);
-    depois.avisado = problema;
+    avisos.push(TEXTOS[problema](app));
+    depois.avisado = problema; depois.desde = agora;
   }
-  if (!problema && antes.avisado) { avisos.push(`🟢 ${app.nome}: a app voltou ao normal.`); depois.avisado = null; }
+  if (!problema && antes.avisado) { avisos.push(TEXTOS.voltou(app, antes.desde && agora - antes.desde)); depois.avisado = null; depois.desde = null; }
   depois.problema = problema;
   return { avisos, depois };
 }
@@ -175,11 +174,10 @@ async function verificarApp(app, antes = {}, f = {}) {
   depois.falhas = problema ? (antes.falhas || 0) + 1 : 0;
   if (r.existe) depois.tamanho = r.tamanho;
   if (problema && problema !== antes.avisado && (problema === "assinatura" || depois.falhas >= FALHAS_PARA_AVISAR)) {
-    avisos.push(problema === "sumiu" ? `🔴 ${app.nome}: a transferência da app deixou de funcionar.`
-      : `🚨 ${app.nome}: o ficheiro da app não está assinado com a nossa chave.\nNão o instales. Se não foste tu, apaga essa versão no GitHub e muda a palavra-passe.`);
-    depois.avisado = problema;
+    avisos.push(TEXTOS[problema](app));
+    depois.avisado = problema; depois.desde = agora;
   }
-  if (!problema && antes.avisado) { avisos.push(`🟢 ${app.nome}: a app voltou ao normal.`); depois.avisado = null; }
+  if (!problema && antes.avisado) { avisos.push(TEXTOS.voltou(app, antes.desde && agora - antes.desde)); depois.avisado = null; depois.desde = null; }
   depois.problema = problema;
   return { avisos, depois };
 }
@@ -208,14 +206,19 @@ function analisarPagina(site, pagina, antes = {}) {
   return { problema: null, novosScripts: novos, scripts };
 }
 
+const onde = (s) => s.host + (s.caminho || "").replace(/\/$/, "");
 const TEXTOS = {
-  dominio: (s) => `🔴 ${s.nome}: o domínio ${s.host} não existe.\nPode ter expirado ou sido retirado. Entra já no registo do domínio e confirma se está pago.`,
-  baixo: (s, d) => `🔴 ${s.nome}: ${s.api ? "o servidor" : s.host + (s.caminho || "")} não ${s.api ? "responde" : "abre"} (${d}).\nJá tentei em duas verificações seguidas.`,
-  trocada: (s, d) => `🚨 ${s.nome}: a página de ${s.host} parece ter sido trocada.\n${d}\nSe não foste tu: muda a palavra-passe do GitHub/Firebase, termina as outras sessões e repõe a última versão boa.`,
-  voltou: (s) => `🟢 ${s.nome}: ${s.host} voltou ao normal.`,
-  certificado: (s, n) => `🟠 ${s.nome}: o certificado de ${s.host} ${n < 0 ? "já expirou" : `acaba em ${n} dia(s)`}. Sem ele, o navegador mostra "Inseguro".`,
-  expira: (s, n) => `🟠 ${s.nome}: o domínio ${dominioBase(s.host)} ${n < 0 ? "já passou da validade" : `expira em ${n} dia(s)`}. Confirma a renovação.`,
-  script: (s, l) => `🟡 ${s.nome}: ${s.host} passou a carregar código de ${l.join(", ")}.\nSe foste tu, ignora. Se não, vê já o que mudou no site.`
+  dominio: (s) => `🔴 ${s.nome}: domínio em falta.\nO endereço ${s.host} deixou de existir, por isso o site não abre. Pode ter expirado ou sido retirado.\n• Entrar na conta onde o domínio foi registado e ver se está pago\n• Se estiver pago, falar com o apoio de quem o registou`,
+  baixo: (s, d) => s.api ? `🔴 ${s.nome}: o servidor não responde.\nMotivo: ${d}. As contas e os pagamentos podem estar parados. Falhou duas vezes seguidas.\n• Ver as funções na consola do Firebase\n• Confirmar se há uma avaria geral em status.firebase.google.com`
+    : `🔴 ${s.nome}: o site não abre.\n${onde(s)} falhou duas vezes seguidas. Motivo: ${d}.\n• Abrir o site no telemóvel, com os dados móveis, para confirmar\n• Ver se a última alteração publicada correu bem\nhttps://${s.host}${s.caminho || "/"}`,
+  trocada: (s, d) => `🚨 ${s.nome}: a página parece ter sido trocada.\n${onde(s)}: ${d}\n• Se foste tu a mudar a página, ignora\n• Se não, muda a palavra-passe do GitHub e do Firebase e termina as outras sessões\n• Repor a última versão boa do site\nhttps://${s.host}${s.caminho || "/"}`,
+  voltou: (s, ms) => `🟢 ${s.nome}: voltou ao normal.${ms ? `\nEsteve com problemas durante ${duracao(ms)}.` : ""}`,
+  certificado: (s, n) => `🟠 ${s.nome}: o certificado ${n < 0 ? "já expirou" : `acaba em ${n} ${n === 1 ? "dia" : "dias"}`}.\nSem ele, o navegador mostra "Não seguro" em ${s.host}.\n• Ver as definições de HTTPS onde o site está alojado`,
+  expira: (s, n) => `🟠 ${s.nome}: o domínio ${n < 0 ? "já passou da validade" : `expira em ${n} ${n === 1 ? "dia" : "dias"}`}.\n${dominioBase(s.host)} tem de ser renovado para o site não deixar de abrir.\n• Renovar na conta onde o domínio foi registado`,
+  script: (s, l) => `🟡 ${s.nome}: há código novo de fora.\n${onde(s)} passou a carregar código de ${l.join(", ")}.\n• Se foste tu, ignora\n• Se não, ver já o que mudou no site`,
+  sumiu: (s) => `🔴 ${s.nome}: não se consegue descarregar.\nO ficheiro da app desapareceu do endereço de sempre.\n• Ver se a última versão ficou publicada com o ficheiro`,
+  assinatura: (s) => `🚨 ${s.nome}: a app não está assinada com a nossa chave.\nAlguém pode ter trocado o ficheiro.\n• Não o instalar\n• Se não foste tu, apagar essa versão no GitHub e mudar a palavra-passe`,
+  mudou: (s) => `🚨 ${s.nome}: o instalador mudou sem haver uma versão nova.\nAlguém pode ter trocado o ficheiro.\n• Não o instalar\n• Se não foste tu, apagar essa versão no GitHub e mudar a palavra-passe`
 };
 
 /* Verifica um site. antes = o que ficou guardado da última vez. Devolve { avisos, depois }. */
@@ -241,7 +244,7 @@ async function verificar(site, antes = {}, f = {}) {
   if (problema && problema !== antes.avisado && (problema === "trocada" || depois.falhas >= FALHAS_PARA_AVISAR)) {
     avisos.push(TEXTOS[problema](site, detalhe)); depois.avisado = problema; depois.desde = agora;
   }
-  if (!problema && antes.avisado) { avisos.push(TEXTOS.voltou(site)); depois.avisado = null; depois.desde = null; }
+  if (!problema && antes.avisado) { avisos.push(TEXTOS.voltou(site, antes.desde && agora - antes.desde)); depois.avisado = null; depois.desde = null; }
   depois.problema = problema;
   depois.hist = [...(antes.hist || []), problema === "baixo" || problema === "dominio" ? -1 : Date.now() - t0].slice(-HIST);
 
@@ -261,12 +264,6 @@ async function verificar(site, antes = {}, f = {}) {
   return { avisos, depois };
 }
 
-function resumo(linhas) {
-  const maus = linhas.filter(l => l.d.problema);
-  return `${maus.length ? "🔴" : "🟢"} Resumo da semana: ${linhas.length - maus.length} de ${linhas.length} serviços bem.\n` +
-    linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${s.nome}${d.problema ? " com problema" : ""}${d.dominio != null ? `, domínio renova em ${d.dominio} dias` : ""}`).join("\n");
-}
-
 /* node functions/vigia.js : mostra o estado de todos agora, sem guardar nem avisar ninguém. */
 if (require.main === module) (async () => {
   for (const s of SITES) {
@@ -276,4 +273,4 @@ if (require.main === module) (async () => {
   }
   for (const a of APPS) { try { if (a.pc) { console.log(a.nome, JSON.stringify(await lerExe(a.url))); continue; } const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
 })();
-module.exports = { SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, resumo, whoisPt, diasCertificado };
+module.exports = { SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };

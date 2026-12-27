@@ -1,5 +1,5 @@
 const test = require("node:test"), a = require("node:assert");
-const { verificarApp, certificadoDoBloco, painel, verificar, lerWhois, hostsDeScripts, resumo } = require("./vigia.js");
+const { verificarApp, certificadoDoBloco, painel, verificar, lerWhois, hostsDeScripts } = require("./vigia.js"), { mensagens, semana, duracao } = require("./aviso.js");
 const s = { host: "exemplo.pt", nome: "Exemplo", marca: "Inês Digital" };
 const bom = "<title>Inês Digital</title><script src='https://cdn.a.com/x.js'></script>";
 const f = (o = {}) => ({ abrir: async () => ({ estado: 200, html: bom }), existe: async () => "sim", cert: async () => 60, whois: async () => ({ registado: true, dias: 200 }), dmarc: async () => true, ...o });
@@ -12,7 +12,7 @@ test("falha só avisa à segunda, uma vez, e avisa quando volta", async () => {
   r = await verificar(s, r.depois, f()); a.match(r.avisos[0], /voltou/);
   r = await verificar(s, r.depois, f()); a.equal(r.avisos.length, 0);
 });
-test("domínio desaparecido", async () => { const r = await verificar(s, { falhas: 1 }, f({ abrir: cai, existe: async () => "nao" })); a.match(r.avisos[0], /não existe/); });
+test("domínio desaparecido", async () => { const r = await verificar(s, { falhas: 1 }, f({ abrir: cai, existe: async () => "nao" })); a.match(r.avisos[0], /domínio em falta/); });
 test("erro 500 conta como em baixo", async () => { const r = await verificar(s, { falhas: 1 }, f({ abrir: async () => ({ estado: 500, html: "" }) })); a.match(r.avisos[0], /erro 500/); });
 test("página trocada avisa logo", async () => {
   let r = await verificar(s, {}, f({ abrir: async () => ({ estado: 200, html: bom + "<h1>SITE APREENDIDO</h1>" }) })); a.match(r.avisos[0], /trocada/);
@@ -25,16 +25,16 @@ test("certificado e domínio a acabar avisam uma vez", async () => {
   r = await verificar(s, { ...r.depois, diario: 0 }, g); a.equal(r.avisos.length, 0);
 });
 test("whois", () => { a.equal(lerWhois("x.pt - No Match").registado, false); a.ok(lerWhois("Expiration Date: 13/11/2099 21:50:37").dias > 1000); a.equal(lerWhois(""), null); });
-test("scripts e resumo", () => { a.deepEqual(hostsDeScripts(bom), ["cdn.a.com"]); a.match(resumo([{ s, d: {} }]), /1 de 1/); });
+test("scripts", () => { a.deepEqual(hostsDeScripts(bom), ["cdn.a.com"]); });
 
 test("app: mesma chave calada, chave diferente avisa logo, dúvida de rede não avisa", async () => {
   const app = { id: "x", nome: "X", url: "" }, l = (o) => ({ ler: async () => o });
   let r = await verificarApp(app, {}, l({ existe: true, tamanho: 9, chave: "aa" })); a.equal(r.avisos.length, 0); a.equal(r.depois.chave, "aa");
   r = await verificarApp(app, r.depois, l({ existe: true, tamanho: 10, chave: "aa" })); a.equal(r.avisos.length, 0);
-  const mau = await verificarApp(app, r.depois, l({ existe: true, tamanho: 10, chave: "bb" })); a.match(mau.avisos[0], /não está assinado/); a.equal(mau.depois.chave, "aa");
+  const mau = await verificarApp(app, r.depois, l({ existe: true, tamanho: 10, chave: "bb" })); a.match(mau.avisos[0], /não está assinada/); a.equal(mau.depois.chave, "aa");
   const rede = await verificarApp(app, r.depois, { ler: cai }); a.equal(rede.avisos.length, 0);
   let s1 = await verificarApp(app, r.depois, l({ existe: false })); a.equal(s1.avisos.length, 0);
-  s1 = await verificarApp(app, s1.depois, l({ existe: false })); a.match(s1.avisos[0], /transferência/);
+  s1 = await verificarApp(app, s1.depois, l({ existe: false })); a.match(s1.avisos[0], /descarregar/);
 });
 test("bloco de assinatura", () => {
   const lp = (b) => { const n = Buffer.alloc(4); n.writeUInt32LE(b.length); return Buffer.concat([n, b]); };
@@ -73,4 +73,12 @@ test("projetos fora da AW só na gestão, sem repetir identificadores", () => {
   const { SITES, APPS } = require("./vigia.js"), S = SITES.map(s => ({ s, d: {} })), A = APPS.map(s => ({ s, d: {} })), pub = painel(S, A, [], 1, true), ges = painel(S, A, [], 1, false);
   a.equal(/github|joao|kaizen|reelpick|rádio|debloat/i.test(JSON.stringify(pub)), false); a.equal(ges.itens.length, SITES.length + APPS.length);
   a.equal(new Set(ges.itens.map(i => i.id)).size, ges.itens.length);
+});
+
+test("Telegram: um aviso com passos e botão, vários juntos numa só mensagem, texto seguro", async () => {
+  const um = mensagens((await verificar(s, { falhas: 1 }, f({ abrir: cai }))).avisos); a.equal(um.length, 1);
+  a.match(um[0].text, /Urgente[\s\S]*o site não abre[\s\S]*O que fazer[\s\S]*1\. /); a.equal(um[0].reply_markup.inline_keyboard[0].length, 2); a.equal(um[0].disable_notification, false);
+  const m = mensagens(["🔴 A: x.\ny", "🟢 B: voltou.", "🔴 <C>: z."]); a.equal(m.length, 2); a.match(m[0].text, /2 avisos/); a.match(m[0].text, /&lt;C&gt;/); a.equal(m[1].disable_notification, true);
+  a.equal(duracao(80 * 6e4), "1 h 20 min"); a.equal(duracao(26 * 36e5), "1 dia e 2 h");
+  const w = semana([{ s, d: { hist: [100, 300], dominio: 40 } }, { s: { nome: "App" }, d: { problema: "sumiu" } }]); a.match(w.text, /1 de 2 serviços bem[\s\S]*App: transferência em falta[\s\S]*200 ms[\s\S]*40 dias/);
 });
