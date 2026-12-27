@@ -8,6 +8,7 @@ const net = require("node:net");
 /* marca: texto que a página tem sempre. Se desaparecer, alguém trocou a página (ou ela mudou de nome). */
 const SITES = [
   { host: "awdigital.pt", nome: "Site da AW", marca: "sites cuidados" },
+  { host: "awdigital.pt", caminho: "/academy/", nome: "AW Academy", marca: "academy_" },
   { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
   { host: "engenharia.awdigital.pt", nome: "Engenharia Aberta", marca: "Engenharia Informática Aberta" },
   { host: "educacao.awdigital.pt", nome: "Educação Aberta", marca: "Educação Básica Aberta" },
