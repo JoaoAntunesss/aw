@@ -191,7 +191,7 @@ function fios(entra){const P=document.querySelector(".palco"),b={left:0,top:0};
   for(const[l,s]of[[$("esq"),1],[$("drt"),-1]]){const L=[...l.querySelectorAll(".lista>li")],lb=sitio(l);
     L.forEach(li=>{const q=sitio(li.firstElementChild),y=q.top-b.top+q.height/2,id=li.firstElementChild.dataset.id,c=li.classList.contains("mal")?"mal":li.classList.contains("amb")?"amb":"";let d;
       if(largo){const x=(s>0?lb.right:lb.left)-b.left+s*10,yk=cy+(y-cy)*.62,[rx,ry]=rim(cx-s*R,yk),m=(rx-x)*.5;d=`M${rx} ${ry}C${rx-m} ${ry} ${x+m} ${y} ${x} ${y}`}
-      else{const g=Math.max(7,lb.left-b.left-9),x=q.left-b.left+3,[rx,ry]=rim(cx-R,cy+R*.75);d=`M${rx} ${ry}C${g} ${ry+30} ${g} ${ry+50} ${g} ${ry+120}V${y-10}Q${g} ${y} ${Math.max(g+2,x)} ${y}`}
+      else{const dir=lb.left>60?-1:1,g=dir>0?Math.max(7,lb.left-9):Math.min(innerWidth-7,lb.right+9),x=dir>0?q.left+3:q.right-1,[rx,ry]=rim(cx-dir*R,cy+R*.75);d=`M${rx} ${ry}C${g} ${ry+30} ${g} ${ry+50} ${g} ${ry+120}V${y-10}Q${g} ${y} ${dir>0?Math.max(g+2,x):Math.min(g-2,x)} ${y}`}
       F.push([d,c,id])})}
   if(largo){const n=sitio($("nums").parentElement),y=n.top-b.top;for(const s of[-1,1]){const x=cx+s*(n.width*.5-n.width*.125),[rx,ry]=rim(cx+s*R*.8,cy+R);F.push([`M${rx} ${ry}C${rx+s*60} ${ry+70} ${x} ${y-90} ${x} ${y}`,"",""])}}
   $("fios").innerHTML=F.map(([d,c,id],i)=>`<path class="b ${c}" data-f="${esc(id)}" pathLength="1" d="${d}"/><path class="p ${c}" pathLength="1" d="${d}" style="animation-delay:${(-i*1.37%5.5).toFixed(2)}s"/>`).join("");marca();
