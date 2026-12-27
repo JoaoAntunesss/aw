@@ -32,7 +32,7 @@ const hostsDeScripts = (html) => [...new Set([...html.matchAll(/<script\b[^>]*\b
 const dominioBase = (host) => host.split(".").slice(-2).join(".");
 
 async function abrir(url) {
-  const r = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "User-Agent": "AW-Vigia/1.0", "Cache-Control": "no-cache" } });
+  const r = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "User-Agent": "AW-Sentinela/1.0", "Cache-Control": "no-cache" } });
   return { estado: r.status, html: (await r.text()).slice(0, 2e6) };
 }
 
@@ -93,14 +93,14 @@ function certificadoDoBloco(bloco) {
   return crypto.createHash("sha256").update(parte(certs, 0)).digest("hex");
 }
 async function pedaco(url, a, b) {
-  const r = await fetch(url, { headers: { Range: `bytes=${a}-${b}`, "User-Agent": "AW-Vigia/1.0" }, signal: AbortSignal.timeout(20000) });
+  const r = await fetch(url, { headers: { Range: `bytes=${a}-${b}`, "User-Agent": "AW-Sentinela/1.0" }, signal: AbortSignal.timeout(20000) });
   if (r.status !== 206) throw new Error("sem intervalo: " + r.status);
   const cr = r.headers.get("content-range") || "";
   return { buf: Buffer.from(await r.arrayBuffer()), total: +cr.split("/")[1], url: r.url };
 }
 /* Só descarrega uns KB: o índice do zip diz onde está o bloco de assinatura. */
 async function lerApk(url) {
-  const c = await fetch(url, { headers: { Range: "bytes=0-3", "User-Agent": "AW-Vigia/1.0" }, signal: AbortSignal.timeout(20000) });
+  const c = await fetch(url, { headers: { Range: "bytes=0-3", "User-Agent": "AW-Sentinela/1.0" }, signal: AbortSignal.timeout(20000) });
   if (c.status === 404) return { existe: false };
   if (c.status !== 206) throw new Error("estado " + c.status);
   await c.arrayBuffer();
@@ -143,7 +143,7 @@ function painel(sites, apps, eventos, agora, publico) {
     cert: d.cert ?? null, ...(publico ? {} : { dominio: d.dominio ?? null, dmarc: d.dmarc ?? null, fora: d.scripts || [], cliente: !!s.cliente })
   }));
   const A = apps.map(({ s, d }) => ({ id: s.id, nome: s.nome, tipo: "app", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, tamanho: d.tamanho ?? null, assinada: !!d.chave && !d.problema, ...(publico ? {} : { chave: d.chave || null }) }));
-  const ids = new Set([...S, ...A].map(x => x.id));
+  const ids = new Set([...S, ...A].map(x => x.id).concat(publico ? [] : ["pecas", "mundo"]));
   return { agora, itens: [...S, ...A], eventos: (eventos || []).filter(e => ids.has(e.id)).slice(-(publico ? 8 : 25)) };
 }
 
@@ -212,7 +212,7 @@ async function verificar(site, antes = {}, f = {}) {
 
 function resumo(linhas) {
   const maus = linhas.filter(l => l.d.problema);
-  return `${maus.length ? "🔴" : "🟢"} Vigia da semana: ${linhas.length - maus.length} de ${linhas.length} serviços bem.\n` +
+  return `${maus.length ? "🔴" : "🟢"} Resumo da semana: ${linhas.length - maus.length} de ${linhas.length} serviços bem.\n` +
     linhas.map(({ s, d }) => `${d.problema ? "✗" : "✓"} ${s.host || s.nome}${d.problema ? " com problema" : ""}${d.dominio != null ? `, domínio renova em ${d.dominio} dias` : ""}`).join("\n");
 }
 

@@ -2,11 +2,11 @@
 <html lang="pt-PT"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vigia: a segurança dos sites e das apps da AW</title>
-<meta name="description" content="A Vigia da AW confirma de 10 em 10 minutos se os nossos sites abrem e não foram alterados, e se as apps continuam assinadas por nós.">
+<title>AW Sentinela: a segurança dos nossos sites e apps</title>
+<meta name="description" content="A AW Sentinela confirma de 10 em 10 minutos se os nossos sites abrem e não foram alterados, e se as apps mantêm a mesma assinatura. Junta também as fugas de dados e as falhas mais recentes no mundo.">
 <meta name="theme-color" content="#071536">
-<link rel="canonical" href="https://awdigital.pt/vigia/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="Vigia da AW"><meta property="og:url" content="https://awdigital.pt/vigia/"><meta property="og:image" content="https://awdigital.pt/img/og.jpg">
+<link rel="canonical" href="https://awdigital.pt/sentinela/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="AW Sentinela"><meta property="og:url" content="https://awdigital.pt/sentinela/"><meta property="og:image" content="https://awdigital.pt/img/og.jpg">
 <style>
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:500;font-display:swap;src:url(../fonts/geist-mono-latin-500-normal.woff2) format("woff2")}
@@ -22,11 +22,14 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}button{f
 .tres #cena{opacity:1}.tres .nucleo>*{display:none}.tres .nucleo{touch-action:pan-y;cursor:grab}.tres .nucleo:active{cursor:grabbing}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;width:100%}
 .logo{font-weight:800;font-size:24px;letter-spacing:-.04em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}.logo span{font-weight:500;letter-spacing:-.02em;color:var(--suave)}
+.abas{display:flex;gap:4px;padding:4px;border:1px solid var(--linha);border-radius:99px;background:rgb(7 21 54/.5)}.abas button{white-space:nowrap;min-height:40px;padding:0 18px;border-radius:99px;font-weight:500;color:var(--suave);transition:color .3s,background .3s}.abas button[aria-selected=true]{background:rgb(111 208 255/.17);color:var(--gelo)}
+#fios{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}#fios path{fill:none;stroke:var(--luz);stroke-width:1.1}#fios .b{opacity:.26;stroke-dasharray:1;transition:opacity .4s,stroke-width .4s}#fios .on.b{opacity:.95;stroke-width:1.6}#fios.esc .b:not(.on){opacity:.1}#fios .mal{stroke:var(--mal)}#fios .mal.b{opacity:.7}#fios .amb{stroke:var(--ambar)}
+#fios .p{stroke-width:2;stroke-linecap:round;stroke-dasharray:.035 1.2;stroke-dashoffset:.035;opacity:.95;animation:corre 5.5s linear infinite}@keyframes corre{from{stroke-dashoffset:.035}38%,to{stroke-dashoffset:-1.05}}
 .prox{color:var(--suave);font-size:15px;display:flex;gap:10px;align-items:baseline}.prox .n{color:var(--gelo);font-size:17px;min-width:4ch;text-align:right}
 main{flex:1;width:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(250px,1fr) minmax(400px,1.75fr) minmax(250px,1fr);gap:18px clamp(20px,2.6vw,48px);padding-bottom:26px}
 .centro{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .nucleo{position:relative;aspect-ratio:1;width:100%;max-width:max(280px,min(100%,calc(100dvh - 372px)));margin:0 auto;user-select:none}.nucleo canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:650;text-wrap:balance;margin-top:6px}[data-e=mal] h1{color:var(--mal)}[data-e=duvida] h1{color:var(--ambar)}.sob{text-align:center;color:var(--suave);min-height:1.45em}
+h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:650;text-wrap:balance;margin-top:6px}[data-e=mal] h1{color:var(--mal)}[data-e=duvida] h1{color:var(--ambar)}[data-aba=mundo] h1{color:inherit}.sob{text-align:center;color:var(--suave);min-height:1.45em}
 .lado{align-self:center;min-width:0}.lado h2{font-size:16px;font-weight:600;padding-bottom:10px}.lado .p+.p{margin-top:26px}
 .lista{list-style:none}.lista>li{border-top:1px solid var(--linha)}.lista>li:last-child{border-bottom:1px solid var(--linha)}
 .linha{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;min-height:52px;padding:6px 2px;position:relative;transition:padding .45s var(--sai)}
@@ -34,6 +37,7 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
 @media(hover:hover){.linha:hover::before{opacity:.07}}.aberto .linha::before{opacity:.13}.aberto .linha{padding-left:8px}
 .linha b{font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.linha .n{font-size:13.5px;color:var(--suave)}.mal .linha .n{color:var(--mal)}
 .dir{display:flex;align-items:center;gap:12px}.dir svg{width:62px;height:20px;overflow:visible}.dir rect{fill:var(--luz);opacity:.75}.dir rect.f{fill:var(--mal)}.sem .dir rect{fill:var(--suave)}
+.duas b,.duas i{display:block}.duas i{font-style:normal;font-size:13.5px;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.amb .ponto{background:var(--ambar);box-shadow:0 0 10px var(--ambar)}.fonte{display:inline-flex;min-height:44px;align-items:center}
 .ponto{width:8px;height:8px;border-radius:50%;background:var(--luz);box-shadow:0 0 10px var(--luz);justify-self:center}.mal .ponto{background:var(--mal);box-shadow:0 0 10px var(--mal);border-radius:2px;transform:rotate(45deg)}.sem .ponto{background:none;border:2px solid var(--suave);box-shadow:none}
 .base{grid-column:1/-1;display:grid;min-height:176px;border-top:1px solid var(--linha)}.base>*{grid-area:1/1;min-width:0}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}.nums div{padding:18px clamp(12px,2vw,32px)}.nums div+div{border-left:1px solid var(--linha)}.nums div:first-child{padding-left:0}
@@ -51,25 +55,28 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
 .f{border-top:1px solid var(--linha)}footer{padding-block:26px 40px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--suave);font-size:15px}footer a,footer button{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .antes .lado,.antes .base{visibility:hidden}
 @media(max-width:1020px){main{grid-template:auto/minmax(0,1fr) minmax(0,1fr);gap:26px 36px}.centro,.base{grid-column:1/-1}.centro{order:-2}.base{order:-1;border-bottom:1px solid var(--linha)}.lado{align-self:start}.nucleo{max-width:min(100%,56dvh)}.palco{min-height:0}.det{grid-template-columns:1fr 1fr}.det .graf,.det p.txt{grid-column:1/-1;grid-row:2}}
+@media(max-width:820px){header{flex-wrap:wrap;gap:0 16px;padding-top:6px}.abas{order:3;width:100%;margin:4px 0 6px}.abas button{flex:1;padding:0 8px}}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}.nucleo{max-width:min(100%,48dvh)}.nums{grid-template-columns:1fr 1fr}.nums div{padding:16px 0}.nums div:nth-child(even){padding-left:18px}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--linha)}.det{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.det .graf,.det p.txt{grid-row:auto}.det .cab{display:flex;justify-content:space-between;gap:16px;align-items:start}.fechar{margin:-8px 0 0}.baixo{grid-template-columns:minmax(0,1fr);gap:48px}.logo span{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){#fios .p{display:none}*{transition:none!important;animation:none!important}}
 </style></head><body data-e="espera">
 <div class="palco"><canvas id="cena" aria-hidden="true"></canvas>
-<header class="m"><a class="logo" href="../" aria-label="AW, voltar ao início">AW <span>Vigia</span></a><p class="prox" id="prox" hidden>Próxima verificação <span class="n" id="sub"></span></p></header>
-<main class="m">
+<svg id="fios" aria-hidden="true"></svg>
+<header class="m"><a class="logo" href="../" aria-label="AW, voltar ao início">AW <span>Sentinela</span></a><div class="abas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="ab-n" aria-selected="true" aria-controls="quadro" data-a="nossos">Nossos serviços</button><button type="button" role="tab" id="ab-m" aria-selected="false" tabindex="-1" aria-controls="quadro" data-a="mundo">Alertas do mundo</button></div><p class="prox" id="prox" hidden>Próxima verificação <span class="n" id="sub"></span></p></header>
+<main class="m" id="quadro" role="tabpanel" aria-labelledby="ab-n">
   <div class="lado" id="esq"></div>
-  <div class="centro"><div class="nucleo" id="vaga"><canvas id="c" aria-hidden="true"></canvas></div><h1 id="titulo" role="status">A ligar à Vigia</h1><p class="sob" id="sob"></p></div>
+  <div class="centro"><div class="nucleo" id="vaga"><canvas id="c" aria-hidden="true"></canvas></div><h1 id="titulo" role="status">A ligar à Sentinela</h1><p class="sob" id="sob"></p></div>
   <div class="lado" id="drt"></div>
   <div class="base"><dl class="nums" id="nums" hidden></dl><section class="det" id="det" aria-live="polite" hidden></section></div>
 </main>
 </div>
 <div class="f"><section class="m baixo">
-  <div><h2>O que a Vigia confirma</h2><ul class="faz">
+  <div><h2>O que a Sentinela confirma</h2><ul class="faz">
     <li><b>O site abre</b><span>Se falhar duas vezes seguidas, recebemos logo um aviso.</span></li>
-    <li><b>A página é a nossa</b><span>Se alguém trocar o conteúdo por outra mensagem, ou juntar código de um sítio desconhecido, a Vigia dá por isso.</span></li>
+    <li><b>A página é a nossa</b><span>Se alguém trocar o conteúdo por outra mensagem, ou juntar código de um sítio desconhecido, a Sentinela dá por isso.</span></li>
     <li><b>A ligação é segura</b><span>Confirma o certificado, que é o que faz aparecer o cadeado no navegador.</span></li>
     <li><b>O domínio está registado</b><span>Avisa 30 dias antes de acabar, para nenhum endereço se perder.</span></li>
-    <li><b>As apps foram assinadas por nós</b><span>Cada app leva uma assinatura que só nós podemos fazer. Se o ficheiro for trocado, a assinatura deixa de bater certo.</span></li>
+    <li><b>As apps mantêm a mesma assinatura</b><span>Cada app leva uma assinatura. Se o ficheiro for trocado por outro com uma assinatura diferente, a Sentinela avisa.</span></li>
+    <li><b>O que acontece lá fora</b><span>Compara as peças dos nossos sites e apps com as falhas conhecidas no mundo, para as corrigirmos a tempo.</span></li>
   </ul></div>
   <div><h2>Diário</h2><ul class="diario" id="diario"></ul></div>
 </section></div>
@@ -80,7 +87,7 @@ const $=i=>document.getElementById(i), CHAVE="AIzaSyBERdxp6p3bx_ADEOeoBgx80A-r4p
 const URLP="https://firestore.googleapis.com/v1/projects/aw-sites-e31c3/databases/(default)/documents/vigia/publico?key="+CHAVE;
 const PASSO=6e5, DIA=864e5, ATRASO=25*6e4, parado=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const CORES={luz:"111,208,255",mal:"255,122,122",suave:"157,185,227",gelo:"223,241,255"};
-let cena=null, vivo=false, D=null, escolhido=null, erro=false, ler=lerPublico, lidoEm=0;
+let cena=null, aba="nossos", D=null, escolhido=null, erro=false, ler=lerPublico, lidoEm=0;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pl=(n,s,p)=>n+" "+(n===1?s:p);
 const PROB={baixo:"Não abre",dominio:"Domínio em falta",trocada:"Página alterada",sumiu:"Transferência em falta",assinatura:"Assinatura errada"};
@@ -93,12 +100,13 @@ const velho=()=>D&&Date.now()-D.agora>ATRASO;
 async function lerPublico(){const r=await fetch(URLP,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return JSON.parse((await r.json()).fields.json.stringValue)}
 
 function estado(){
-  if(!D)return erro?{e:"duvida",t:"Sem ligação à Vigia",s:"Volta a tentar dentro de momentos."}:{e:"espera",t:"A ligar à Vigia",s:""};
+  if(!D)return erro?{e:"duvida",t:"Sem ligação à Sentinela",s:"Volta a tentar dentro de momentos."}:{e:"espera",t:"A ligar à Sentinela",s:""};
   if(velho())return{e:"duvida",t:"Sem dados recentes",s:"Última verificação às "+fmtH.format(D.agora)};
   const m=D.itens.filter(x=>!x.ok);
   return m.length?{e:"mal",t:m.length===1?m[0].nome+" precisa de atenção":m.length+" serviços precisam de atenção"}:{e:"bem",t:"Tudo a funcionar"};
 }
-function cabeca(){const s=estado();document.body.dataset.e=s.e;if($("titulo").textContent!==s.t)$("titulo").textContent=s.t;const m=D?D.itens.filter(x=>!x.ok):[];$("sob").textContent=s.s||(m.length===1?PROB[m[0].problema]||"Por confirmar":m.map(x=>x.nome+": "+(PROB[x.problema]||"por confirmar").toLowerCase()).join(". "));relogio();if(cena&&D)cena.dados(D,s.e)}
+function cabeca(){const s=estado();document.body.dataset.e=s.e;if($("titulo").textContent!==s.t)$("titulo").textContent=s.t;if(aba==="mundo"&&D&&D.mundo&&s.e!=="duvida"){const w=D.mundo,t=(w.falhas||[]).concat(w.fugas||[]).filter(x=>x.nosso||x.portugal).length;$("titulo").textContent=w.novas==null?"À espera das fontes":pl(w.novas,"falha nova esta semana","falhas novas esta semana");$("sob").textContent=t?pl(t,"alerta é sobre","alertas são sobre")+" tecnologia que usamos ou Portugal":"Nenhum alerta recente toca no que usamos";relogio();if(cena)cena.dados(D,s.e);return}
+  const m=D?D.itens.filter(x=>!x.ok):[];$("sob").textContent=s.s||(m.length===1?PROB[m[0].problema]||"Por confirmar":m.map(x=>x.nome+": "+(PROB[x.problema]||"por confirmar").toLowerCase()).join(". "));relogio();if(cena&&D)cena.dados(D,s.e)}
 function relogio(){const on=D&&!velho();$("prox").hidden=!on;if(!on)return;const f=Math.max(0,D.agora+PASSO-Date.now());$("sub").textContent=f>0?Math.floor(f/6e4)+":"+String(Math.floor(f/1e3)%60).padStart(2,"0"):"agora"}
 
 /* ---- Tudo sai do núcleo: o painel parte do centro da esfera e assenta no seu lugar, com um rasto de luz a acompanhar ---- */
@@ -115,7 +123,7 @@ function conta(el,fim,casas=0){const m=v=>v.toFixed(casas).replace(".",",");if(p
 function linhas(x){const L=[],d=(k,v,a)=>L.push(`<dt>${k}</dt><dd class="${a?"at":""}">${v}</dd>`);
   if(!x.ok)d("Problema",esc(PROB[x.problema]||"Por confirmar"),1);
   if(x.tipo==="site"){
-    if(x.ativo!=null)d(x.medidas>=144?"Disponível nas últimas 24 horas":"Disponível desde que a Vigia o segue",String(x.ativo).replace(".",",")+"%");
+    if(x.ativo!=null)d(x.medidas>=144?"Disponível nas últimas 24 horas":"Disponível desde o início",String(x.ativo).replace(".",",")+"%");
     if(x.media!=null)d("Tempo médio a responder",x.media+" ms");
     if(x.cert!=null)d("Certificado válido por",pl(x.cert,"dia","dias"),x.cert<=10);
     if(x.dominio!=null)d("Domínio pago por",pl(x.dominio,"dia","dias"),x.dominio<=30);
@@ -126,34 +134,79 @@ function linhas(x){const L=[],d=(k,v,a)=>L.push(`<dt>${k}</dt><dd class="${a?"at
 const casasDe=v=>v%1?1:0;
 const valor=x=>!x.ok?PROB[x.problema]||"Atenção":x.tipo==="app"?(x.assinada?"Assinada":"Por confirmar"):x.ms!=null?x.ms+" ms":"À espera";
 const mini=x=>{const h=(x.hist||[]).slice(-20);if(!h.length)return"";const M=Math.max(300,...h);return`<svg viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">${h.map((v,i)=>{const a=v<0?20:Math.max(2,20*Math.sqrt(v/M));return`<rect class="${v<0?"f":""}" x="${(20-h.length+i)*3}" y="${20-a}" width="1.6" height="${a}"/>`}).join("")}</svg>`};
+const dia=d=>new Date(d+"T12:00:00Z").toLocaleDateString("pt-PT",{day:"numeric",month:"short"}).replace(".","").replace(" de "," ");
+const gente=n=>n>=1e6?[+(n/1e6).toFixed(n>=1e7?0:1),n>=1.95e6?"milhões":"milhão"]:n>=1e3?[Math.round(n/1e3),"mil"]:[n,""];
+const NIV=["","Baixa","Média","Alta","Crítica"];
+/* tudo o que se pode abrir na aba do mundo, com a mesma forma */
+function doMundo(){const w=D&&D.mundo;if(!w)return{f:[],u:[],n:[]};
+  const n=[...new Map((w.nossas||[]).map(x=>["n:"+x.n+x.v,x])).entries()].map(([id,x])=>({id,nome:x.n,sub:x.onde.join(", "),val:NIV[x.nivel],c:x.nivel>=3?"mal":"amb",x,t:"n"}));
+  return{f:(w.falhas||[]).map(x=>({id:"f:"+x.id,nome:x.nome,sub:x.tipo,val:dia(x.dia),c:x.nosso?"amb":"",x,t:"f"})),u:(w.fugas||[]).slice(0,n.length?3:6).map(x=>({id:"u:"+x.id,nome:x.nome,sub:String(gente(x.contas)[0]).replace(".",",")+" "+(gente(x.contas)[1]+(x.contas>=1e6?" de":"")+" contas").trim(),val:dia(x.dia),c:x.nosso||x.portugal?"amb":"",x,t:"u"})),n:n.slice(0,5)}}
+function painelMundo(){const g=(t,l)=>l.length?`<div class="p"><h2>${t}</h2><ul class="lista">${l.map(x=>`<li class="${x.c} ${x.id===escolhido?"aberto":""}"><button class="linha" type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===escolhido}"><span class="ponto"></span><span class="duas"><b>${esc(x.nome)}</b><i>${esc(x.sub)}</i></span><span class="n">${esc(x.val)}</span></button></li>`).join("")}</ul></div>`:"";
+  const m=doMundo();$("esq").innerHTML=g("Falhas a ser usadas em ataques",m.f);$("drt").innerHTML=g("As nossas peças por atualizar",m.n)+g("Fugas de dados",m.u);
+  const w=D.mundo||{},N=[];if(w.fugas30!=null)N.push(["nv",w.fugas30,"","Fugas de dados em 30 dias"]);if(w.contas!=null){const q=gente(w.contas);N.push(["ct",q[0],q[1],"Contas expostas em 30 dias"])}if(w.pecas!=null)N.push(["pc",w.pecas,"","Peças nossas comparadas"]);
+  N.push(["to",(w.falhas||[]).concat(w.fugas||[]).filter(x=>x.nosso||x.portugal).length,"","Alertas para termos em conta"]);poeNumeros(N)}
+function detalheMundo(){const m=doMundo(),i=[...m.f,...m.u,...m.n].find(k=>k.id===escolhido);if(!i)return;const x=i.x,d=(k,v,a)=>`<dt>${k}</dt><dd class="${a?"at":""}">${v}</dd>`;let t,l,u="";
+  if(i.t==="f"){t=`${esc(x.tipo)}. ${x.nosso?"É tecnologia que usamos ou que os nossos visitantes usam, por isso convém ter tudo atualizado.":"Não é tecnologia que usemos."}`;l=d("Em ataques desde",dia(x.dia))+d("Usada para pedir resgates",x.resgate?"Sim":"Não se sabe",x.resgate)+d("Referência",`<span class="n">${esc(x.id)}</span>`);u="https://nvd.nist.gov/vuln/detail/"+encodeURIComponent(x.id)}
+  else if(i.t==="u"){t=`${x.dados.length?"Saíram "+esc(x.dados.join(", "))+".":"Saíram dados de clientes."} ${x.dados.includes("palavras-passe")?"Quem lá tem conta deve mudar a palavra-passe, e não a repetir noutros sítios.":"Quem lá tem conta deve desconfiar de mensagens em nome desta empresa."}`;l=d("Contas expostas",x.contas.toLocaleString("pt-PT"))+d("Conhecida desde",dia(x.dia))+(x.dominio?d("Site",esc(x.dominio)):"");u="https://haveibeenpwned.com/Breach/"+encodeURIComponent(x.id)}
+  else{t=`${pl(x.quantas,"falha conhecida","falhas conhecidas")} nesta versão. ${x.corrige?`Resolve-se ao atualizar para a ${esc(x.corrige)} ou mais recente.`:"Ainda não há uma versão que as resolva todas."}`;l=d("Gravidade",NIV[x.nivel],x.nivel>=3)+d("Versão que usamos",esc(x.v))+d("Onde",esc(x.onde.join(", ")));u=`https://osv.dev/list?q=${encodeURIComponent(x.n)}`}
+  $("det").innerHTML=`<div class="cab"><div><h2>${esc(i.nome)}</h2></div><button class="fechar" type="button">Fechar</button></div><div class="graf"><p class="txt">${t}</p><a class="fonte" href="${u}" target="_blank" rel="noopener">Ver na fonte</a></div><dl>${l}</dl>`}
 function painel(){
+  if(aba==="mundo"&&D){painelMundo();if(escolhido)detalheMundo();diario();fios();return}
   const foco=document.activeElement?.dataset?.id,V=velho(),S=D?D.itens.filter(x=>x.tipo==="site"):[],A=D?D.itens.filter(x=>x.tipo==="app"):[];
   const g=(t,l)=>l.length?`<div class="p"><h2>${t}</h2><ul class="lista">${l.map(x=>`<li class="${V?"sem":x.ok?(x.visto?"":"sem"):"mal"} ${x.id===escolhido?"aberto":""}"><button class="linha" type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===escolhido}"><span class="ponto"></span><b>${esc(x.nome)}</b><span class="dir">${x.ok?mini(x):""}<span class="n">${esc(valor(x))}</span></span></button></li>`).join("")}</ul></div>`:"";
   $("esq").innerHTML=g("Sites",S.filter(x=>!x.cliente))+g("Clientes",S.filter(x=>x.cliente));$("drt").innerHTML=g("Apps",A);
   if(foco)document.querySelector(`[data-id="${CSS.escape(foco)}"]`)?.focus();
-  const ev=D?[...D.eventos].reverse():[];
+  diario();if(D)numeros(S,A);if(escolhido)detalhe();fios();
+}
+function diario(){const ev=D?[...D.eventos].reverse():[];
   $("diario").innerHTML=ev.length?ev.map(e=>`<li><time class="n" datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString("pt-PT",{timeZone:"Europe/Lisbon",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</time>${esc(e.texto.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,"").split("\n")[0])}</li>`).join(""):'<li class="vazio">Ainda não houve nada a assinalar. As falhas e as recuperações aparecem aqui.</li>';
-  if(D)numeros(S,A);if(escolhido)detalhe();
 }
 function numeros(S,A){const med=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:null,N=[],at=med(S.filter(x=>x.ativo!=null).map(x=>x.ativo)),ms=med(S.filter(x=>x.media!=null&&x.ok).map(x=>x.media)),ce=S.filter(x=>x.cert!=null).map(x=>x.cert);
   const h=Math.max(0,...S.map(x=>x.medidas||0));
   if(at!=null)N.push(["at",Math.floor(at*10)/10,"%",h>=144?"Sites no ar, últimas 24 horas":"Sites no ar, desde o início"]);if(ms!=null)N.push(["ms",Math.round(ms),"ms","Tempo médio a responder"]);
-  if(ce.length)N.push(["ce",Math.min(...ce),"dias","Certificado que acaba primeiro"]);N.push(["ap",A.filter(x=>x.assinada).length,"de "+A.length,"Apps com a nossa assinatura"]);
-  const el=$("nums"),k=N.map(x=>x[0]+x[2]+x[3]).join();if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=N.map(x=>`<div style="display:flex;flex-direction:column-reverse"><dt>${x[3]}</dt><dd><span data-n="${x[0]}">0</span><small>${x[2]}</small></dd></div>`).join("")}
+  if(ce.length)N.push(["ce",Math.min(...ce),"dias","Certificado que acaba primeiro"]);N.push(["ap",A.filter(x=>x.assinada).length,"de "+A.length,"Apps com a assinatura certa"]);
+  poeNumeros(N)}
+function poeNumeros(N){const el=$("nums"),k=N.map(x=>x[0]+x[2]+x[3]).join();if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=N.map(x=>`<div style="display:flex;flex-direction:column-reverse"><dt>${x[3]}</dt><dd><span data-n="${x[0]}">0</span><small>${x[2]}</small></dd></div>`).join("")}
   N.forEach(x=>conta(el.querySelector(`[data-n=${x[0]}]`),x[1],casasDe(x[1])));if(!escolhido)el.hidden=false}
 function detalhe(){const x=D.itens.find(i=>i.id===escolhido);if(!x)return;const h=x.hist||[],M=Math.max(300,...h),n=144,u=x.visto||D.agora;
-  const txt=x.ok?(x.assinada?"O ficheiro que se descarrega é o verdadeiro: tem a nossa assinatura, e ninguém a consegue copiar sem a nossa chave.":"Ainda não foi possível confirmar a assinatura."):"O ficheiro não está como devia. Não instales esta app até isto ficar resolvido.";
+  const txt=x.ok?(x.assinada?"O ficheiro que se descarrega tem a mesma assinatura das versões anteriores.":"Ainda não foi possível confirmar a assinatura."):"O ficheiro não está como devia. Não instales esta app até isto ficar resolvido.";
   $("det").innerHTML=`<div class="cab"><div><h2>${esc(x.nome)}</h2>${x.tipo==="site"&&x.id.includes(".")?`<p class="end">${esc(x.id)}</p>`:""}</div><button class="fechar" type="button">Fechar</button></div>`+
   (x.tipo==="site"?`<div class="graf"><svg viewBox="0 0 ${n*5} 100" preserveAspectRatio="none" role="img" aria-label="Tempo de resposta nas últimas 24 horas">${h.map((v,i)=>{const a=v<0?100:Math.max(3,94*Math.sqrt(v/M));return`<rect class="${v<0?"f":""}" data-i="${i}" x="${(n-h.length+i)*5}" y="${100-a}" width="3" height="${a}" style="animation-delay:${250+i*3}ms"/>`}).join("")}</svg><div class="eixo n"><span>há 24 h</span><span>há 12 h</span><span>agora</span></div><span class="leitura n"></span></div>`:`<p class="txt">${txt}</p>`)+`<dl>${linhas(x)}</dl>`;
   const G=$("det").querySelector(".graf");if(G){const L=G.querySelector(".leitura"),sv=G.querySelector("svg");sv.onpointermove=e=>{const b=sv.getBoundingClientRect(),i=Math.floor((e.clientX-b.left)/b.width*n)-(n-h.length);if(i<0||i>=h.length){L.classList.remove("v");return}L.textContent=fmtH.format(u-(h.length-1-i)*PASSO)+(h[i]<0?" não abriu":" "+h[i]+" ms");L.classList.add("v")};sv.onpointerleave=()=>L.classList.remove("v")}}
 let vez=0;
 async function escolher(id){const novo=escolhido===id?null:id,eu=++vez,sair=$("det").hidden?$("nums"):$("det");escolhido=novo;
   document.querySelectorAll(".lista>li").forEach(li=>{const b=li.firstElementChild,a=b.dataset.id===novo;li.classList.toggle("aberto",a);b.setAttribute("aria-pressed",a)});
-  acorda();if(cena)cena.escolher(novo);await volta(sair);if(eu!==vez)return;
-  if(novo){$("nums").hidden=true;$("det").hidden=false;detalhe();sai($("det"));const b=$("det").getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)$("det").scrollIntoView({block:"end",behavior:parado?"auto":"smooth"})}
+  acorda();marca();if(cena)cena.escolher(aba==="nossos"?novo:null);await volta(sair);if(eu!==vez)return;
+  if(novo){$("nums").hidden=true;$("det").hidden=false;aba==="mundo"?detalheMundo():detalhe();sai($("det"));const b=$("det").getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)$("det").scrollIntoView({block:"end",behavior:parado?"auto":"smooth"})}
   else{$("det").hidden=true;$("det").innerHTML="";$("nums").hidden=false;[...$("nums").children].forEach((e,i)=>sai(e,i*60))}}
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".linha");if(b)return escolher(b.dataset.id);if(e.target.closest(".fechar"))escolher(escolhido)});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&escolhido)escolher(escolhido)});
+
+/* ---- Ligações: um fio do núcleo a cada linha, com luz a correr do centro para fora ---- */
+function fios(entra){const P=document.querySelector(".palco"),b={left:0,top:0};
+  /* posição no lugar final, mesmo que o painel ainda esteja a caminho */
+  const sitio=e=>{let x=0,y=0,n=e;while(n&&n!==P){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{left:x,top:y,width:e.offsetWidth,height:e.offsetHeight,right:x+e.offsetWidth}},v=sitio($("vaga"));if(!D||document.body.classList.contains("antes")||!v.width){$("fios").innerHTML="";return}
+  const cx=v.left-b.left+v.width/2,cy=v.top-b.top+v.height/2,R=v.width/2*.9,largo=innerWidth>1020,F=[];
+  const rim=(x,y)=>{const a=Math.atan2(y-cy,x-cx);return[cx+Math.cos(a)*R,cy+Math.sin(a)*R]};
+  for(const[l,s]of[[$("esq"),1],[$("drt"),-1]]){const L=[...l.querySelectorAll(".lista>li")],lb=sitio(l);
+    L.forEach(li=>{const q=sitio(li.firstElementChild),y=q.top-b.top+q.height/2,id=li.firstElementChild.dataset.id,c=li.classList.contains("mal")?"mal":li.classList.contains("amb")?"amb":"";let d;
+      if(largo){const x=(s>0?lb.right:lb.left)-b.left+s*10,yk=cy+(y-cy)*.62,[rx,ry]=rim(cx-s*R,yk),m=(rx-x)*.5;d=`M${rx} ${ry}C${rx-m} ${ry} ${x+m} ${y} ${x} ${y}`}
+      else{const g=Math.max(7,lb.left-b.left-9),x=q.left-b.left+3,[rx,ry]=rim(cx-R,cy+R*.75);d=`M${rx} ${ry}C${g} ${ry+30} ${g} ${ry+50} ${g} ${ry+120}V${y-10}Q${g} ${y} ${Math.max(g+2,x)} ${y}`}
+      F.push([d,c,id])})}
+  if(largo){const n=sitio($("nums").parentElement),y=n.top-b.top;for(const s of[-1,1]){const x=cx+s*(n.width*.5-n.width*.125),[rx,ry]=rim(cx+s*R*.8,cy+R);F.push([`M${rx} ${ry}C${rx+s*60} ${ry+70} ${x} ${y-90} ${x} ${y}`,"",""])}}
+  $("fios").innerHTML=F.map(([d,c,id],i)=>`<path class="b ${c}" data-f="${esc(id)}" pathLength="1" d="${d}"/><path class="p ${c}" pathLength="1" d="${d}" style="animation-delay:${(-i*1.37%5.5).toFixed(2)}s"/>`).join("");marca();
+  if(entra&&!parado)$("fios").querySelectorAll(".b").forEach((p,i)=>p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1100,delay:300+i*55,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
+function marca(){$("fios").classList.toggle("esc",!!escolhido);$("fios").querySelectorAll(".b").forEach(p=>p.classList.toggle("on",!!escolhido&&p.dataset.f===escolhido))}
+let rf=0;new ResizeObserver(()=>{cancelAnimationFrame(rf);rf=requestAnimationFrame(()=>fios())}).observe(document.querySelector(".palco"));
+
+/* ---- Abas: o que está volta ao núcleo e o que vem sai de lá ---- */
+let muda=0;
+async function trocar(a){if(a===aba||!D)return;const eu=++muda;aba=a;document.body.dataset.aba=a;for(const b of document.querySelectorAll(".abas button")){const s=b.dataset.a===a;b.setAttribute("aria-selected",s);b.tabIndex=s?0:-1;if(s)$("quadro").setAttribute("aria-labelledby",b.id)}
+  escolhido=null;if(cena)cena.escolher(null);$("fios").animate([{opacity:1},{opacity:0}],{duration:parado?0:220,fill:"forwards"});
+  await Promise.all([$("esq"),$("drt"),$("det").hidden?$("nums"):$("det")].map(volta));if(eu!==muda)return;
+  $("det").hidden=true;$("det").innerHTML="";$("nums").hidden=false;$("nums").dataset.k="";cabeca();painel();$("fios").getAnimations().forEach(x=>x.cancel());partes().forEach((e,i)=>sai(e,i*45));fios(true)}
+document.querySelector(".abas").onclick=e=>{const b=e.target.closest("button");if(b)trocar(b.dataset.a)};
+document.querySelector(".abas").onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;const b=document.querySelector('.abas button[aria-selected=false]');b.focus();trocar(b.dataset.a)};
 
 /* ---- Mostrador: um relógio de 24 horas. Cada anel é um site e cada risco é uma verificação verdadeira;
    quanto mais comprido, mais o site demorou a responder. Por fora, um selo por cada app. ---- */
@@ -212,16 +265,16 @@ cv.addEventListener("click",e=>{const b=cv.getBoundingClientRect(),px=e.clientX-
 async function gestao(manual){const m=$("gmsg");try{if(manual)m.textContent="A confirmar a tua conta";
   const b="https://www.gstatic.com/firebasejs/10.12.2/",[P,A,F]=await Promise.all(["app","auth","firestore"].map(n=>import(b+`firebase-${n}.js`)));
   const app=P.initializeApp({apiKey:CHAVE,authDomain:"aw-sites-e31c3.firebaseapp.com",projectId:"aw-sites-e31c3",appId:"1:235001912200:web:6c32f43eefaef83785783d"}),au=A.getAuth(app);await au.authStateReady();
-  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-vigia");return}
+  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-sentinela");return}
   const db=F.getFirestore(app);ler=async()=>JSON.parse((await F.getDoc(F.doc(db,"vigia","gestao"))).data().json);const d=await ler();
-  D=d;m.textContent="A mostrar tudo, clientes incluídos.";$("gestao").hidden=true;localStorage.setItem("aw-vigia","1");mostra()}
-  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-vigia")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
+  D=d;m.textContent="A mostrar tudo, clientes incluídos.";$("gestao").hidden=true;localStorage.setItem("aw-sentinela","1");mostra()}
+  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-sentinela")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
 $("gestao").onclick=()=>gestao(true);
 
 /* Entrada: espera pelos dados e pelo 3D e só então os painéis saem do núcleo, um a seguir ao outro */
 let pronto3d=false,aberta=false;const partes=()=>[$("esq"),$("drt")].flatMap(l=>[...l.querySelectorAll("h2,.lista>li")]).concat([...$("nums").children]);
 document.body.classList.add("antes");
-function abre(){if(aberta||!D||!pronto3d)return;aberta=true;document.body.classList.remove("antes");partes().forEach((e,i)=>sai(e,350+i*55))}
+function abre(){if(aberta||!D||!pronto3d)return;aberta=true;document.body.classList.remove("antes");fios(true);partes().forEach((e,i)=>sai(e,350+i*55))}
 setTimeout(()=>{pronto3d=true;abre()},4000);
 let ultima=0;
 function mostra(){cabeca();painel();acorda();
@@ -231,6 +284,6 @@ function mostra(){cabeca();painel();acorda();
 async function atualiza(){lidoEm=Date.now();try{D=await ler();erro=false}catch(e){erro=true}mostra()}
 setInterval(()=>{if(document.hidden)return;if(D){relogio();acorda()}cabeca();const depois=D?D.agora+PASSO+2e4:0;if(Date.now()>depois&&Date.now()-lidoEm>3e4)atualiza()},1000);
 document.fonts?.ready.then(acorda);
-atualiza().then(()=>{try{if(localStorage.getItem("aw-vigia"))gestao(false)}catch(e){}});
+atualiza().then(()=>{try{if(localStorage.getItem("aw-sentinela"))gestao(false)}catch(e){}});
 })();
 </script></body></html>

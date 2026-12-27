@@ -31,12 +31,12 @@ function lerHibp(j) {
     id: b.Name, nome: b.Title.slice(0, 60), dominio: b.Domain || "", contas: b.PwnCount, dados: dadosDe(b.DataClasses), dia: b.AddedDate.slice(0, 10), nosso: doDominio((b.Domain || "").toLowerCase(), SERVICOS), portugal: /\.pt$/i.test(b.Domain || "") }));
 }
 /* Mostra as mais recentes, mas nunca deixa cair uma que nos toque nos últimos 45 dias. */
-function escolhe(l, n, agora) { const lim = new Date(agora - 45 * 864e5).toISOString().slice(0, 10), nossas = l.filter(x => (x.nosso || x.portugal) && x.dia >= lim).slice(0, 3); return [...new Set([...nossas, ...l])].slice(0, n).sort((a, b) => b.dia.localeCompare(a.dia)); }
+function escolhe(l, n, agora) { const lim = new Date(agora - 45 * 864e5).toISOString().slice(0, 10), nossas = l.filter(x => (x.nosso || x.portugal) && x.dia >= lim).slice(0, 3); const nomes = new Set(); return [...new Set([...nossas, ...l])].filter(x => !nomes.has(x.nome || x.id) && nomes.add(x.nome || x.id)).slice(0, n).sort((a, b) => b.dia.localeCompare(a.dia)); }
 
 function todasAsPecas() {
   const l = LOCK.packages, vivo = PECAS.filter(p => !(p.o.length === 1 && p.o[0] === "Servidor da AW"));
   for (const [k, v] of Object.entries(l)) if (k && !v.dev && v.version) vivo.push({ n: k.split("node_modules/").pop(), e: "npm", v: v.version, o: ["Servidor da AW"] });
-  return vivo;
+  const visto = new Set(); return vivo.filter(p => { const k = p.n + p.v + p.o; return visto.has(k) ? false : visto.add(k); });
 }
 const NIVEL = { CRITICAL: 4, HIGH: 3, MODERATE: 2, LOW: 1 };
 const maior = (a, b) => { const p = v => v.split(/[.-]/).map(x => (/^\d+$/.test(x) ? +x : -1)), x = p(a), y = p(b); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
@@ -70,7 +70,7 @@ async function verMundo(antes = {}, agora = Date.now()) {
     visto: kev || hibp ? agora : antes.visto || null,
     falhas: kev ? escolhe(kev, 6, agora) : antes.falhas || [], fugas: hibp ? escolhe(hibp, 6, agora) : antes.fugas || [],
     novas: kev ? kev.filter(x => x.dia >= semana).length : antes.novas ?? null, contas: hibp ? hibp.filter(x => x.dia >= mes).reduce((a, b) => a + b.contas, 0) : antes.contas ?? null,
-    pecas: osv ? osv.total : antes.pecas ?? null, vistoPecas: osv ? agora : antes.vistoPecas || null, nossas: osv ? osv.falhas : antes.nossas || []
+    fugas30: hibp ? hibp.filter(x => x.dia >= mes).length : antes.fugas30 ?? null, pecas: osv ? osv.total : antes.pecas ?? null, vistoPecas: osv ? agora : antes.vistoPecas || null, nossas: osv ? osv.falhas : antes.nossas || []
   };
   /* Avisos: só o que é novo e nos toca. Na primeira vez, um resumo em vez de uma chuva de mensagens. */
   const avisos = [], sabidos = new Set(antes.sabidos || []), chaves = [], primeira = !antes.sabidos;
@@ -86,6 +86,6 @@ async function verMundo(antes = {}, agora = Date.now()) {
   return { d, avisos };
 }
 /* O que qualquer pessoa pode ver: as notícias. As nossas falhas nunca saem daqui. */
-const paraTodos = (d) => ({ visto: d.visto, falhas: d.falhas, fugas: d.fugas, novas: d.novas, contas: d.contas, pecas: d.pecas, vistoPecas: d.vistoPecas });
+const paraTodos = (d) => ({ visto: d.visto, falhas: d.falhas, fugas: d.fugas, novas: d.novas, contas: d.contas, fugas30: d.fugas30, pecas: d.pecas, vistoPecas: d.vistoPecas });
 module.exports = { verMundo, lerKev, lerHibp, juntar, paraTodos, maior, escolhe };
 if (require.main === module) verMundo().then(({ d, avisos }) => { console.log(JSON.stringify(paraTodos(d), null, 1)); console.log(JSON.stringify(d.nossas)); avisos.forEach(a => console.log("AVISO", a.texto)); });
