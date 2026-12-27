@@ -322,6 +322,27 @@ exports.avisoDominios = onSchedule({ schedule: "every day 09:00", timeZone: "Eur
   }
 });
 
+/* Vigia de sites (functions/vigia.js): de 10 em 10 minutos vê os sites da AW e dos clientes e avisa no Telegram só
+   quando algo muda. À segunda-feira às 09:00 manda um resumo, para se saber que a vigia está viva. */
+const vigia = require("./vigia.js");
+exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europe/Lisbon", region: "europe-west1", memory: "256MiB", timeoutSeconds: 120, maxInstances: 1, secrets: [TG_TOKEN, TG_CHAT] }, async () => {
+  const col = admin.firestore().collection("vigia");
+  const linhas = await Promise.all(vigia.SITES.map(async (s) => {
+    const ref = col.doc(s.host), antes = (await ref.get()).data() || {};
+    try {
+      const { avisos, depois } = await vigia.verificar(s, antes);
+      for (const a of avisos) await avisar(`AW Vigia\n${a}`);
+      await ref.set(depois);
+      return { s, d: depois };
+    } catch (e) { console.error("vigia", s.host, e); return { s, d: antes }; }
+  }));
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", weekday: "short", hour: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const dia = `${p.year}-${p.month}-${p.day}`, geral = col.doc("_resumo");
+  if (p.weekday === "Mon" && +p.hour >= 9 && (await geral.get()).data()?.dia !== dia) {
+    await avisar(`AW Vigia\n${vigia.resumo(linhas)}`); await geral.set({ dia });
+  }
+});
+
 /* lerLink: para o construtor do primeiro ecrã do site. Recebe o link do negócio do visitante (site, Facebook, Google
    Maps…) e devolve o nome, uma imagem e a cor da marca que a própria página anuncia (Open Graph e theme-color).
    Só aceita endereços públicos (nada da rede interna), segue no máximo 4 redireções, desiste ao fim de 7 s e lê no
