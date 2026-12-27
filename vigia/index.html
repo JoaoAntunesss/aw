@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vigia: a segurança dos sites e das apps da AW</title>
+<meta name="description" content="A Vigia da AW confirma de 10 em 10 minutos se os nossos sites abrem e não foram alterados, e se as apps continuam assinadas por nós.">
+<meta name="theme-color" content="#071536">
+<link rel="canonical" href="https://awdigital.pt/vigia/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Vigia da AW"><meta property="og:url" content="https://awdigital.pt/vigia/"><meta property="og:image" content="https://awdigital.pt/img/og.jpg">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:500;font-display:swap;src:url(../fonts/geist-mono-latin-500-normal.woff2) format("woff2")}
+:root{--fundo:#071536;--fundo2:#0b1f4d;--gelo:#dff1ff;--suave:#9db9e3;--linha:#24427f;--luz:#6fd0ff;--ambar:#ffc05c;--mal:#ff7a7a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--fundo)}
+body{color:var(--gelo);font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(70vmax 70vmax at 32% 38vh,var(--fundo2),transparent 70%) no-repeat,var(--fundo);min-height:100dvh}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px;border-radius:6px}
+.n{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-variant-numeric:tabular-nums}
+.m{max-width:1400px;margin:auto;padding-inline:max(3.4vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.04em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}.logo span{font-weight:500;letter-spacing:-.02em;color:var(--suave)}
+.voz{min-height:44px;padding:0 18px;border:1px solid var(--linha);border-radius:99px;display:inline-flex;align-items:center;gap:10px;font-weight:500;transition:border-color .2s,background .2s}.voz svg{width:18px;height:18px}
+.voz[aria-pressed=true]{background:var(--luz);border-color:var(--luz);color:#04112e}
+main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);gap:clamp(24px,4vw,72px);align-items:center;min-height:calc(100dvh - 76px);padding-bottom:40px}
+.mostrador{position:relative;aspect-ratio:1;width:100%;max-width:min(80dvh,760px);margin:auto}
+.mostrador canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.centro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:31%}
+h1{font-size:clamp(21px,2.45vw,37px);line-height:1.05;letter-spacing:-.03em;font-weight:650;text-wrap:balance}
+.centro p{color:var(--suave);font-size:clamp(12px,1vw,15px);line-height:1.35;margin-top:10px}.centro .n{display:block;color:var(--gelo);font-size:clamp(17px,1.6vw,24px);margin-top:2px}
+[data-e=mal] h1{color:var(--mal)}[data-e=duvida] h1{color:var(--ambar)}
+.lista{list-style:none}.lista>li{border-top:1px solid var(--linha)}.lista>li:last-child{border-bottom:1px solid var(--linha)}
+.linha{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;min-height:56px;padding:8px 4px;transition:background .2s}
+@media(hover:hover){.linha:hover{background:rgb(111 208 255/.07)}.voz:hover{border-color:var(--luz)}}
+.ponto{width:9px;height:9px;border-radius:50%;background:var(--luz);box-shadow:0 0 12px var(--luz);justify-self:center}.mal .ponto{background:var(--mal);box-shadow:0 0 12px var(--mal);border-radius:2px;transform:rotate(45deg)}.sem .ponto{background:none;border:2px solid var(--suave);box-shadow:none}
+.linha b{font-weight:600;letter-spacing:-.01em}.linha .n{font-size:14px;color:var(--suave)}.mal .linha .n{color:var(--mal)}
+.mais{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}.mais>div{overflow:hidden;visibility:hidden;transition:visibility .3s}.aberto .mais{grid-template-rows:1fr}.aberto .mais>div{visibility:visible}
+.mais dl{display:grid;grid-template-columns:1fr auto;gap:7px 20px;padding:2px 4px 18px 32px;font-size:15px}.mais dt{color:var(--suave)}.mais dd{text-align:right}.mais dd.at{color:var(--ambar)}
+.grupo{font-weight:600;margin:26px 0 10px}.grupo:first-child{margin-top:0}
+.baixo{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);gap:clamp(24px,4vw,72px);padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--linha)}
+h2{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-weight:650;margin-bottom:22px;text-wrap:balance}
+.faz{list-style:none;display:grid;gap:18px;max-width:62ch}.faz b{display:block;font-weight:600}.faz span{color:var(--suave)}
+.diario{list-style:none;display:grid;gap:16px}.diario time{display:block;font-size:13px;color:var(--suave)}.vazio{color:var(--suave);max-width:44ch}
+footer{border-top:1px solid var(--linha);padding-block:26px 40px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--suave);font-size:15px}footer a,footer button{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);min-height:0;gap:28px}.mostrador{max-width:560px}.baixo{grid-template-columns:minmax(0,1fr);gap:48px}h1{font-size:clamp(19px,5.6vw,32px)}.centro p{font-size:12.5px;margin-top:6px}.centro{padding:29%}}
+@media(max-width:380px){.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-e="espera">
+<header class="m"><a class="logo" href="../" aria-label="AW, voltar ao início">AW <span>Vigia</span></a>
+<button class="voz" id="voz" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span>Ouvir o estado</span></button></header>
+<main class="m">
+  <div class="mostrador"><canvas id="c" aria-hidden="true"></canvas><div class="centro"><h1 id="titulo" role="status">A ligar à Vigia</h1><p id="sub"></p></div></div>
+  <div id="painel"></div>
+</main>
+<section class="m baixo">
+  <div><h2>O que a Vigia confirma</h2><ul class="faz">
+    <li><b>O site abre</b><span>Se falhar duas vezes seguidas, recebemos logo um aviso.</span></li>
+    <li><b>A página é a nossa</b><span>Se alguém trocar o conteúdo por outra mensagem, ou juntar código de um sítio desconhecido, a Vigia dá por isso.</span></li>
+    <li><b>A ligação é segura</b><span>Confirma o certificado, que é o que faz aparecer o cadeado no navegador.</span></li>
+    <li><b>O domínio está registado</b><span>Avisa 30 dias antes de acabar, para nenhum endereço se perder.</span></li>
+    <li><b>As apps foram assinadas por nós</b><span>Cada app leva uma assinatura que só nós podemos fazer. Se o ficheiro for trocado, a assinatura deixa de bater certo.</span></li>
+  </ul></div>
+  <div><h2>Diário</h2><ul class="diario" id="diario"></ul></div>
+</section>
+<footer class="m"><a href="../">Voltar à AW</a><a href="../privacidade.html">Privacidade</a><button type="button" id="gestao">Gestão</button><span id="gmsg" role="status" style="align-self:center"></span></footer>
+<script>
+(()=>{
+const $=i=>document.getElementById(i), CHAVE="AIzaSyBERdxp6p3bx_ADEOeoBgx80A-r4pZcnco";
+const URLP="https://firestore.googleapis.com/v1/projects/aw-sites-e31c3/databases/(default)/documents/vigia/publico?key="+CHAVE;
+const PASSO=6e5, DIA=864e5, ATRASO=25*6e4, parado=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const CORES={luz:"111,208,255",mal:"255,122,122",suave:"157,185,227",gelo:"223,241,255"};
+let D=null, escolhido=null, erro=false, ler=lerPublico, lidoEm=0;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pl=(n,s,p)=>n+" "+(n===1?s:p);
+const PROB={baixo:"Não abre",dominio:"Domínio em falta",trocada:"Página alterada",sumiu:"Transferência em falta",assinatura:"Assinatura errada"};
+/* minutos desde a meia-noite em Lisboa, para a hora do mostrador ser a de cá em qualquer parte do mundo */
+const fmtH=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const minutos=t=>{const[a,b]=fmtH.format(t).split(":");return +a*60+ +b+(t%6e4)/6e4};
+const angulo=t=>minutos(t)/1440*Math.PI*2-Math.PI/2;
+const velho=()=>D&&Date.now()-D.agora>ATRASO;
+
+async function lerPublico(){const r=await fetch(URLP,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return JSON.parse((await r.json()).fields.json.stringValue)}
+
+function estado(){
+  if(!D)return erro?{e:"duvida",t:"Sem ligação à Vigia",s:"Volta a tentar dentro de momentos."}:{e:"espera",t:"A ligar à Vigia",s:""};
+  if(velho())return{e:"duvida",t:"Sem dados recentes",s:"Última verificação às "+fmtH.format(D.agora)};
+  const m=D.itens.filter(x=>!x.ok);
+  return m.length?{e:"mal",t:m.length===1?m[0].nome+" precisa de atenção":m.length+" serviços precisam de atenção"}:{e:"bem",t:"Tudo a funcionar"};
+}
+function cabeca(){const s=estado();document.body.dataset.e=s.e;if($("titulo").textContent!==s.t)$("titulo").textContent=s.t;relogio();$("voz").hidden=!D||!("speechSynthesis"in window)}
+function relogio(){const s=estado();if(s.s!=null){$("sub").textContent=s.s;return}
+  const f=Math.max(0,D.agora+PASSO-Date.now()),t=f>0?Math.floor(f/6e4)+":"+String(Math.floor(f/1e3)%60).padStart(2,"0"):"agora";
+  $("sub").innerHTML='Próxima verificação<span class="n">'+t+"</span>"}
+
+function linhas(x){const L=[],d=(k,v,a)=>L.push(`<dt>${k}</dt><dd class="${a?"at":""}">${v}</dd>`);
+  if(!x.ok)d("Problema",esc(PROB[x.problema]||"Por confirmar"),1);
+  if(x.tipo==="site"){
+    if(x.ativo!=null)d(x.medidas>=144?"Disponível nas últimas 24 horas":"Disponível desde que a Vigia o segue",String(x.ativo).replace(".",",")+"%");
+    if(x.media!=null)d("Tempo médio a responder",x.media+" ms");
+    if(x.cert!=null)d("Certificado válido por",pl(x.cert,"dia","dias"),x.cert<=10);
+    if(x.dominio!=null)d("Domínio pago por",pl(x.dominio,"dia","dias"),x.dominio<=30);
+    if("dmarc"in x&&x.dmarc!=null)d("Proteção contra emails falsos",x.dmarc?"Ligada":"Por ligar",!x.dmarc);
+    if(x.fora&&x.fora.length)d("Código de fora",esc(x.fora.join(", ")));
+  }else{d("Assinatura",x.assinada?"Confirmada":"Por confirmar",!x.assinada);if(x.tamanho)d("Tamanho",(x.tamanho/1048576).toFixed(1).replace(".",",")+" MB");if(x.chave)d("Impressão da chave",`<span class="n">${esc(x.chave.slice(0,12))}</span>`)}
+  if(x.visto)d("Verificado às",fmtH.format(x.visto));return L.join("")}
+const valor=x=>!x.ok?PROB[x.problema]||"Atenção":x.tipo==="app"?(x.assinada?"Assinada":"Por confirmar"):x.ms!=null?x.ms+" ms":"À espera";
+function painel(){
+  const foco=document.activeElement?.dataset?.id, g=(t,l)=>l.length?`<h2 class="grupo" style="font-size:17px;letter-spacing:0">${t}</h2><ul class="lista">${l.map(x=>`<li class="${velho()?"sem":x.ok?(x.visto?"":"sem"):"mal"} ${x.id===escolhido?"aberto":""}"><button class="linha" type="button" data-id="${esc(x.id)}" aria-expanded="${x.id===escolhido}"><span class="ponto"></span><b>${esc(x.nome)}</b><span class="n">${esc(valor(x))}</span></button><div class="mais"><div><dl>${linhas(x)}</dl></div></div></li>`).join("")}</ul>`:"";
+  const S=D?D.itens.filter(x=>x.tipo==="site"):[];
+  $("painel").innerHTML=D?g("Sites",S.filter(x=>!x.cliente))+g("Clientes",S.filter(x=>x.cliente))+g("Apps",D.itens.filter(x=>x.tipo==="app")):"";
+  if(foco)document.querySelector(`[data-id="${CSS.escape(foco)}"]`)?.focus();
+  const ev=D?[...D.eventos].reverse():[];
+  $("diario").innerHTML=ev.length?ev.map(e=>`<li><time class="n" datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString("pt-PT",{timeZone:"Europe/Lisbon",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</time>${esc(e.texto.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,"").split("\n")[0])}</li>`).join(""):'<li class="vazio">Ainda não houve nada a assinalar. As falhas e as recuperações aparecem aqui.</li>';
+}
+function escolher(id){escolhido=escolhido===id?null:id;document.querySelectorAll(".lista>li").forEach(li=>{const b=li.firstElementChild,a=b.dataset.id===escolhido;li.classList.toggle("aberto",a);b.setAttribute("aria-expanded",a)});acorda()}
+$("painel").addEventListener("click",e=>{const b=e.target.closest(".linha");if(b)escolher(b.dataset.id)});
+
+/* ---- Mostrador: um relógio de 24 horas. Cada anel é um site e cada risco é uma verificação verdadeira;
+   quanto mais comprido, mais o site demorou a responder. Por fora, um selo por cada app. ---- */
+const cv=$("c"),x=cv.getContext("2d");let W=0,R=0,inicio=0,anim=0,inc={x:0,y:0},alvo={x:0,y:0};
+new ResizeObserver(()=>{const w=cv.clientWidth,p=Math.min(devicePixelRatio||1,2);W=w;R=w/2;cv.width=cv.height=Math.round(w*p);x.setTransform(p,0,0,p,0,0);acorda()}).observe(cv);
+const aneis=()=>{const S=D?D.itens.filter(i=>i.tipo==="site"):[],a=.5,b=.86,g=(b-a)/Math.max(S.length,4);return S.map((s,i)=>({s,r0:R*(b-g*(i+1)+g*.14),esp:R*g*.72}))};
+const cor=(c,a)=>`rgba(${CORES[c]},${a})`;
+function desenha(t){
+  if(!inicio)inicio=t;const agora=Date.now(),ent=parado?1:Math.min(1,(t-inicio)/1500),e=1-Math.pow(1-ent,3);
+  inc.x+=(alvo.x-inc.x)*.08;inc.y+=(alvo.y-inc.y)*.08;
+  x.clearRect(0,0,W,W);x.save();x.translate(R,R);x.transform(1-Math.abs(inc.x)*.03,inc.y*.018,inc.x*.018,1-Math.abs(inc.y)*.03,inc.x*4,inc.y*4);
+  const mao=angulo(agora),v=velho();
+  /* escala das horas */
+  for(let i=0;i<96;i++){const a=i/96*Math.PI*2-Math.PI/2,h=i%4===0,q=i%24===0;x.strokeStyle=cor("suave",q?.9:h?.5:.22);x.lineWidth=q?1.6:1;const r=R*.885;x.beginPath();x.moveTo(Math.cos(a)*r,Math.sin(a)*r);x.lineTo(Math.cos(a)*(r+R*(q?.028:h?.018:.01)),Math.sin(a)*(r+R*(q?.028:h?.018:.01)));x.stroke()}
+  x.fillStyle=cor("suave",.95);x.font=`500 ${Math.max(11,R*.036)}px "Geist Mono",monospace`;x.textAlign="center";x.textBaseline="middle";
+  [["0h",0],["6h",1],["12h",2],["18h",3]].forEach(([l,i])=>{const a=i*Math.PI/2-Math.PI/2;x.fillText(l,Math.cos(a)*R*.95,Math.sin(a)*R*.95)});
+  /* feixe da hora atual */
+  if(D&&!v&&x.createConicGradient){const g=x.createConicGradient(mao-1.1,0,0);g.addColorStop(0,cor("luz",0));g.addColorStop(1.1/(Math.PI*2),cor("luz",.2*e));g.addColorStop(1.1/(Math.PI*2)+.0005,cor("luz",0));x.fillStyle=g;x.beginPath();x.arc(0,0,R*.875,0,7);x.arc(0,0,R*.47,0,7,true);x.fill("evenodd")}
+  /* anéis */
+  aneis().forEach(({s,r0,esp},k)=>{const vivo=!escolhido||escolhido===s.id,alfa=vivo?1:.22,h=s.hist||[];
+    x.strokeStyle=cor("suave",.2*alfa);x.lineWidth=1;x.beginPath();x.arc(0,0,r0,0,Math.PI*2);x.stroke();
+    const max=Math.max(400,...h),n=h.length;
+    for(let i=0;i<n;i++){const idade=n-1-i;if(idade>143)continue;const a=angulo((s.visto||D.agora)-idade*PASSO),p=Math.max(0,Math.min(1,e*1.6-idade/143*.6)),m=h[i]<0,c=esp*(m?1:.2+.8*Math.sqrt(h[i]/max))*p;
+      x.strokeStyle=cor(m?"mal":v?"suave":"luz",(m?.95:.92-.62*idade/143)*alfa);x.lineWidth=Math.max(1.2,R*.0062)*(escolhido===s.id?1.25:1);const q=Math.cos(a),w=Math.sin(a);x.beginPath();x.moveTo(q*r0,w*r0);x.lineTo(q*(r0+c),w*(r0+c));x.stroke()}
+    if(!s.ok&&!v){x.strokeStyle=cor("mal",(.55+.35*Math.sin(t/420))*alfa);x.lineWidth=2;x.beginPath();x.arc(0,0,r0,0,Math.PI*2);x.stroke()}
+  });
+  /* ponteiro */
+  if(D){x.strokeStyle=cor("gelo",.95);x.lineWidth=1.6;x.beginPath();x.moveTo(Math.cos(mao)*R*.47,Math.sin(mao)*R*.47);x.lineTo(Math.cos(mao)*R*.875,Math.sin(mao)*R*.875);x.stroke()}
+  /* anel de dentro: enche até à próxima verificação; os selos das apps assentam nele */
+  x.strokeStyle=cor("suave",.25);x.lineWidth=2;x.beginPath();x.arc(0,0,R*.455,0,7);x.stroke();
+  if(D&&!v){const f=Math.min(1,(agora-D.agora)/PASSO);x.strokeStyle=cor(estado().e==="mal"?"mal":"luz",1);x.lineWidth=3;x.lineCap="round";x.beginPath();x.arc(0,0,R*.455,-Math.PI/2,-Math.PI/2+Math.PI*2*f*e);x.stroke();x.lineCap="butt"}
+  const A=D?D.itens.filter(i=>i.tipo==="app"):[];
+  A.forEach((s,i)=>{const a=Math.PI/2+(i-(A.length-1)/2)*.3,px=Math.cos(a)*R*.4,py=Math.sin(a)*R*.4,l=R*.026*(escolhido===s.id?1.5:1),c=!s.ok?"mal":s.assinada?"luz":"suave";x.globalAlpha=e*(!escolhido||escolhido===s.id?1:.35);
+    x.beginPath();x.moveTo(px,py-l);x.lineTo(px+l*.85,py-l*.6);x.lineTo(px+l*.85,py+l*.1);x.quadraticCurveTo(px+l*.8,py+l*.8,px,py+l*1.15);x.quadraticCurveTo(px-l*.8,py+l*.8,px-l*.85,py+l*.1);x.lineTo(px-l*.85,py-l*.6);x.closePath();x.fillStyle=cor(c,.9);x.fill();
+    x.strokeStyle="#071536";x.lineWidth=Math.max(1.3,l*.2);x.beginPath();if(s.ok&&s.assinada){x.moveTo(px-l*.35,py);x.lineTo(px-l*.05,py+l*.32);x.lineTo(px+l*.4,py-l*.3)}else{x.moveTo(px,py-l*.45);x.lineTo(px,py+l*.2);x.moveTo(px,py+l*.45);x.lineTo(px,py+l*.6)}x.stroke();x.globalAlpha=1});
+  x.restore();
+  return ent<1||Math.abs(alvo.x-inc.x)+Math.abs(alvo.y-inc.y)>.004||(!parado&&estado().e==="mal");
+}
+/* Só anima quando há o que animar; o resto do tempo basta um desenho por segundo. */
+let visivel=true;function acorda(){if(!anim&&visivel&&!document.hidden)anim=requestAnimationFrame(q)}
+function q(t){anim=0;if(!W)return;if(desenha(t))acorda()}
+new IntersectionObserver(l=>{visivel=l[0].isIntersecting;acorda()}).observe(cv);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){acorda();if(Date.now()-lidoEm>6e4)atualiza()}});
+if(!parado&&matchMedia("(hover:hover)").matches){addEventListener("pointermove",e=>{alvo.x=e.clientX/innerWidth*2-1;alvo.y=e.clientY/innerHeight*2-1;acorda()},{passive:true})}
+cv.addEventListener("click",e=>{const b=cv.getBoundingClientRect(),px=e.clientX-b.left-R,py=e.clientY-b.top-R,d=Math.hypot(px,py),a=aneis().find(k=>d>=k.r0-2&&d<=k.r0+k.esp*1.35);
+  if(a)return escolher(a.s.id);const A=D?D.itens.filter(i=>i.tipo==="app"):[];A.forEach((s,i)=>{const g=Math.PI/2+(i-(A.length-1)/2)*.3;if(Math.hypot(px-Math.cos(g)*R*.4,py-Math.sin(g)*R*.4)<Math.max(20,R*.05))escolher(s.id)})});
+
+/* ---- Voz ---- */
+function frase(){const s=estado(),h=Math.floor(minutos(Date.now())/60),o=h<6||h>=20?"Boa noite":h<13?"Bom dia":"Boa tarde";
+  if(s.e==="duvida")return o+". Não tenho dados recentes.";
+  const S=D.itens.filter(i=>i.tipo==="site"),A=D.itens.filter(i=>i.tipo==="app"),m=D.itens.filter(i=>!i.ok);
+  return o+". "+(m.length?`Atenção. ${m.map(i=>i.nome+": "+(PROB[i.problema]||"problema por confirmar").toLowerCase()).join(". ")}. O resto está a funcionar.`:`Tudo a funcionar. ${pl(S.length,"site no ar","sites no ar")} e ${pl(A.length,"app com a assinatura confirmada","apps com a assinatura confirmada")}.`)}
+function voz(){const s=speechSynthesis,b=$("voz");if(s.speaking){s.cancel();return}
+  const f=new SpeechSynthesisUtterance(frase()),V=s.getVoices();f.lang="pt-PT";f.voice=V.find(v=>/pt[-_]PT/i.test(v.lang))||null;f.rate=1.02;f.pitch=.9;
+  const fim=()=>{b.setAttribute("aria-pressed",false);b.lastElementChild.textContent="Ouvir o estado"};f.onend=f.onerror=fim;b.setAttribute("aria-pressed",true);b.lastElementChild.textContent="Parar";s.speak(f)}
+$("voz").onclick=voz;if("speechSynthesis"in window)speechSynthesis.getVoices();
+
+/* ---- Gestão: com a conta da AW aberta neste navegador, junta os clientes e as recomendações ---- */
+async function gestao(manual){const m=$("gmsg");try{if(manual)m.textContent="A confirmar a tua conta";
+  const b="https://www.gstatic.com/firebasejs/10.12.2/",[P,A,F]=await Promise.all(["app","auth","firestore"].map(n=>import(b+`firebase-${n}.js`)));
+  const app=P.initializeApp({apiKey:CHAVE,authDomain:"aw-sites-e31c3.firebaseapp.com",projectId:"aw-sites-e31c3",appId:"1:235001912200:web:6c32f43eefaef83785783d"}),au=A.getAuth(app);await au.authStateReady();
+  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-vigia");return}
+  const db=F.getFirestore(app);ler=async()=>JSON.parse((await F.getDoc(F.doc(db,"vigia","gestao"))).data().json);const d=await ler();
+  D=d;m.textContent="A mostrar tudo, clientes incluídos.";$("gestao").hidden=true;localStorage.setItem("aw-vigia","1");mostra()}
+  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-vigia")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
+$("gestao").onclick=()=>gestao(true);
+
+function mostra(){cabeca();painel();acorda()}
+async function atualiza(){lidoEm=Date.now();try{D=await ler();erro=false}catch(e){erro=true}mostra()}
+setInterval(()=>{if(document.hidden)return;if(D){relogio();acorda()}cabeca();const depois=D?D.agora+PASSO+2e4:0;if(Date.now()>depois&&Date.now()-lidoEm>3e4)atualiza()},1000);
+document.fonts?.ready.then(acorda);
+atualiza().then(()=>{try{if(localStorage.getItem("aw-vigia"))gestao(false)}catch(e){}});
+})();
+</script></body></html>
