@@ -80,10 +80,11 @@ final class Atualizador {
                             int pct = total > 0 ? (int) Math.min(100, lido * 100 / total) : 0;
                             if (pct != ult) { ult = pct; progresso(pct); }
                         }
+                        if (total > 0 && lido < total) throw new java.io.IOException("incompleto");
                         s.fsync(out);
                     }
-                    ui.post(this::ouvir);
-                    s.commit(PendingIntent.getBroadcast(a, 1, new Intent(FEITO).setPackage(a.getPackageName()), Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT).getIntentSender());
+                    ouvir(); // antes de pedir: a resposta do Android pode ser imediata
+                    s.commit(PendingIntent.getBroadcast(a, id, new Intent(FEITO).setPackage(a.getPackageName()), Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT).getIntentSender());
                 }
             } catch (Exception e) {
                 if (id >= 0) try { pi.abandonSession(id); } catch (Exception ignored) { }
@@ -95,16 +96,16 @@ final class Atualizador {
 
     void cancelar() { cancelado = true; }
     void aoVoltar() { if (esperaAutorizacao) { esperaAutorizacao = false; if (Build.VERSION.SDK_INT < 26 || a.getPackageManager().canRequestPackageInstalls()) descarregar(); } }
-    void fechar() { cancelado = true; if (fim != null) { a.unregisterReceiver(fim); fim = null; } }
+    synchronized void fechar() { cancelado = true; if (fim != null) { a.unregisterReceiver(fim); fim = null; } }
 
     @SuppressWarnings("deprecation")
-    private void ouvir() {
+    private synchronized void ouvir() {
         if (fim != null) return;
         fim = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) {
             int s = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (s == PackageInstaller.STATUS_PENDING_USER_ACTION) {
                 Intent k = i.getParcelableExtra(Intent.EXTRA_INTENT);
-                if (k != null) a.startActivity(k);
+                if (k != null && !a.isDestroyed()) a.startActivity(k);
             } else if (s == PackageInstaller.STATUS_FAILURE_ABORTED) acaba("Atualização cancelada.");
             else if (s != PackageInstaller.STATUS_SUCCESS) acaba("O Android não aceitou esta atualização.");
         } };
