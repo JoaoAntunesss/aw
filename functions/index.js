@@ -495,6 +495,31 @@ exports.lerLink = onRequest({ region: "europe-west1", maxInstances: 3, memory: "
   } finally { clearTimeout(t); }
 });
 
+/* ---- Contas novas nas apps: um só dia grátis por pessoa e um aviso em cada registo (functions/registos.js) ---- */
+const registos = require("./registos.js");
+async function registarConta(ref, u, email, inicio, agora) {
+  let antes = [];
+  try { antes = await registos.contasAnteriores(ref.parent, u.uid, email); } catch (e) { console.error("contasAnteriores", e); }
+  const { d, de } = registos.contaNova({ email, verificado: u.email_verified === true, inicio, agora, antes });
+  try { await ref.create({ ...d, criadoEm: admin.firestore.FieldValue.serverTimestamp() }); }
+  catch (e) { const s = await ref.get(); if (s.exists) return s.data(); throw e; } // dois pedidos ao mesmo tempo: vale o primeiro
+  if (de) await de.ref.update({ sub: admin.firestore.FieldValue.delete(), passouPara: u.uid }).catch(() => {});
+  return d;
+}
+async function avisarRegisto(col, c) {
+  const db = admin.firestore(), dia = new Date().toISOString().slice(0, 10), lim = db.collection("limites").doc("registos");
+  const n = await db.runTransaction(async (t) => { const x = (await t.get(lim)).data() || {}, v = x.dia === dia ? x.n || 0 : 0; t.set(lim, { dia, n: v + 1 }); return v; });
+  const pode = registos.podeAvisar(n), nome = registos.APPS[col];
+  if (pode === "nao") return;
+  if (pode === "ultimo") { await avisar(`Apps: já houve mais de ${registos.MAX_DIA} registos hoje. Os seguintes vês no painel, em Apps e contas.`); return; }
+  const total = await db.collection(col).count().get().then(s => s.data().count).catch(() => 0);
+  await avisar(registos.textoRegisto(nome, c, total));
+  await avisarEquipa({ titulo: c.repetida ? `${nome}: conta que voltou` : `${nome}: novo registo`, texto: cortar(c.email, 80), grupo: "registo" });
+}
+exports.registoPlayer = onDocumentCreated({ ...opts, document: "player/{uid}" }, (ev) => avisarRegisto("player", ev.data?.data() || {}));
+exports.registoCockpit = onDocumentCreated({ ...opts, document: "app_cockpit/{uid}" }, (ev) => avisarRegisto("app_cockpit", ev.data?.data() || {}));
+exports.registoFreezer = onDocumentCreated({ ...opts, document: "app_freezer/{uid}" }, (ev) => avisarRegisto("app_freezer", ev.data?.data() || {}));
+
 /* ---- AntunesPlayer: 24 horas grátis, depois 1 €/mês (link de pagamento do Stripe) ----
    A app (projeto Firebase iptv-364a1) manda o token da conta Google; aqui confirma-se quem é e se pagou.
    O pagamento faz-se no link do Stripe com client_reference_id = uid da conta; o webhook acima e a procura
@@ -569,10 +594,8 @@ exports.playerEstado = onRequest({ region: "europe-west1", maxInstances: 10, sec
   const snap = await ref.get();
   let d = snap.exists ? snap.data() : null;
   if (!d) {
-    // o período grátis conta desde a primeira vez que a app abriu neste aparelho (nunca depois de agora)
-    const ini = Math.min(now, Math.max(now - 30 * 86400e3, Number(req.query.inicio) || now));
-    d = { email, inicio: ini };
-    await ref.set({ ...d, criadoEm: admin.firestore.FieldValue.serverTimestamp() });
+    // o período grátis conta desde a primeira vez que a app abriu neste aparelho, ou desde a primeira conta com este email
+    d = await registarConta(ref, u, email, req.query.inicio, now);
   }
   if (await playerGratis(email)) { res.json({ estado: "gratis" }); return; }
   // aparelhos da conta: no máximo PLAYER_APARELHOS (os que não abrem a app há 60 dias saem sozinhos)
@@ -710,10 +733,8 @@ exports.appEstado = onRequest({ region: "europe-west1", maxInstances: 10, secret
   const snap = await ref.get();
   let d = snap.exists ? snap.data() : null;
   if (!d) {
-    // o período grátis conta desde a primeira vez que a app abriu neste aparelho (nunca depois de agora)
-    const ini = Math.min(now, Math.max(now - 30 * 86400e3, Number(req.query.inicio) || now));
-    d = { email, inicio: ini };
-    await ref.set({ ...d, criadoEm: admin.firestore.FieldValue.serverTimestamp() });
+    // o período grátis conta desde a primeira vez que a app abriu neste aparelho, ou desde a primeira conta com este email
+    d = await registarConta(ref, u, email, req.query.inicio, now);
   }
   if (await appGratis(k, email)) { res.json({ estado: "gratis" }); return; }
   try {
