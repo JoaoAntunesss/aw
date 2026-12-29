@@ -1,7 +1,7 @@
 {
- "v": 3,
- "nome": "1.2",
- "novo": "Os favoritos aparecem em primeiro na TV em direto, com os números 1, 2, 3 para marcar no comando, e chegam sozinhos da conta.",
- "tam": 265443,
- "sha": "751ee1dd98e808a359504bd63fbe37af1af2183c729f6f093d51bdf34ef81045"
+ "v": 4,
+ "nome": "1.3",
+ "novo": "Filmes e Séries com aspeto novo, organizados por plataforma, com Top 10 e Continuar a ver. Legendas em português nos filmes e nas séries. Mais capas a aparecer.",
+ "tam": 500131,
+ "sha": "5dddfafe586b7df1005b77fb6bc2c84031a3c95cf6cf2884a72519292b7ddf8b"
 }
