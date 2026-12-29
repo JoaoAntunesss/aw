@@ -90,7 +90,7 @@ h1{text-align:center;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-sp
   </ul></div>
   <div><h2>Diário</h2><ul class="diario" id="diario"></ul></div>
 </section></div>
-<div class="f"><footer class="m"><a href="../">Voltar à AW</a><a href="../privacidade.html">Privacidade</a><button type="button" id="gestao">Gestão</button><span id="gmsg" role="status" style="align-self:center"></span></footer></div>
+<div class="f"><footer class="m"><a href="../">Voltar à AW</a><a href="../privacidade.html">Privacidade</a><button type="button" id="gestao">Entrar no meu painel</button><span id="gmsg" role="status" style="align-self:center"></span></footer></div>
 <script src="guia.js"></script>
 <script>let pronto3d=false,aberta=false; // tem de existir antes do 3D: sem WebGL, ele acaba logo
 
@@ -188,7 +188,7 @@ function painel(){
   if(aba==="mundo"&&D){painelMundo();if(escolhido)detalheMundo();diario();fios();return}
   const foco=document.activeElement?.dataset?.id,V=velho(),Vi=vista(),S=Vi.filter(x=>x.tipo==="site"),A=Vi.filter(x=>x.tipo==="app");
   const g=(t,l)=>l.length?`<div class="p"><h2>${t}</h2><ul class="lista">${l.map(x=>`<li class="${V?"sem":x.ok?(x.visto?"":"sem"):"mal"} ${x.id===escolhido?"aberto":""}"><button class="linha" type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===escolhido}"><span class="ponto"></span><b>${esc(x.nome)}</b><span class="dir">${x.ok?mini(x):""}<span class="n">${esc(valor(x))}</span></span></button></li>`).join("")}</ul></div>`:"";
-  const de=(...q)=>S.filter(x=>q.includes(x.grupo||(x.cliente?"cliente":"site")));$("esq").innerHTML=g("Sites",de("site","modelo"))+g("Clientes",de("cliente"))+g("Fora da AW",de("outro"));$("drt").innerHTML=g("Apps",A)+g("Servidor",de("servico"));for(const l of[$("esq"),$("drt")])l.classList.toggle("muitos",l.querySelectorAll("li").length>7);
+  const de=(...q)=>S.filter(x=>q.includes(x.grupo||(x.cliente?"cliente":"site")));$("esq").innerHTML=(D.cliente?g("O teu site",de("cliente"))+g("Serviços da AW",de("site","modelo")):g("Sites",de("site","modelo"))+g("Clientes",de("cliente")))+g("Fora da AW",de("outro"));$("drt").innerHTML=g("Apps",A)+g("Servidor",de("servico"));for(const l of[$("esq"),$("drt")])l.classList.toggle("muitos",l.querySelectorAll("li").length>7);
   if(foco)document.querySelector(`[data-id="${CSS.escape(foco)}"]`)?.focus();
   diario();if(D)numeros(D.itens.filter(x=>x.tipo==="site"&&x.grupo!=="servico"&&x.grupo!=="outro"),A);if(escolhido)detalhe();fios();
 }
@@ -296,14 +296,16 @@ cv.addEventListener("click",e=>{const b=cv.getBoundingClientRect(),px=e.clientX-
   $("cena").addEventListener("webglcontextlost",e=>{e.preventDefault();document.body.classList.remove("tres");cena=null;visivel=true;acorda()});
 }catch(e){console.warn("3D indisponível",e);cena=null}finally{pronto3d=true;abre()}})();
 
-/* ---- Gestão: com a conta da AW aberta neste navegador, junta os clientes e as recomendações ---- */
+/* ---- Painel privado: com a conta aberta neste navegador, um cliente vê também o site dele; a gestão da AW vê tudo ---- */
 async function gestao(manual){const m=$("gmsg");try{if(manual)m.textContent="A confirmar a tua conta";
   const b="https://www.gstatic.com/firebasejs/10.12.2/",[P,A,F]=await Promise.all(["app","auth","firestore"].map(n=>import(b+`firebase-${n}.js`)));
   const app=P.initializeApp({apiKey:CHAVE,authDomain:"aw-sites-e31c3.firebaseapp.com",projectId:"aw-sites-e31c3",appId:"1:235001912200:web:6c32f43eefaef83785783d"}),au=A.getAuth(app);await au.authStateReady();
-  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui.';localStorage.removeItem("aw-aegis");return}
-  const db=F.getFirestore(app);ler=async()=>JSON.parse((await F.getDoc(F.doc(db,"vigia","gestao"))).data().json);const d=await ler();
-  D=d;m.innerHTML='A mostrar tudo, clientes incluídos. <a href="relatorio/">Relatórios do mês</a>';$("gestao").hidden=true;localStorage.setItem("aw-aegis","1");mostra()}
-  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-aegis")}catch(_){}if(manual)m.textContent="Esta conta não tem acesso à gestão."}}
+  if(!au.currentUser){m.innerHTML='Entra primeiro na tua conta em <a href="../#conta">awdigital.pt</a> e volta aqui. A vista do teu site é privada.';localStorage.removeItem("aw-aegis");return}
+  const db=F.getFirestore(app);de=async id=>JSON.parse((await F.getDoc(F.doc(db,"vigia",id))).data().json);let d;
+  try{ler=()=>de("gestao");d=await ler();m.innerHTML='A mostrar tudo, clientes incluídos. <a href="relatorio/">Relatórios do mês</a>'}
+  catch(e){ler=()=>de("c-"+au.currentUser.uid);d=await ler();m.textContent="Painel privado: só tu vês o teu site aqui."}
+  D=d;$("gestao").hidden=true;localStorage.setItem("aw-aegis","1");mostra()}
+  catch(e){ler=lerPublico;try{localStorage.removeItem("aw-aegis")}catch(_){}if(manual)m.innerHTML='Esta conta ainda não tem um site vigiado. <a href="../#contacto">Fala connosco</a> para o juntarmos.'}}
 $("gestao").onclick=()=>gestao(true);
 
 /* Entrada: espera pelos dados e pelo 3D e só então os painéis saem do núcleo, um a seguir ao outro */

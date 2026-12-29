@@ -386,6 +386,17 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
   const tr = (p) => tp ? { tempos: tempos.resumo(tp, agora, p) } : {};
   await col.doc("publico").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, true), ...tr(true), mundo: paraVer }) });
   await col.doc("gestao").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, false), ...tr(false), mundo: { ...paraVer, nossas: m.nossas || [] } }) });
+  /* vista privada de cada cliente: vigia/c-<conta>. Só para contas com o email confirmado; as que deixam de ter site saem. */
+  try {
+    const [fichas, antes] = await Promise.all([admin.firestore().collection("clientes").get(), col.where("cliente", "==", true).select().get()]), ficam = new Set();
+    for (const [email, ids] of Object.entries(vigia.donos(fichas.docs.map(d => d.data()), sites.map(x => x.s)))) {
+      const c = await admin.auth().getUserByEmail(email).catch(() => null);
+      if (!c || !c.emailVerified || c.disabled) continue;
+      ficam.add("c-" + c.uid);
+      await col.doc("c-" + c.uid).set({ cliente: true, json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, true, ids), ...tr(true), mundo: paraVer, cliente: true }) });
+    }
+    await Promise.all(antes.docs.filter(d => !ficam.has(d.id)).map(d => d.ref.delete()));
+  } catch (e) { console.error("vista de cliente", e.message); }
   /* relatório mensal: se isto falhar, os avisos saem na mesma */
   const esteMes = mes.mesDe(agora);
   try { const d = await ler("mes-" + esteMes); await col.doc("mes-" + esteMes).set({ json: JSON.stringify(mes.juntar(JSON.parse(d.json || "null"), sites, agora)) }); } catch (e) { console.error("mes", e); }
@@ -831,11 +842,29 @@ exports.appGerir = onRequest({ region: "europe-west1", maxInstances: 5, secrets:
   } catch (e) { console.error("appGerir", k, e); res.status(500).json({ erro: "Não foi possível abrir a gestão da subscrição." }); }
 });
 
-/* AWplayer: "Reportar um problema" dentro da app. Guarda em suporte_player (vês no painel de gestão → AWplayer)
-   e avisa-me no Telegram. Leva o que a pessoa escreveu e um diagnóstico da app (sem links nem logins das listas). */
+/* Quem está online: cada app, enquanto está aberta à frente, dá um sinal de 2 em 2 minutos. Fica só a hora do último
+   sinal e o nome do aparelho, no registo da conta; o painel mostra como online quem deu sinal há menos de 3 minutos. */
+exports.appSinal = onRequest({ region: "europe-west1", maxInstances: 10, cors: true }, async (req, res) => {
+  const k = String(req.query.app || "");
+  if (k !== "player" && !Object.hasOwn(APPS, k)) { res.status(400).json({ erro: "App desconhecida." }); return; }
+  const u = k === "player" ? await playerConta(req) : await appConta(req, k);
+  if (!u) { res.status(401).json({ erro: "Entra na tua conta." }); return; }
+  const now = Date.now(), sair = req.query.sair === "1";
+  // update: só mexe em contas que já existem
+  await admin.firestore().collection(k === "player" ? "player" : "app_" + k).doc(u.uid)
+    .update({ sinal: sair ? 0 : now, visto: now, onde: cortar(req.query.nome, 40) }).catch((e) => { if (e.code !== 5) throw e; });
+  res.json({ ok: true });
+});
+
+/* "Reportar um problema" dentro das apps. Guarda em suporte_player (vês no painel → Apps e contas) e avisa-me no Telegram.
+   Leva o que a pessoa escreveu e um diagnóstico da app (sem links nem logins das listas). Sem conta também dá.
+   playerSuporte é o endereço que as versões antigas do AWplayer usam; as outras apps mandam ?app= para o mesmo. */
+const SUPORTE_APPS = { player: "AWplayer", box: "AWplayer (box antiga)", cockpit: "Cockpit", freezer: "Freezer", onyx: "Onyx", comando: "Comando TV", runes: "AW Runes", turnos: "AW Turnos" };
 exports.playerSuporte = onRequest({ region: "europe-west1", maxInstances: 5, secrets: [TG_TOKEN, TG_CHAT], cors: true }, async (req, res) => {
   if (req.method !== "POST") { res.status(405).json({ erro: "Usa POST." }); return; }
-  const u = await playerConta(req);
+  const k = String(req.query.app || "player");
+  if (!Object.hasOwn(SUPORTE_APPS, k)) { res.status(400).json({ erro: "App desconhecida." }); return; }
+  const u = Object.hasOwn(APPS, k) ? await appConta(req, k) : await playerConta(req);
   const b = typeof req.body === "object" && req.body ? req.body : {};
   const texto = cortar(b.texto, 3000).trim();
   if (texto.length < 5) { res.status(400).json({ erro: "Descreve o problema." }); return; }
@@ -851,9 +880,9 @@ exports.playerSuporte = onRequest({ region: "europe-west1", maxInstances: 5, sec
   if (!ok) { res.status(429).json({ erro: "Espera um minuto antes de enviar outro." }); return; }
   const diag = {};
   for (const [k, v] of Object.entries(b.diag || {}).slice(0, 30)) diag[cortar(k, 40)] = cortar(typeof v === "string" ? v : JSON.stringify(v), 300);
-  const doc = { texto, contacto: cortar(b.contacto, 120), email: u ? String(u.email || "") : "", uid: u ? u.uid : "", dev, diag, estado: "aberto", criadoEm: admin.firestore.FieldValue.serverTimestamp() };
+  const doc = { texto, contacto: cortar(b.contacto, 120), email: u ? String(u.email || "") : "", uid: u ? u.uid : "", dev, diag, app: SUPORTE_APPS[k], estado: "aberto", criadoEm: admin.firestore.FieldValue.serverTimestamp() };
   const r = await admin.firestore().collection("suporte_player").add(doc);
-  try { await avisar(`AWplayer: problema reportado 🐞\n${cortar(doc.email || doc.contacto || "anónimo", 80)}\n${cortar(texto, 500)}\n${cortar(diag.app || "", 80)} · ${cortar(diag.aparelho || "", 80)}${diag.erro ? "\nErro: " + cortar(diag.erro, 200) : ""}`); } catch (e) { console.error(e); }
+  try { await avisar(`${SUPORTE_APPS[k]}: problema reportado 🐞\n${cortar(doc.email || doc.contacto || "anónimo", 80)}\n${cortar(texto, 500)}\n${cortar(diag.app || "", 80)} · ${cortar(diag.aparelho || "", 80)}${diag.erro ? "\nErro: " + cortar(diag.erro, 200) : ""}`); } catch (e) { console.error(e); }
   res.json({ ok: true, id: r.id });
 });
 

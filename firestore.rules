@@ -116,9 +116,9 @@ service cloud.firestore {
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']);
     }
 
-    // Vigia de segurança: o resumo público qualquer um lê; o completo (clientes incluídos) só tu. Só as funções escrevem.
+    // Vigia de segurança: o resumo público qualquer um lê; cada cliente lê o do site dele (c-<conta>); o completo só tu. Só as funções escrevem.
     match /vigia/{id} {
-      allow read: if id == 'publico' || isAdmin();
+      allow read: if id == 'publico' || isAdmin() || (signedIn() && request.auth.token.email_verified == true && id == 'c-' + request.auth.uid);
       allow write: if false;
     }
 

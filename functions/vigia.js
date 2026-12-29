@@ -189,18 +189,31 @@ async function verificarApp(app, antes = {}, f = {}) {
   return { avisos, depois };
 }
 
-/* O que a central de segurança (awdigital.pt/aegis) mostra. publico = só os serviços da AW, sem clientes nem recomendações. */
-function painel(sites, apps, eventos, agora, publico) {
+/* O que a central de segurança (awdigital.pt/aegis) mostra. publico = só os serviços da AW, sem clientes nem recomendações.
+   "seus" é a vista privada de um cliente: o mesmo que a pública e, a mais, só os sites que são dele. */
+function painel(sites, apps, eventos, agora, publico, seus = []) {
+  const seu = (s) => publico && seus.includes(s.id);
   const media = (h) => { const v = (h || []).filter(x => x >= 0); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-  const S = sites.filter(({ s }) => !publico || !escondido(s)).map(({ s, d }) => ({
-    id: s.id || s.host, nome: s.nome, tipo: "site", grupo: s.grupo || (s.cliente ? "cliente" : "site"), fim: s.grupo === "servico" || s.grupo === "outro" ? null : s.host + (s.caminho || "").replace(/\/$/, ""), ok: !d.problema, problema: d.problema || null, visto: d.visto || null, desde: d.desde || null,
+  const S = sites.filter(({ s }) => !publico || !escondido(s) || seu(s)).map(({ s, d }) => ({
+    id: s.id || s.host, nome: seu(s) ? s.marca || s.nome : s.nome, tipo: "site", grupo: s.grupo || (s.cliente ? "cliente" : "site"), fim: s.grupo === "servico" || s.grupo === "outro" ? null : s.host + (s.caminho || "").replace(/\/$/, ""), ok: !d.problema, problema: d.problema || null, visto: d.visto || null, desde: d.desde || null,
     ms: (d.hist || []).filter(x => x >= 0).slice(-1)[0] ?? null, media: media(d.hist), hist: d.hist || [],
     ativo: (d.hist || []).length ? Math.round(1000 * d.hist.filter(x => x >= 0).length / d.hist.length) / 10 : null, medidas: (d.hist || []).length,
-    cert: d.cert ?? null, ...(publico ? {} : { dominio: d.dominio ?? null, dmarc: d.dmarc ?? null, fora: d.scripts || [], cliente: !!s.cliente })
+    cert: d.cert ?? null, ...(publico ? {} : { dominio: d.dominio ?? null, dmarc: d.dmarc ?? null, fora: d.scripts || [], cliente: !!s.cliente }), ...(seu(s) ? { dominio: d.dominio ?? null, seu: true } : {})
   }));
   const A = apps.filter(({ s }) => !publico || !escondido(s)).map(({ s, d }) => ({ id: s.id, nome: s.nome, tipo: "app", ok: !d.problema, problema: d.problema || null, visto: d.visto || null, tamanho: d.tamanho ?? null, assinada: !!d.chave && !d.problema, ...(s.pc ? { pc: true, versao: d.versao || null } : {}), ...(s.grupo ? { grupo: s.grupo } : {}), ...(publico ? {} : { chave: d.chave || null }) }));
   const ids = new Set([...S, ...A].map(x => x.id).concat(publico ? [] : ["pecas", "mundo"]));
   return { agora, itens: [...S, ...A], eventos: (eventos || []).filter(e => ids.has(e.id)).slice(-(publico ? 8 : 25)) };
+}
+/* Que contas veem que sites: pelo email e pelo endereço na ficha do cliente. Devolve { email: [ids dos sites] }. */
+function donos(fichas, sites) {
+  const host = (u) => String(u || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#:]/)[0], r = {};
+  for (const f of fichas) {
+    const e = String(f.email || "").trim().toLowerCase(), h = host(f.url);
+    if (!/^[^@\s]+@[^@\s]+$/.test(e) || !h || f.estado === "terminado") continue;
+    const ids = sites.filter(s => s.cliente && host(s.host) === h).map(s => s.id);
+    if (ids.length) r[e] = [...new Set([...(r[e] || []), ...ids])];
+  }
+  return r;
 }
 
 /* Olha para a página e diz se ainda parece nossa. */
@@ -289,4 +302,4 @@ if (require.main === module) (async () => {
   }
   for (const a of APPS) { try { if (a.pc) { console.log(a.nome, JSON.stringify(await lerExe(a.url))); continue; } const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
 })();
-module.exports = { abrir, insistir, escondido, SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };
+module.exports = { donos, abrir, insistir, escondido, SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };

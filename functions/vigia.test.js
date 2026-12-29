@@ -82,3 +82,11 @@ test("Telegram: um aviso com passos e botão, vários juntos numa só mensagem, 
   a.equal(duracao(80 * 6e4), "1 h 20 min"); a.equal(duracao(26 * 36e5), "1 dia e 2 h");
   const w = semana([{ s, d: { hist: [100, 300], dominio: 40 } }, { s: { nome: "App" }, d: { problema: "sumiu" } }]); a.match(w.text, /1 de 2 serviços bem[\s\S]*App: transferência em falta[\s\S]*200 ms[\s\S]*40 dias/);
 });
+
+test("a vista de um cliente só junta os sites dele", () => {
+  const { painel, donos } = require("./vigia.js"), S = [{ id: "aw", host: "aw.pt", nome: "AW" }, { id: "a.pt", host: "a.pt", nome: "Site da A", marca: "Loja A", cliente: true }, { id: "b.pt", host: "b.pt", nome: "Site da B", cliente: true }];
+  const d = donos([{ email: " A@x.pt ", url: "https://www.a.pt/loja" }, { email: "", url: "b.pt" }, { email: "c@x.pt", url: "aw.pt" }, { email: "b@x.pt", url: "b.pt", estado: "terminado" }], S);
+  a.deepEqual(d, { "a@x.pt": ["a.pt"] });
+  const v = painel(S.map(s => ({ s, d: { dmarc: false, dominio: 30 } })), [], [{ id: "a.pt", t: 1, texto: "x" }, { id: "b.pt", t: 1, texto: "y" }], 1, true, d["a@x.pt"]);
+  a.deepEqual(v.itens.map(x => x.nome), ["AW", "Loja A"]); a.equal(v.eventos.length, 1); a.equal("dmarc" in v.itens[1], false); a.equal(v.itens[1].dominio, 30); a.equal("dominio" in v.itens[0], false);
+});
