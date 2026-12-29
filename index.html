@@ -2843,7 +2843,7 @@ async function renderApps(area){
     <h3>Problemas reportados no AWplayer</h3>
     <ul class="pg-list">${abertos.length?abertos.map(r=>`<li style="align-items:flex-start"><span><b>${esc(r.email||r.contacto||"Anónimo")}</b> <span class="muted">${r.criadoEm?new Date(r.criadoEm).toLocaleString("pt-PT"):""}</span><br>${esc(r.texto)}<br><small class="muted">${esc(Object.entries(r.diag||{}).map(([k,v])=>k+": "+v).join(" · "))}</small></span><button class="btn small" type="button" data-pgok="${esc(r.id)}">Resolvido</button></li>`).join(""):`<li class="muted">Nada por ver.</li>`}</ul>`;
   const again=()=>renderApps(area);
-  ccOutros=rows.filter(r=>r.app.k==="player"&&!String(r.email||"").toLowerCase().endsWith("@awdigital.pt")).sort((a,b)=>ts(b)-ts(a)); renderContasCliente($("ccArea"));
+  ccNossas=rows.filter(r=>r.app.k==="player"&&String(r.email||"").toLowerCase().endsWith("@awdigital.pt")); ccOutros=rows.filter(r=>r.app.k==="player"&&!String(r.email||"").toLowerCase().endsWith("@awdigital.pt")).sort((a,b)=>ts(b)-ts(a)); renderContasCliente($("ccArea"));
   area.querySelectorAll("[data-cce]").forEach(b=>b.addEventListener("click",()=>{ const z=$("ccArea"), x=z.querySelector(`[data-cc="${CSS.escape(b.dataset.cce)}"]`); if(x&&z.querySelector(`[data-ccp="${CSS.escape(b.dataset.cce.slice(2))}"]`).hidden||x&&ccAberta!==b.dataset.cce) x.click(); z.scrollIntoView({block:"start"}); }));
   const setF=(k,v)=>{ appsF[k]=v; again(); };
   $("apApp").addEventListener("change",e=>setF("app",e.target.value));
@@ -2858,7 +2858,7 @@ async function renderApps(area){
   area.querySelectorAll("[data-pgok]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.playerReporteFeito(b.dataset.pgok); again(); }catch(e){ b.disabled=false; alert(errMsg(e)); } }));
 }
 /* AWplayer: contas @awdigital.pt que a AW cria para clientes. Palavra-passe nova e listas, sem entrar na conta deles. */
-let ccAberta="", ccOutros=[];
+let ccAberta="", ccOutros=[], ccNossas=[];
 /* conta nova: utilizador a partir do nome (primeiro e último, sem acentos) e palavra-passe ao acaso, fácil de escrever com o comando da TV */
 function ccNome(n,usados){ const p=String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(" ").filter(Boolean); if(!p.length) return "";
   const b=(p.length>1?p[0]+"."+p[p.length-1]:p[0]).slice(0,26).replace(/\.$/,""); let u=b,i=2; while(usados.includes(u)) u=b+i++; return u; }
@@ -2876,10 +2876,12 @@ function ccTipo(f){ const t=()=>f.querySelectorAll("[data-t]").forEach(e=>{ e.hi
 async function renderContasCliente(z,aviso){
   if(!z) return;
   z.innerHTML=`<h3>Contas do AWplayer</h3><p class="muted">A carregar…</p>`;
-  let L; try{ L=(await store.contasCliente("listar",{})).contas; }catch(e){ z.innerHTML=`<h3>Contas do AWplayer</h3><p class="err">${esc(errMsg(e))}</p>`; return; }
+  let L, falhou=""; for(let i=0;i<2&&!L;i++) try{ L=(await store.contasCliente("listar",{})).contas; }catch(e){ falhou=errMsg(e); if(!i) await new Promise(r=>setTimeout(r,1500)); }
+  if(!L) L=ccNossas.map(c=>({email:String(c.email).toLowerCase(),criada:c.criadoEm?(c.criadoEm.seconds?c.criadoEm.seconds*1000:+new Date(c.criadoEm)):(c.inicio||0),entrou:c.visto||0,gratis:c.st.e==="gratis"})); else falhou="";
   const dia=t=>t?new Date(t).toLocaleDateString("pt-PT",{day:"numeric",month:"short",year:"numeric"}):"", nome=e=>e.split("@")[0], ts2=r=>r.criadoEm?(r.criadoEm.seconds?r.criadoEm.seconds*1000:+new Date(r.criadoEm)):(r.inicio||0);
   z.innerHTML=`<h3>Contas do AWplayer</h3>
     <p class="muted">Nas contas criadas por ti (@awdigital.pt) mudas a lista e a palavra-passe. Quem entrou com o Google ou com o email dele muda a lista na app, em Listas, no lápis.</p>
+    ${falhou?`<p class="err" role="alert">O servidor não respondeu à lista completa. Estas são as contas que já entraram na app. Criar contas e editar listas pode falhar enquanto isto não passar.</p>`:""}
     ${aviso?`<div class="cc-novo" role="status"><p class="cc-ok">Conta criada. Manda isto ao cliente agora, porque a palavra-passe não volta a aparecer.</p><textarea readonly rows="8" aria-label="Mensagem para o cliente">${esc(aviso)}</textarea><button class="btn solid small" type="button" id="ccCopia">Copiar mensagem</button></div>`:""}
     <details class="cc-n"><summary>Gerar conta para um cliente novo</summary><form class="orcForm" id="ccNova" autocomplete="off">
       <label class="f"><span>Nome do cliente</span><input type="text" name="n" maxlength="40" placeholder="João Silva" autocomplete="off"></label>
