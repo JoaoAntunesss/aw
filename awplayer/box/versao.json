@@ -1,7 +1,7 @@
 {
- "v": 2,
- "nome": "1.1",
- "novo": "Definições novas e atualização dentro da app.",
+ "v": 3,
+ "nome": "1.2",
+ "novo": "Os favoritos aparecem em primeiro na TV em direto, com os números 1, 2, 3 para marcar no comando, e chegam sozinhos da conta.",
  "tam": 265443,
- "sha": "19b8b72fa6b009f3b79cfdf9e4a7df0cc3fcc7fa90a55855ee585b74e7dce79c"
+ "sha": "751ee1dd98e808a359504bd63fbe37af1af2183c729f6f093d51bdf34ef81045"
 }
