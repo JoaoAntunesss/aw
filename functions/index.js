@@ -688,7 +688,7 @@ exports.playerBox = onRequest({ region: "europe-west1", memory: "512MiB", maxIns
 /* Contas de cliente (@awdigital.pt) do AWplayer, do Cockpit e do Freezer: criar e palavra-passe nova, a partir do painel.
    No AWplayer também as listas. Só administradores. */
 const contas = require("./contas.js");
-exports.playerContas = onCall({ region: "europe-west1", maxInstances: 3 }, async (req) => {
+exports.playerContas = onCall({ region: "europe-west1", memory: "512MiB", timeoutSeconds: 120, maxInstances: 3 }, async (req) => {
   const uid = req.auth && req.auth.uid;
   if (!uid || !(await admin.firestore().collection("admins").doc(uid).get()).exists) throw new HttpsError("permission-denied", "Só para administradores.");
   const { acao, app: qual, ...x } = req.data || {}, k = qual === undefined ? "player" : String(qual);
@@ -697,6 +697,7 @@ exports.playerContas = onCall({ region: "europe-west1", maxInstances: 3 }, async
   const cfg = admin.firestore().collection("config").doc(k);
   const g = contas.gestor({
     auth: k === "player" ? authIptv : () => appAuth(k), agora: () => Date.now(),
+    buscar: async (u) => { const r = await fetch(u, { headers: { "User-Agent": "AWplayer/1.3" }, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error("lista " + r.status); return r.json(); },
     ref: (u) => { authIptv(); return admin.app("iptv").database().ref("users/" + u); },
     gratis: { ler: async () => (((await cfg.get()).data() || {}).gratis || []).map(y => String(y).toLowerCase()), juntar: (e) => cfg.set({ gratis: admin.firestore.FieldValue.arrayUnion(e) }, { merge: true }) }
   });

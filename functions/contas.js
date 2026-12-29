@@ -53,6 +53,42 @@ function abrir(s, k) {
 // o que o painel mostra: nunca a palavra-passe da lista
 const mostrar = (s) => s.type === "xtream" ? { id: s.id, nome: s.name, tipo: "xtream", server: s.server, user: s.user } : { id: s.id, nome: s.name, tipo: "m3u", url: s.url || "" };
 
+/* A app guarda cada favorito por um código feito do nome e do endereço do canal, e o endereço leva o servidor, o utilizador e a
+   palavra-passe. Quando algum deles muda, os códigos têm de ser refeitos, senão os favoritos deixam de acertar.
+   Primeiro procura o mesmo canal (mesmo nome e número); se o fornecedor for outro, procura pelo nome na lista antiga. */
+const codigo = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const base = (l) => String(l.server).replace(/\/+$/, "");
+const enderecoCanal = (l, tipo, x) => `${base(l)}/${tipo}/${encodeURIComponent(l.user)}/${encodeURIComponent(l.pass)}/${x.stream_id}.${tipo === "live" ? "m3u8" : x.container_extension || "mp4"}`;
+const codigoCanal = (l, tipo, x) => codigo((x.name || "") + "|" + enderecoCanal(l, tipo, x));
+const semSinais = (n) => String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9+]/g, "");
+async function canais(l, buscar) {
+  const u = (a) => `${base(l)}/player_api.php?username=${encodeURIComponent(l.user)}&password=${encodeURIComponent(l.pass)}&action=${a}`, o = {};
+  for (const [tipo, a] of [["live", "get_live_streams"], ["movie", "get_vod_streams"]]) { const v = await buscar(u(a)); if (!Array.isArray(v)) throw new Error("sem lista"); o[tipo] = v; }
+  return o;
+}
+const mudou = (a, n) => !!a && a.type === "xtream" && n.type === "xtream" && (base(a) !== base(n) || a.user !== n.user || a.pass !== n.pass);
+/* devolve { mapa: Map(antigo -> novo), falta } para os favoritos dados */
+async function refazer(antiga, nova, favs, buscar) {
+  const quer = new Set(favs), mapa = new Map(), N = await canais(nova, buscar);
+  for (const tipo of ["live", "movie"]) for (const x of N[tipo]) { const k = codigoCanal(antiga, tipo, x); if (quer.has(k)) mapa.set(k, codigoCanal(nova, tipo, x)); }
+  if (mapa.size < quer.size) try {
+    const A = await canais(antiga, buscar);
+    for (const tipo of ["live", "movie"]) {
+      const nomes = new Map(); for (const x of N[tipo]) { const n = semSinais(x.name); if (n && !nomes.has(n)) nomes.set(n, x); }
+      for (const x of A[tipo]) { const k = codigoCanal(antiga, tipo, x), y = quer.has(k) && !mapa.has(k) && nomes.get(semSinais(x.name)); if (y) mapa.set(k, codigoCanal(nova, tipo, y)); }
+    }
+  } catch (e) { /* a lista antiga já não responde: fica o que se encontrou */ }
+  return mapa;
+}
+/* troca os códigos em toda a conta (favoritos, perfis, continuar a ver), também dentro dos textos JSON que a app guarda */
+const trocar = (v, m) => {
+  if (Array.isArray(v)) return v.map(x => trocar(x, m));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [m.get(k) || k, trocar(x, m)]));
+  if (typeof v !== "string") return v;
+  if (m.has(v)) return m.get(v);
+  return /^[[{]/.test(v) ? v.replace(/"([a-z0-9]{1,7})"/g, (t, k) => m.has(k) ? `"${m.get(k)}"` : t) : v;
+};
+
 /* f = { auth, ref(uid), gratis: { ler(), juntar(email) }, agora() } */
 function gestor(f) {
   const conta = async (email) => {
@@ -61,10 +97,10 @@ function gestor(f) {
   };
   const ler = async (uid) => { const v = (await f.ref(uid).get()).val(); return v && v.d ? { t: v.t || 0, dados: abrir(v.d, chave(uid)) } : { t: 0, dados: null }; };
   /* muda só as listas; favoritos, perfis e progresso voltam como vieram. Se a box gravar ao mesmo tempo, recomeça. */
-  const mudar = async (uid, fn) => {
+  const mudar = async (uid, fn, acerta) => {
     for (let i = 0; i < 4; i++) {
       const { t, dados } = await ler(uid), d = dados || { favs: [], lists: [], set: {} };
-      const sources = fn((d.sources || []).slice()), novo = { d: fechar({ ...d, sources }, chave(uid)), t: Math.max(f.agora(), t + 1), dev: "painelaw" };
+      const { sources: antigas, ...resto } = d, sources = fn((antigas || []).slice()), novo = { d: fechar({ ...(acerta ? trocar(resto, acerta) : resto), sources }, chave(uid)), t: Math.max(f.agora(), t + 1), dev: "painelaw" };
       const r = await f.ref(uid).transaction((v) => v === null || (v.t || 0) === t ? novo : undefined);
       if (r.committed) return sources;
     }
@@ -93,6 +129,15 @@ function gestor(f) {
     async listas(x) { const u = await conta(utilizador(x.utilizador)); return { listas: (((await ler(u.uid)).dados || {}).sources || []).map(mostrar) }; },
     async guardar(x) {
       const u = await conta(utilizador(x.utilizador));
+      let mapa = null, favoritos = null;
+      if (x.id) { // mudou o servidor ou os dados de acesso? acerta os favoritos com os canais da lista nova
+        const d = (await ler(u.uid)).dados || {}, antiga = (d.sources || []).find(y => y.id === x.id), nova = antiga && lista(x.lista, antiga), n = (d.favs || []).length;
+        if (n && f.buscar && mudou(antiga, nova)) {
+          try { mapa = await refazer(antiga, nova, d.favs, f.buscar); } catch (e) { mapa = null; }
+          if (!mapa && !x.mesmo) throw new Erro("failed-precondition", "O servidor novo não respondeu, por isso não dá para passar os favoritos. Confirma o endereço, o utilizador e a palavra-passe.");
+          favoritos = { total: new Set(d.favs).size, passaram: mapa ? mapa.size : 0 };
+        }
+      }
       const r = await mudar(u.uid, (s) => {
         const i = x.id ? s.findIndex(y => y.id === x.id) : -1;
         if (x.id && i < 0) throw new Erro("not-found", "Essa lista já não está na conta.");
@@ -100,12 +145,12 @@ function gestor(f) {
         if (i < 0) return [...s, { id: "s" + f.agora().toString(36), ...n }];
         const { url, server, user, pass, text, ...resto } = s[i]; // guarda o guia e o resto que a app lá pôs
         s[i] = { ...resto, ...n }; return s;
-      });
-      return { listas: r.map(mostrar) };
+      }, mapa);
+      return { listas: r.map(mostrar), ...(favoritos ? { favoritos } : {}) };
     },
     async tirar(x) { const u = await conta(utilizador(x.utilizador)); return { listas: (await mudar(u.uid, (s) => s.filter(y => y.id !== x.id))).map(mostrar) }; }
   };
 }
 const ACOES = ["listar", "criar", "senha", "listas", "guardar", "tirar"];
 const ACOES_APP = ["listar", "criar", "senha"]; // Cockpit e Freezer não têm listas
-module.exports = { ACOES_APP, utilizador, palavra, lista, chave, fechar, abrir, mostrar, gestor, Erro, ACOES, DOMINIO };
+module.exports = { ACOES_APP, utilizador, palavra, lista, chave, fechar, abrir, mostrar, gestor, codigoCanal, trocar, Erro, ACOES, DOMINIO };
