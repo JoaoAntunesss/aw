@@ -1,7 +1,7 @@
 {
- "v": 5,
- "nome": "1.4",
- "novo": "Filmes e séries abrem com o som em inglês ou, se não houver, em português. Se escolheres outro som, a app lembra-se nesse filme ou série.",
+ "v": 6,
+ "nome": "1.5",
+ "novo": "Filmes e séries abrem com o som em inglês ou, se não houver, em português. Nas Definições já dá para reportar um problema.",
  "tam": 500131,
- "sha": "2c36dc3fc7ccdee83aa4500c8d64c2cfc9c1d62f7568afdbd7bf338bd11f022f"
+ "sha": "007e4d2455254a1b8b739afeaee89640676d4d8f6825df11bb68320fc37afe6e"
 }
