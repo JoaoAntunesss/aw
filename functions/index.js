@@ -667,9 +667,19 @@ exports.playerVer = onRequest({ region: "europe-west1", maxInstances: 20, cors: 
 /* AWplayer para boxes antigas (Android 4.4). Essas boxes já não confiam no certificado do awdigital.pt nem do GitHub,
    mas confiam neste, por isso a versão nova passa por aqui: sem nada dá os dados da versão; com ?apk dá o ficheiro.
    Para publicar uma versão: pôr o APK em awplayer/box/ e atualizar o versao.json (v, nome, novo, tam, sha). */
-exports.playerBox = onRequest({ region: "europe-west1", maxInstances: 5, cors: true }, async (req, res) => {
+let boxTab = null;
+exports.playerBox = onRequest({ region: "europe-west1", memory: "512MiB", maxInstances: 5, cors: true }, async (req, res) => {
   const buscar = async (f) => { const r = await fetch("https://awdigital.pt/awplayer/box/" + f, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(f + " " + r.status); return r; };
   try {
+    if (req.query.dados !== undefined) { // plataformas e o que está em alta, para os Filmes e Séries (functions/boxdados.js)
+      if (!boxTab || Date.now() - boxTab.t > 6 * 3600e3) {
+        const ler = async (f) => { const r = await fetch("https://player.awdigital.pt/data/" + f, { signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
+        const [st, tr] = await Promise.all([ler("streaming.json"), ler("trending.json")]);
+        boxTab = { t: Date.now(), b: require("zlib").gzipSync(require("./boxdados.js").tabela(st, tr)) };
+      }
+      res.set({ "Content-Type": "application/octet-stream", "Content-Encoding": "gzip", "Cache-Control": "public, max-age=3600" }).send(boxTab.b);
+      return;
+    }
     if (req.query.apk === undefined) { res.set("Cache-Control", "public, max-age=300").json(await (await buscar("versao.json")).json()); return; }
     const b = Buffer.from(await (await buscar("AWplayer-Android4.apk")).arrayBuffer());
     res.set({ "Content-Type": "application/vnd.android.package-archive", "Content-Disposition": 'attachment; filename="AWplayer-Android4.apk"', "Cache-Control": "public, max-age=300" }).send(b);
