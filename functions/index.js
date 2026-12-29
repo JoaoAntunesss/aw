@@ -534,7 +534,8 @@ const devId = (x) => (/^[a-z0-9]{4,24}$/i.test(String(x || "")) ? String(x) : ""
 // sempre grátis: o dono; o resto da lista fica em config/player.gratis (painel de gestão do site → AntunesPlayer)
 const PLAYER_DONO = ["j.p.r.n.antunes@gmail.com", "firmino.antunes@gmail.com"];
 let iptvAuth = null;
-const authIptv = () => iptvAuth || (iptvAuth = admin.initializeApp({ projectId: "iptv-364a1" }, "iptv").auth());
+const IPTV_DB = "https://iptv-364a1-default-rtdb.europe-west1.firebasedatabase.app";
+const authIptv = () => iptvAuth || (iptvAuth = admin.initializeApp({ projectId: "iptv-364a1", databaseURL: IPTV_DB }, "iptv").auth());
 const subAtiva = (d, now) => ["active", "trialing", "past_due"].includes(d.subEstado) && (d.ate || 0) > now - 3 * 86400e3;
 async function playerConta(req) {
   const tok = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
@@ -662,6 +663,37 @@ exports.playerVer = onRequest({ region: "europe-west1", maxInstances: 20, cors: 
     return { ok: true };
   });
   res.json(r);
+});
+/* AWplayer para boxes antigas (Android 4.4). Essas boxes já não confiam no certificado do awdigital.pt nem do GitHub,
+   mas confiam neste, por isso a versão nova passa por aqui: sem nada dá os dados da versão; com ?apk dá o ficheiro.
+   Para publicar uma versão: pôr o APK em awplayer/box/ e atualizar o versao.json (v, nome, novo, tam, sha). */
+exports.playerBox = onRequest({ region: "europe-west1", maxInstances: 5, cors: true }, async (req, res) => {
+  const buscar = async (f) => { const r = await fetch("https://awdigital.pt/awplayer/box/" + f, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(f + " " + r.status); return r; };
+  try {
+    if (req.query.apk === undefined) { res.set("Cache-Control", "public, max-age=300").json(await (await buscar("versao.json")).json()); return; }
+    const b = Buffer.from(await (await buscar("AWplayer-Android4.apk")).arrayBuffer());
+    res.set({ "Content-Type": "application/vnd.android.package-archive", "Content-Disposition": 'attachment; filename="AWplayer-Android4.apk"', "Cache-Control": "public, max-age=300" }).send(b);
+  } catch (e) { console.error("playerBox", e.message); res.status(502).json({ erro: "Não deu para ir buscar a versão. Tenta mais tarde." }); }
+});
+/* Contas de cliente (@awdigital.pt): criar, palavra-passe nova e listas, a partir do painel. Só administradores. */
+const contas = require("./contas.js");
+exports.playerContas = onCall({ region: "europe-west1", maxInstances: 3 }, async (req) => {
+  const uid = req.auth && req.auth.uid;
+  if (!uid || !(await admin.firestore().collection("admins").doc(uid).get()).exists) throw new HttpsError("permission-denied", "Só para administradores.");
+  const { acao, ...x } = req.data || {};
+  if (!contas.ACOES.includes(acao)) throw new HttpsError("invalid-argument", "Pedido inválido.");
+  const cfg = admin.firestore().collection("config").doc("player");
+  const g = contas.gestor({
+    auth: authIptv, agora: () => Date.now(),
+    ref: (u) => { authIptv(); return admin.app("iptv").database().ref("users/" + u); },
+    gratis: { ler: async () => (((await cfg.get()).data() || {}).gratis || []).map(y => String(y).toLowerCase()), juntar: (e) => cfg.set({ gratis: admin.firestore.FieldValue.arrayUnion(e) }, { merge: true }) }
+  });
+  try { return await g[acao](x); }
+  catch (e) {
+    if (e instanceof contas.Erro) throw new HttpsError(e.codigo, e.message);
+    console.error("playerContas", acao, e.code || e.message); // sem dados da conta nos registos
+    throw new HttpsError("internal", "Não deu para concluir. Tenta outra vez.");
+  }
 });
 // gerir ou cancelar a subscrição (portal do cliente do Stripe)
 exports.playerGerir = onRequest({ region: "europe-west1", maxInstances: 5, secrets: [STRIPE_SECRET], cors: true }, async (req, res) => {

@@ -762,6 +762,9 @@ form h3:first-of-type{border-top:0;padding-top:0}
 .pg-list{list-style:none;margin:0 0 1.6rem;padding:0;border-top:1px solid var(--line)}
 .pg-list li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);min-width:0}
 .pg-list li span:first-child{min-width:0;overflow-wrap:anywhere}
+.cc-l li{flex-wrap:wrap}.cc-b{display:flex;gap:.4rem;flex-wrap:wrap}.cc-p{flex:1 0 100%;padding:.2rem 0 .8rem}.cc-p[hidden],.cc-f[hidden],[data-t][hidden]{display:none!important}.cc-p details,.cc-n{margin:.5rem 0}
+.cc-f{display:grid;grid-template-columns:subgrid;gap:inherit}.cc-c{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;cursor:pointer}.cc-c input{width:1.1rem;height:1.1rem;margin:0;flex:none}.cc-ok{color:#4cc38a;font-weight:600;margin:.4rem 0}.cc-p .orcForm,.cc-n .orcForm{border-style:solid;margin:.6rem 1rem 1rem}.cc-p summary,.cc-n summary{padding:.7rem 1rem}.cc-p>form.orcForm{margin:.6rem 0 0}.cc-p details,.cc-n{border:1px solid var(--line);border-radius:12px}.cc-n .err:empty,.cc-p .err:empty{margin:0}
+@media (max-width:700px){.cc-f{grid-template-columns:1fr}.cc-p details .orcForm,.cc-n .orcForm{border:0;padding:0;margin:.4rem 1rem 1rem}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kpi{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:var(--surface)}
 .kpi b{display:block;font:700 1.7rem/1.1 var(--display);letter-spacing:-.02em}
@@ -1867,6 +1870,12 @@ function demoStore(){
     async appGratis(k){ return [...((mem.appGratis||{})[k]||[])]; },
     async setAppGratis(k,l){ mem.appGratis=mem.appGratis||{}; mem.appGratis[k]=l; save(); },
     async appContas(){ return []; },
+    async contasCliente(acao,x){ const K=mem.contasCli=mem.contasCli||[], em=u=>String(u||"").toLowerCase().trim().replace(/@awdigital\.pt$/,"")+"@awdigital.pt", c=x&&K.find(y=>y.email===em(x.utilizador)), ls=()=>({listas:(c.listas||[]).map(({pass,...r})=>({...r}))});
+      if(acao==="listar") return {contas:K.map(({listas,...r})=>({...r,gratis:(mem.playerGratis||[]).includes(r.email)}))};
+      if(acao==="criar"){ if(c) throw new Error("Já existe uma conta com esse utilizador."); K.unshift({email:em(x.utilizador),criada:Date.now(),entrou:0,listas:x.lista?[{id:"s1",...x.lista}]:[]}); if(x.gratis) mem.playerGratis=[...(mem.playerGratis||[]),em(x.utilizador)]; }
+      if(acao==="guardar"){ const i=c.listas.findIndex(l=>l.id===x.id); if(i<0) c.listas.push({id:"s"+Date.now(),...x.lista}); else c.listas[i]={id:x.id,...x.lista}; }
+      if(acao==="tirar") c.listas=c.listas.filter(l=>l.id!==x.id);
+      save(); return c?ls():{ok:true}; },
     async saveCliente(id,d){ mem.clientes=mem.clientes||[]; if(id){ const c=mem.clientes.find(x=>x.id===id); if(c) Object.assign(c,d,{atualizadoEm:Date.now()}); } else mem.clientes.push({...d,id:"c"+Date.now(),criadoEm:Date.now(),atualizadoEm:Date.now()}); save(); }
   };
 }
@@ -1922,6 +1931,7 @@ async function firebaseStore(cfg){
     async setPlayerGratis(l){ await F.setDoc(F.doc(db,"config","player"),{gratis:l}); },
     async playerContas(){ return (await F.getDocs(F.collection(db,"player"))).docs.map(d=>({id:d.id,...d.data()})); },
     async playerReportes(){ return (await F.getDocs(F.collection(db,"suporte_player"))).docs.map(norm).sort(byDate); },
+    async contasCliente(acao,x){ const Fn=await import(base+"firebase-functions.js"); return (await Fn.httpsCallable(Fn.getFunctions(app,"europe-west1"),"playerContas")({...x,acao})).data; },
     async playerReporteFeito(id){ await F.updateDoc(F.doc(db,"suporte_player",id),{estado:"resolvido"}); },
     // Cockpit e Freezer: lista de acesso grátis (config/<app>) e contas (app_<app>, só leitura)
     async appGratis(k){ if(k==="player") return this.playerGratis(); const s=await F.getDoc(F.doc(db,"config",k)); return (s.exists()&&s.data().gratis)||[]; },
@@ -2823,6 +2833,7 @@ async function renderApps(area){
       return `<tr><td data-l="Conta"><b>${esc(r.email||"(sem email)")}</b>${r.visto?`<br><small class="muted">visto ${fd(r.visto)}</small>`:""}</td><td data-l="App">${r.app.n}</td><td data-l="Estado"><span class="st st-${r.st.c}">${r.st.t}</span>${r.intervalo?`<br><small class="muted">${r.intervalo==="year"?"Anual · 10 €":"Mensal · 1 €"}</small>`:""}</td><td data-l="Renovação">${quando(r)}</td><td data-l="Desde">${fd(ts(r))}</td><td data-l="Aparelhos">${r.app.k==="player"?r.aparelhos:"—"}</td>
       <td class="acts">${dono?"":`<button class="btn small" type="button" data-gt="${r.app.k}" data-em="${esc(em)}" data-on="${g?0:1}">${g?"Tirar acesso grátis":"Dar acesso grátis"}</button>`}${r.cliente?`<a class="btn small" href="https://dashboard.stripe.com/customers/${encodeURIComponent(r.cliente)}" target="_blank" rel="noopener">Stripe</a>`:""}</td></tr>`; }).join(""):`<tr><td colspan="7" class="muted">Nenhuma conta com estes filtros.</td></tr>`}
     </tbody></table></div>
+    <div id="ccArea"></div>
     <h3>Dar acesso grátis</h3>
     <p class="muted">Com o email Gmail com que a pessoa entra na app. Fica com acesso completo sem pagar até o tirares. As contas de dono nunca pagam.</p>
     <form id="agAdd" class="tools" style="gap:.5rem"><label class="f" style="margin:0;flex:1;min-width:14rem"><span class="sr-only">Email</span><input type="email" id="agEmail" required placeholder="nome@gmail.com" autocomplete="off"></label>
@@ -2832,6 +2843,7 @@ async function renderApps(area){
     <h3>Problemas reportados no AWplayer</h3>
     <ul class="pg-list">${abertos.length?abertos.map(r=>`<li style="align-items:flex-start"><span><b>${esc(r.email||r.contacto||"Anónimo")}</b> <span class="muted">${r.criadoEm?new Date(r.criadoEm).toLocaleString("pt-PT"):""}</span><br>${esc(r.texto)}<br><small class="muted">${esc(Object.entries(r.diag||{}).map(([k,v])=>k+": "+v).join(" · "))}</small></span><button class="btn small" type="button" data-pgok="${esc(r.id)}">Resolvido</button></li>`).join(""):`<li class="muted">Nada por ver.</li>`}</ul>`;
   const again=()=>renderApps(area);
+  renderContasCliente($("ccArea"));
   const setF=(k,v)=>{ appsF[k]=v; again(); };
   $("apApp").addEventListener("change",e=>setF("app",e.target.value));
   $("apEst").addEventListener("change",e=>setF("estado",e.target.value));
@@ -2843,6 +2855,47 @@ async function renderApps(area){
   $("agAdd").addEventListener("submit",async e=>{ e.preventDefault(); const v=$("agEmail").value.trim().toLowerCase(); if(!v) return; const k=$("agApp").value;
     try{ for(const app of APPS_ADM) if(k==="todas"||k===app.k) await mudar(app.k,v,true); again(); }catch(err){ alert(errMsg(err)); } });
   area.querySelectorAll("[data-pgok]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.playerReporteFeito(b.dataset.pgok); again(); }catch(e){ b.disabled=false; alert(errMsg(e)); } }));
+}
+/* AWplayer: contas @awdigital.pt que a AW cria para clientes. Palavra-passe nova e listas, sem entrar na conta deles. */
+let ccAberta="";
+function ccCampos(l){ const v=k=>esc((l||{})[k]||""), m=(l||{}).tipo==="m3u";
+  return `<label class="f"><span>Tipo de lista</span><select name="tipo"><option value="xtream">Servidor (Xtream)</option><option value="m3u"${m?" selected":""}>Link (M3U)</option></select></label>
+    <label class="f"><span>Nome da lista</span><input type="text" name="lnome" maxlength="60" value="${v("nome")}" placeholder="TV" autocomplete="off"></label>
+    <label class="f" data-t="xtream"><span>Servidor</span><input type="text" name="server" value="${v("server")}" placeholder="http://servidor:porta" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="f" data-t="xtream"><span>Utilizador da lista</span><input type="text" name="user" value="${v("user")}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="f" data-t="xtream"><span>Palavra-passe da lista</span><input type="text" name="lpass" autocomplete="off" autocapitalize="off" spellcheck="false"${l?' placeholder="Fica a que já está guardada"':""}></label>
+    <label class="f full" data-t="m3u"><span>Link da lista</span><input type="text" name="url" value="${v("url")}" placeholder="http://" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`; }
+const ccLista=f=>({tipo:f.tipo.value,nome:f.lnome.value,server:f.server.value,user:f.user.value,pass:f.lpass.value,url:f.url.value});
+function ccTipo(f){ const t=()=>f.querySelectorAll("[data-t]").forEach(e=>{ e.hidden=e.dataset.t!==f.tipo.value; }); f.tipo.addEventListener("change",t); t(); }
+async function renderContasCliente(z,aviso){
+  if(!z) return;
+  z.innerHTML=`<h3>Contas de cliente do AWplayer</h3><p class="muted">A carregar…</p>`;
+  let L; try{ L=(await store.contasCliente("listar",{})).contas; }catch(e){ z.innerHTML=`<h3>Contas de cliente do AWplayer</h3><p class="err">${esc(errMsg(e))}</p>`; return; }
+  const dia=t=>t?new Date(t).toLocaleDateString("pt-PT",{day:"numeric",month:"short",year:"numeric"}):"", nome=e=>e.split("@")[0];
+  z.innerHTML=`<h3>Contas de cliente do AWplayer</h3>
+    <p class="muted">Para quem precisa que trates de tudo. Só aparecem as contas @awdigital.pt. Na box, o cliente entra só com o utilizador e a palavra-passe.</p>
+    ${aviso?`<p class="cc-ok" role="status">${esc(aviso)}</p>`:""}
+    <ul class="pg-list cc-l">${L.length?L.map(c=>`<li><span><b>${esc(nome(c.email))}</b> <span class="st st-${c.gratis?"g":"m"}">${c.gratis?"Acesso grátis":"Sem acesso grátis"}</span><br><small class="muted">Criada a ${dia(c.criada)}${c.entrou?`, última entrada a ${dia(c.entrou)}`:", ainda não entrou"}</small></span><span class="cc-b"><button class="btn small" type="button" data-cc="l:${esc(c.email)}">Listas</button><button class="btn small" type="button" data-cc="s:${esc(c.email)}">Nova palavra-passe</button></span><div class="cc-p" data-ccp="${esc(c.email)}" hidden></div></li>`).join(""):`<li class="muted">Ainda não criaste nenhuma.</li>`}</ul>
+    <details class="cc-n"><summary>Criar conta de cliente</summary><form class="orcForm" id="ccNova" autocomplete="off">
+      <label class="f"><span>Utilizador</span><input type="text" name="u" required maxlength="43" placeholder="user2" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
+      <label class="f"><span>Palavra-passe (6 ou mais)</span><input type="text" name="p" required minlength="6" maxlength="64" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
+      <label class="full cc-c"><input type="checkbox" name="g" checked><span>Acesso grátis, sem pagar</span></label>
+      <label class="full cc-c"><input type="checkbox" name="cl"><span>Meter já a lista de canais</span></label>
+      <div class="cc-f full" hidden>${ccCampos()}</div>
+      <p class="err full" role="alert"></p><div class="ctas full"><button class="btn solid small" type="submit">Criar conta</button></div></form></details>`;
+  const enviar=(f,fn)=>f.addEventListener("submit",async e=>{ e.preventDefault(); const b=f.querySelector("[type=submit]"), er=f.querySelector(".err"); er.textContent=""; b.disabled=true; try{ await fn(); }catch(x){ er.textContent=errMsg(x); } finally{ b.disabled=false; } });
+  const n=$("ccNova"); ccTipo(n); n.cl.addEventListener("change",()=>{ n.querySelector(".cc-f").hidden=!n.cl.checked; });
+  enviar(n,async()=>{ await store.contasCliente("criar",{utilizador:n.u.value,palavra:n.p.value,gratis:n.g.checked,lista:n.cl.checked?ccLista(n):null}); const u=n.u.value.trim().toLowerCase().split("@")[0]; await renderContasCliente(z,`Conta ${u} criada. Diz ao cliente o utilizador e a palavra-passe, porque ela não volta a aparecer.`); });
+  const abrir=async(k,em)=>{ const p=z.querySelector(`[data-ccp="${CSS.escape(em)}"]`), id=k+":"+em; z.querySelectorAll(".cc-p").forEach(x=>{ if(x!==p) x.hidden=true; });
+    if(!p.hidden&&ccAberta===id){ p.hidden=true; return; } ccAberta=id; p.hidden=false;
+    if(k==="s"){ p.innerHTML=`<form class="orcForm" autocomplete="off"><label class="f"><span>Palavra-passe nova (6 ou mais)</span><input type="text" name="p" required minlength="6" maxlength="64" autocapitalize="off" spellcheck="false" autocomplete="off"></label><p class="muted full">Os aparelhos dele deixam de estar ligados e pedem a palavra-passe nova, o que pode demorar até uma hora.</p><p class="err full" role="alert"></p><div class="ctas full"><button class="btn solid small" type="submit">Mudar palavra-passe</button></div></form>`;
+      const f=p.firstElementChild; f.p.focus(); enviar(f,async()=>{ await store.contasCliente("senha",{utilizador:em,palavra:f.p.value}); p.innerHTML=`<p class="cc-ok" role="status">Palavra-passe mudada. Diz-lha, porque não volta a aparecer.</p>`; }); return; }
+    p.innerHTML=`<p class="muted">A carregar…</p>`;
+    const ver=(ls,ok)=>{ p.innerHTML=`${ok?`<p class="cc-ok" role="status">${ok}</p>`:""}${ls.map(l=>`<details><summary>${esc(l.nome||"TV")} <small class="muted">${esc(l.tipo==="m3u"?"Link M3U":l.server)}</small></summary><form class="orcForm" data-id="${esc(l.id)}" autocomplete="off">${ccCampos(l)}<p class="err full" role="alert"></p><div class="ctas full"><button class="btn solid small" type="submit">Guardar lista</button><button class="btn small" type="button" data-tirar>Tirar lista</button></div></form></details>`).join("")}<details${ls.length?"":" open"}><summary>Adicionar lista</summary><form class="orcForm" data-id="" autocomplete="off">${ccCampos()}<p class="err full" role="alert"></p><div class="ctas full"><button class="btn solid small" type="submit">Adicionar</button></div></form></details>`;
+      p.querySelectorAll("form").forEach(f=>{ ccTipo(f); enviar(f,async()=>ver((await store.contasCliente("guardar",{utilizador:em,id:f.dataset.id,lista:ccLista(f)})).listas,"Lista guardada. Aparece na box quando ele voltar a abrir o AWplayer."));
+        const t=f.querySelector("[data-tirar]"); if(t) t.addEventListener("click",async()=>{ if(!confirm("Tirar esta lista da conta?")) return; t.disabled=true; try{ ver((await store.contasCliente("tirar",{utilizador:em,id:f.dataset.id})).listas,"Lista tirada."); }catch(x){ t.disabled=false; f.querySelector(".err").textContent=errMsg(x); } }); }); };
+    try{ ver((await store.contasCliente("listas",{utilizador:em})).listas); }catch(x){ p.innerHTML=`<p class="err">${esc(errMsg(x))}</p>`; } };
+  z.querySelectorAll("[data-cc]").forEach(b=>b.addEventListener("click",()=>abrir(b.dataset.cc[0],b.dataset.cc.slice(2))));
 }
 /* AWplayer: quem usa a app sem pagar, e as contas da app (24 h grátis, depois 1 €/mês) */
 async function renderPlayer(area){
