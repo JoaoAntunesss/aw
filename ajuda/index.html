@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajuda · AW</title><meta name="description" content="Conta-nos o que falhou ou o que falta numa app da AW."><meta name="theme-color" content="#0b1220">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://europe-west1-aw-sites-e31c3.cloudfunctions.net; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://awdigital.pt/ajuda/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:S;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2);font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;align-content:center;background:#0b1220;color:#eef2f8;font:18px/1.5 S,system-ui,sans-serif;padding:32px 20px;color-scheme:dark}main{width:100%;max-width:34rem;margin:auto}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}p{margin:0 0 24px;color:#c4cede}label{display:block;font-weight:600;margin:0 0 6px}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:#131c30;border:1px solid #5b6b8c;border-radius:12px;padding:12px 14px;margin:0 0 18px;min-height:50px}textarea{resize:vertical;min-height:150px}
+button,.b{font:inherit;font-weight:600;border-radius:24px;padding:12px 24px;min-height:48px;cursor:pointer;display:inline-block;text-decoration:none;margin:0 8px 8px 0}button{background:#fff;color:#0b1220;border:1px solid #fff}button:disabled{opacity:.6;cursor:default}.b{color:#fff;border:1px solid #ffffff4d}p a{color:#a9c4ff}.s{font-size:16px;margin:0 0 18px}.m{color:#ffb4a8}:focus-visible{outline:3px solid #a9b6ff;outline-offset:3px}</style></head>
+<body><main><div id="fim" tabindex="-1" hidden><h1></h1><p></p><a class="b" href="../"></a></div>
+<form id="f" novalidate><h1 id="t"></h1><p id="i"></p>
+<label for="a" id="la"></label><select id="a"><option value="player">AWplayer</option><option value="cockpit">Cockpit</option><option value="freezer">Freezer</option><option value="onyx">Onyx</option><option value="comando">Comando TV</option><option value="runes">AW Runes</option><option value="turnos">AW Turnos</option></select>
+<label for="x" id="lx"></label><textarea id="x" maxlength="3000"></textarea>
+<label for="c" id="lc"></label><input id="c" maxlength="120" autocomplete="email">
+<p class="s" id="n"></p><p class="s m" id="e" role="alert" hidden></p><button id="g"></button><a class="b" href="../" id="v"></a></form></main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)},A=$("a"),k=q.get("app"),en=q.get("l")==="en"||(!q.get("l")&&!/^pt/i.test(navigator.language));
+var T=en?{t:"Help and feedback",i:"Tell us what went wrong or what is missing. We read everything.",a:"App",x:"What happened?",c:"Email or phone, so we can reply",n:'We only receive what you write here and your browser type. <a href="../privacidade.html">Privacy</a>',g:"Send",v:"Back to AW",w:"Sending…",p:"Write a little more, please.",f:"Could not send. Check your connection and try again.",o:"Got it, thank you",r:"We will look into it. If you left a contact, we will reply there."}
+:{t:"Ajuda e sugestões",i:"Conta-nos o que falhou ou o que falta. Lemos tudo.",a:"App",x:"O que aconteceu?",c:"Email ou telemóvel, para te respondermos",n:'Só recebemos o que escreveres aqui e o tipo de navegador. <a href="../privacidade.html">Privacidade</a>',g:"Enviar",v:"Voltar à AW",w:"A enviar…",p:"Escreve um pouco mais, por favor.",f:"Não deu para enviar. Confirma a internet e tenta outra vez.",o:"Recebido, obrigado",r:"Vamos ver o que se passa. Se deixaste um contacto, respondemos por lá."};
+if(en){document.documentElement.lang="en";document.title="Help · AW"}
+$("t").textContent=T.t;$("i").textContent=T.i;$("la").textContent=T.a;$("lx").textContent=T.x;$("lc").textContent=T.c;$("n").innerHTML=T.n;$("g").textContent=T.g;$("v").textContent=T.v;
+if(k&&[].some.call(A.options,function(o){return o.value===k}))A.value=k;
+function erro(m,c){$("e").textContent=m;$("e").hidden=false;if(c)c.focus()}
+function id(){try{var d=localStorage.getItem("aw-ajuda");if(!d){d=[].map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return("0"+b.toString(16)).slice(-2)}).join("");localStorage.setItem("aw-ajuda",d)}return d}catch(e){return"sem"+Math.random().toString(36).slice(2,10)}}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var x=$("x").value.trim();$("e").hidden=true;if(x.length<5)return erro(T.p,$("x"));
+$("g").disabled=true;$("g").textContent=T.w;
+fetch("https://europe-west1-aw-sites-e31c3.cloudfunctions.net/playerSuporte?app="+encodeURIComponent(A.value),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texto:x,contacto:$("c").value.trim(),dev:id(),diag:{app:A.options[A.selectedIndex].text+(q.get("v")?" "+q.get("v").slice(0,20):""),origem:"página de ajuda",navegador:navigator.userAgent.slice(0,160)}})})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw{m:en?"":j.erro}})})
+.then(function(){$("f").hidden=true;var z=$("fim");z.querySelector("h1").textContent=T.o;z.querySelector("p").textContent=T.r;z.querySelector("a").textContent=T.v;z.hidden=false;z.focus()})
+.catch(function(e){$("g").disabled=false;$("g").textContent=T.g;erro(e.m||T.f)})});
+})();
+</script></body></html>

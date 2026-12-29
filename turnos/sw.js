@@ -1,5 +1,5 @@
 // Guarda a app no telemóvel para abrir sem internet. Os ficheiros da app vêm sempre da rede quando há; os da Google, com versão no nome, ficam guardados.
-const V = 'turnos-1', BASE = ['./', 'index.html', 'estilo.css', 'app.js', 'dados.js', 'manifest.webmanifest', 'icone-192.png', '../fonts/schibsted-grotesk-latin-wght-normal.woff2'];
+const V = 'turnos-2', BASE = ['./', 'index.html', 'estilo.css', 'app.js', 'dados.js', 'manifest.webmanifest', 'icone-192.png', '../fonts/schibsted-grotesk-latin-wght-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('turnos-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
