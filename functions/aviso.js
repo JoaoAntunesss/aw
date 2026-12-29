@@ -1,7 +1,7 @@
 /* As mensagens do AW Aegis no Telegram. Cada aviso é um texto simples: a 1.ª linha é o título (com o emoji do nível),
    as linhas com "• " são o que fazer, uma linha com um endereço vira botão e o resto é a explicação. */
 const PAINEL = "https://awdigital.pt/aegis/";
-const NIVEIS = { "🚨": ["Urgente", 4], "🔴": ["Urgente", 3], "🟠": ["Atenção", 2], "🟡": ["A confirmar", 1], "🟢": ["Resolvido", 0] };
+const NIVEIS = { "🚨": ["Urgente", 4], "🔴": ["Urgente", 3], "🟠": ["Atenção", 2], "🟡": ["A confirmar", 1], "🟢": ["Resolvido", 0], "🔵": ["Novo", 0] };
 const h = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const hora = (t) => new Date(t).toLocaleTimeString("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit" });
 function duracao(ms) {
@@ -22,7 +22,7 @@ function mensagens(textos, agora = Date.now()) {
     l.sort((a, b) => (NIVEIS[b.emoji] || [0, 1])[1] - (NIVEIS[a.emoji] || [0, 1])[1]);
     const so = l.length === 1, botoes = [{ text: "Abrir o Aegis", url: PAINEL }]; if (so && l[0].link) botoes.push({ text: "Ver mais", url: l[0].link });
     const meio = so ? bloco(l[0]) + passos(l[0].passos) : `<b>${l.length} avisos ao mesmo tempo</b>\n\n` + l.slice(0, 12).map(bloco).join("\n\n") + (l.length > 12 ? `\n\nE mais ${l.length - 12}, no painel.` : "") + passos([...new Set(l.flatMap(a => a.passos))].slice(0, 4));
-    return envio(`${l[0].emoji} <b>AW Aegis</b> · ${nome}\n\n${meio}\n\n<i>Visto às ${hora(agora)}</i>`, botoes, nome === "Resolvido" || nome === "A confirmar");
+    return envio(`${l[0].emoji} <b>AW Aegis</b> · ${nome}\n\n${meio}\n\n<i>Visto às ${hora(agora)}</i>`, botoes, ["Resolvido", "Novo", "A confirmar"].includes(nome));
   });
 }
 const envio = (text, botoes, calado) => ({ text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, disable_notification: !!calado, reply_markup: { inline_keyboard: [botoes] } });
