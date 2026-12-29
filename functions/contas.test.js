@@ -42,3 +42,28 @@ test("favoritos ficam, mesmo que a box grave ao mesmo tempo", async () => {
   const v = f.db.get("u1"), d = c.abrir(v.d, c.chave("u1")); a.deepEqual(d.favs, ["RTP 1"]); a.deepEqual(d.watch, { x: 1 }); a.equal(d.sources.length, 1); a.ok(v.t > 9000);
 });
 test("palavra-passe nova só em contas que existem", async () => { const g = c.gestor(falso()); await a.rejects(g.senha({ utilizador: "zz", palavra: "204060" }), /não existe/); });
+test("mudar o servidor ou o login leva os favoritos atrás", async () => {
+  const f = falso(), g = c.gestor(f), V = { type: "xtream", server: "http://exemplo.tv:8080", user: L.user, pass: "x1" }, A = [{ name: "RTP 1 HD", stream_id: 5 }, { name: "SIC", stream_id: 6 }, { name: "Só antigo", stream_id: 7 }], F = [{ name: "Filme", stream_id: 9, container_extension: "mkv" }];
+  await g.criar({ utilizador: "ana", palavra: "204060", lista: L }); const id = (await g.listas({ utilizador: "ana" })).listas[0].id;
+  const k = [...A.map(x => c.codigoCanal(V, "live", x)), c.codigoCanal(V, "movie", F[0])];
+  f.db.set("u1", { d: c.fechar({ sources: [{ id, name: "TV", ...V }], favs: k, set: { "ap.favs": JSON.stringify(k) }, prog: { [k[3]]: 12 } }, c.chave("u1")), t: 1 });
+  f.buscar = async (u) => u.startsWith("http://novo.tv") ? (u.includes("live") ? [{ name: "RTP 1 HD", stream_id: 5 }, { name: "SIC", stream_id: 66 }] : F) : (u.includes("live") ? A : F);
+  const r = await g.guardar({ utilizador: "ana", id, lista: { tipo: "xtream", nome: "TV", server: "novo.tv", user: "u2", pass: "p2" } }); a.deepEqual(r.favoritos, { total: 4, passaram: 3 });
+  const N = { server: "http://novo.tv", user: "u2", pass: "p2" }, d = c.abrir(f.db.get("u1").d, c.chave("u1")), q = [c.codigoCanal(N, "live", A[0]), c.codigoCanal(N, "live", { name: "SIC", stream_id: 66 }), k[2], c.codigoCanal(N, "movie", F[0])];
+  a.deepEqual(d.favs, q); a.deepEqual(JSON.parse(d.set["ap.favs"]), q); a.deepEqual(d.prog, { [q[3]]: 12 }); a.equal(d.sources[0].server, "http://novo.tv");
+  f.buscar = async () => { throw Error("x"); }; const M = { tipo: "xtream", nome: "TV", server: "outro.tv", user: "u2", pass: "p2" };
+  await a.rejects(g.guardar({ utilizador: "ana", id, lista: M }), /não respondeu/); a.equal((await g.guardar({ utilizador: "ana", id, lista: M, mesmo: true })).favoritos.passaram, 0);
+  assertCodigo();
+});
+test("as séries favoritas contam, também quando o fornecedor muda", async () => {
+  const f = falso(), g = c.gestor(f); await g.criar({ utilizador: "ana", palavra: "204060", lista: L }); const id = (await g.listas({ utilizador: "ana" })).listas[0].id;
+  const V = c.abrir(f.db.get("u1").d, c.chave("u1")).sources[0], s1 = { name: "Dark", series_id: 3 }, s2 = { name: "Dark", series_id: 8 }, k = c.codigoCanal(V, "series", s1);
+  f.db.set("u1", { d: c.fechar({ sources: [V], favs: [k] }, c.chave("u1")), t: 1 });
+  let novo = s1; f.buscar = async (u) => !u.endsWith("get_series") ? [] : [u.startsWith("http://exemplo.tv") ? s1 : novo];
+  a.equal((await g.guardar({ utilizador: "ana", id, lista: { tipo: "xtream", nome: "TV", server: "a.tv", user: "u", pass: "p" } })).favoritos.passaram, 1);
+  a.deepEqual(c.abrir(f.db.get("u1").d, c.chave("u1")).favs, [k]);
+  novo = s2; f.buscar = async (u) => !u.endsWith("get_series") ? [] : [u.startsWith("http://b.tv") ? s2 : s1];
+  a.equal((await g.guardar({ utilizador: "ana", id, lista: { tipo: "xtream", nome: "TV", server: "b.tv", user: "u", pass: "p" } })).favoritos.passaram, 1);
+  a.deepEqual(c.abrir(f.db.get("u1").d, c.chave("u1")).favs, [c.codigoCanal(V, "series", s2)]);
+});
+function assertCodigo() { a.equal(c.codigoCanal({ server: "http://a.b", user: "u", pass: "p" }, "live", { name: "X", stream_id: 1 }), (() => { let h = 5381; const s = "X|http://a.b/live/u/p/1.m3u8"; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); })()); }
