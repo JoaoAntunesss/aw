@@ -702,7 +702,7 @@ exports.playerContas = onCall({ region: "europe-west1", memory: "512MiB", timeou
   try { return await g[acao](x); }
   catch (e) {
     if (e instanceof contas.Erro) throw new HttpsError(e.codigo, e.message);
-    console.error("playerContas", acao, e.code || e.message); // sem dados da conta nos registos
+    console.error("playerContas", acao, e.code || "", String(e.message || "").replace(/\s+/g, " ").replace(/[\w.+-]+@[\w.-]+/g, "(email)").slice(0, 600)); // sem dados da conta nos registos
     throw new HttpsError("internal", "Não deu para concluir. Tenta outra vez.");
   }
 });
