@@ -42,3 +42,10 @@ test("favoritos ficam, mesmo que a box grave ao mesmo tempo", async () => {
   const v = f.db.get("u1"), d = c.abrir(v.d, c.chave("u1")); a.deepEqual(d.favs, ["RTP 1"]); a.deepEqual(d.watch, { x: 1 }); a.equal(d.sources.length, 1); a.ok(v.t > 9000);
 });
 test("palavra-passe nova só em contas que existem", async () => { const g = c.gestor(falso()); await a.rejects(g.senha({ utilizador: "zz", palavra: "204060" }), /não existe/); });
+test("nas outras apps cria a conta sem tocar em listas", async () => {
+  const feitas = [], gratis = [];
+  const g = c.gestor({ agora: () => 1, auth: () => ({ createUser: async (u) => { feitas.push(u); return { uid: "x" }; } }), gratis: { ler: async () => [], juntar: async (e) => gratis.push(e) } });
+  a.deepEqual(await g.criar({ utilizador: "Ana", palavra: "segredo1", gratis: true, lista: { tipo: "m3u", url: "http://x.pt/l" } }), { email: "ana@awdigital.pt" });
+  a.equal(feitas[0].emailVerified, true); a.deepEqual(gratis, ["ana@awdigital.pt"]);
+  a.deepEqual(c.ACOES_APP, ["listar", "criar", "senha"]);
+});

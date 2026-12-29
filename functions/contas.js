@@ -1,4 +1,4 @@
-/* Contas de cliente do AWplayer, geridas no painel da AW (só administradores).
+/* Contas de cliente das apps, geridas no painel da AW (só administradores).
    Servem para quem não consegue fazer isto sozinho: a AW cria a conta, põe uma palavra-passe nova e mete a lista.
    Só mexe em contas @awdigital.pt, que são criadas por nós. As contas com email próprio ficam de fora.
    A lista fica cifrada na conta exatamente como a app a guarda (src/25-cloud-sync.js do AWplayer). */
@@ -82,7 +82,7 @@ function gestor(f) {
       try { u = await f.auth().createUser({ email, password, emailVerified: true }); }
       catch (e) { if (e.code === "auth/email-already-exists") throw new Erro("already-exists", "Já existe uma conta com esse utilizador."); throw e; }
       if (x.gratis) await f.gratis.juntar(email);
-      if (l) await mudar(u.uid, () => [{ id: "s" + f.agora().toString(36), ...l }]);
+      if (l && f.ref) await mudar(u.uid, () => [{ id: "s" + f.agora().toString(36), ...l }]);
       return { email };
     },
     async senha(x) {
@@ -107,4 +107,5 @@ function gestor(f) {
   };
 }
 const ACOES = ["listar", "criar", "senha", "listas", "guardar", "tirar"];
-module.exports = { utilizador, palavra, lista, chave, fechar, abrir, mostrar, gestor, Erro, ACOES, DOMINIO };
+const ACOES_APP = ["listar", "criar", "senha"]; // Cockpit e Freezer não têm listas
+module.exports = { ACOES_APP, utilizador, palavra, lista, chave, fechar, abrir, mostrar, gestor, Erro, ACOES, DOMINIO };
