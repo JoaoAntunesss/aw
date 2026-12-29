@@ -289,4 +289,4 @@ if (require.main === module) (async () => {
   }
   for (const a of APPS) { try { if (a.pc) { console.log(a.nome, JSON.stringify(await lerExe(a.url))); continue; } const r = await lerApk(a.url); console.log(`${a.nome} | existe ${r.existe} | ${r.tamanho} | ${r.chave}`); } catch (e) { console.log(a.nome, "ERRO", e.message); } }
 })();
-module.exports = { insistir, escondido, SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };
+module.exports = { abrir, insistir, escondido, SITES, APPS, verificar, verificarApp, verificarPc, lerApk, certificadoDoBloco, painel, analisarPagina, lerWhois, hostsDeScripts, whoisPt, diasCertificado };

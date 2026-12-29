@@ -344,7 +344,7 @@ exports.avisoDominios = onSchedule({ schedule: "every day 09:00", timeZone: "Eur
    quando algo muda. À segunda-feira às 09:00 manda um resumo, para se saber que está viva.
    De 3 em 3 horas junta os alertas do mundo (functions/mundo.js) e avisa se algum tocar em peças ou serviços nossos. */
 const vigia = require("./vigia.js"), mundo = require("./mundo.js"), mes = require("./mes.js"), explica = require("./explica.js"), tempos = require("./tempos.js");
-const aviso = require("./aviso.js");
+const aviso = require("./aviso.js"), descobre = require("./descobre.js");
 async function avisarAegis(m) {
   const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN.value()}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: TG_CHAT.value(), ...m }) });
   if (!r.ok) console.error("Telegram falhou", r.status, await r.text());
@@ -362,10 +362,18 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
       return { s, d: depois };
     } catch (e) { console.error("vigia", id(s), e); return { s, d: antes }; }
   }));
-  const sites = await correr(vigia.SITES, s => s.id, vigia.verificar);
+  /* uma vez por hora procura sites e apps novos nossos (functions/descobre.js); o que encontrar fica logo vigiado */
+  let extra = JSON.parse(estado.extra || "null") || { sites: [], apps: [] }, verLista = agora - (estado.extraVisto || 0) > 55 * 6e4;
+  if (verLista) try {
+    const pag = async (u) => { const x = await vigia.abrir(u); if (x.estado !== 200) throw new Error(u + " " + x.estado); return x.html; };
+    const [html, sitemap, q] = await Promise.all([pag("https://awdigital.pt/descarregar/"), pag("https://awdigital.pt/sitemap.xml"), admin.firestore().collection("pedidos").where("estado", "==", "aceite").get()]);
+    const x = await descobre.atualizar(extra, { L: descobre.transferencias(html), sitemap, pedidos: q.docs.map(d => d.data()) }, vigia, { abrir: vigia.abrir, agora });
+    extra = x.lista; novos.push(...x.novos.map(n => ({ id: n.id, t: agora, texto: `🔵 ${n.nome} passou a ser vigiado pelo Aegis.` })));
+  } catch (e) { console.error("descobre", e.message); verLista = false; }
+  const sites = await correr([...vigia.SITES, ...extra.sites], s => s.id, vigia.verificar);
   /* As apps mudam pouco: uma vez por hora chega. */
   const verApps = agora - (estado.apps || 0) > 55 * 6e4;
-  const apps = await correr(vigia.APPS, s => s.id, verApps ? vigia.verificarApp : async (s, d) => ({ avisos: [], depois: d }));
+  const apps = await correr([...vigia.APPS, ...extra.apps], s => s.id, (s, d) => verApps || !d.visto ? vigia.verificarApp(s, d) : { avisos: [], depois: d });
   let m = JSON.parse(estado.mundo || "null") || {}, verMundo = agora - (estado.mundoVisto || 0) > 175 * 6e4 || m.v !== 3;
   if (verMundo) try { const r = await mundo.verMundo(m, agora); m = r.d; novos.push(...r.avisos.map(a => ({ ...a, t: agora }))); } catch (e) { console.error("mundo", e); verMundo = false; }
   /* explicações de cada caso: só o que é novo, poucas de cada vez; se falhar, ficam as explicações gerais */
@@ -373,7 +381,7 @@ exports.vigiaSites = onSchedule({ schedule: "every 10 minutes", timeZone: "Europ
   const paraVer = explica.juntar(mundo.paraTodos(m), feitos);
   const eventos = [...JSON.parse(estado.eventos || "[]"), ...novos].slice(-60);
   /* Guarda primeiro e avisa depois: se o Telegram falhar, não repete o mesmo aviso de 10 em 10 minutos. */
-  await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.id, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0), mundo: JSON.stringify(m), mundoVisto: verMundo ? agora : (estado.mundoVisto || 0) });
+  await col.doc("_estado").set({ json: JSON.stringify(Object.fromEntries([...sites.map(x => [x.s.id, x.d]), ...apps.map(x => [x.s.id, x.d])])), eventos: JSON.stringify(eventos), apps: verApps ? agora : (estado.apps || 0), mundo: JSON.stringify(m), mundoVisto: verMundo ? agora : (estado.mundoVisto || 0), extra: JSON.stringify(extra), extraVisto: verLista ? agora : (estado.extraVisto || 0) });
   let tp = null; try { const e = tempos.seguir(JSON.parse((await ler("_tempos")).json || "null"), [...sites, ...apps], agora, vigia.escondido); if (m.vistoPecas) tempos.pecas(e, m.nossas || [], agora); await col.doc("_tempos").set({ json: JSON.stringify(e) }); tp = e; } catch (e) { console.error("tempos", e.message); }
   const tr = (p) => tp ? { tempos: tempos.resumo(tp, agora, p) } : {};
   await col.doc("publico").set({ json: JSON.stringify({ ...vigia.painel(sites, apps, eventos, agora, true), ...tr(true), mundo: paraVer }) });
