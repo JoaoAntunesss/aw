@@ -693,16 +693,18 @@ exports.playerBox = onRequest({ region: "europe-west1", memory: "512MiB", maxIns
     res.set({ "Content-Type": "application/vnd.android.package-archive", "Content-Disposition": 'attachment; filename="AWplayer-Android4.apk"', "Cache-Control": "public, max-age=300" }).send(b);
   } catch (e) { console.error("playerBox", e.message); res.status(502).json({ erro: "Não deu para ir buscar a versão. Tenta mais tarde." }); }
 });
-/* Contas de cliente (@awdigital.pt): criar, palavra-passe nova e listas, a partir do painel. Só administradores. */
+/* Contas de cliente (@awdigital.pt) do AWplayer, do Cockpit e do Freezer: criar e palavra-passe nova, a partir do painel.
+   No AWplayer também as listas. Só administradores. */
 const contas = require("./contas.js");
 exports.playerContas = onCall({ region: "europe-west1", memory: "512MiB", timeoutSeconds: 120, maxInstances: 3 }, async (req) => {
   const uid = req.auth && req.auth.uid;
   if (!uid || !(await admin.firestore().collection("admins").doc(uid).get()).exists) throw new HttpsError("permission-denied", "Só para administradores.");
-  const { acao, ...x } = req.data || {};
-  if (!contas.ACOES.includes(acao)) throw new HttpsError("invalid-argument", "Pedido inválido.");
-  const cfg = admin.firestore().collection("config").doc("player");
+  const { acao, app: qual, ...x } = req.data || {}, k = qual === undefined ? "player" : String(qual);
+  if (k !== "player" && !Object.hasOwn(APPS, k)) throw new HttpsError("invalid-argument", "App desconhecida.");
+  if (!(k === "player" ? contas.ACOES : contas.ACOES_APP).includes(acao)) throw new HttpsError("invalid-argument", "Pedido inválido.");
+  const cfg = admin.firestore().collection("config").doc(k);
   const g = contas.gestor({
-    auth: authIptv, agora: () => Date.now(),
+    auth: k === "player" ? authIptv : () => appAuth(k), agora: () => Date.now(),
     buscar: async (u) => { const r = await fetch(u, { headers: { "User-Agent": "AWplayer/1.3" }, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error("lista " + r.status); return r.json(); },
     ref: (u) => { authIptv(); return admin.app("iptv").database().ref("users/" + u); },
     gratis: { ler: async () => (((await cfg.get()).data() || {}).gratis || []).map(y => String(y).toLowerCase()), juntar: (e) => cfg.set({ gratis: admin.firestore.FieldValue.arrayUnion(e) }, { merge: true }) }
@@ -710,7 +712,7 @@ exports.playerContas = onCall({ region: "europe-west1", memory: "512MiB", timeou
   try { return await g[acao](x); }
   catch (e) {
     if (e instanceof contas.Erro) throw new HttpsError(e.codigo, e.message);
-    console.error("playerContas", acao, e.code || "", String(e.message || "").replace(/\s+/g, " ").replace(/[\w.+-]+@[\w.-]+/g, "(email)").slice(0, 600)); // sem dados da conta nos registos
+    console.error("playerContas", k, acao, e.code || "", String(e.message || "").replace(/\s+/g, " ").replace(/[\w.+-]+@[\w.-]+/g, "(email)").slice(0, 600)); // sem dados da conta nos registos
     throw new HttpsError("internal", "Não deu para concluir. Tenta outra vez.");
   }
 });
@@ -780,6 +782,9 @@ exports.appEstado = onRequest({ region: "europe-west1", maxInstances: 10, secret
   const u = await appConta(req, k);
   if (!u) { res.status(401).json({ erro: "Entra com a tua conta Google." }); return; }
   const email = String(u.email || "").toLowerCase(), uid = u.uid, now = Date.now();
+  /* Contas Google e as criadas no painel têm o email confirmado. Uma conta sem confirmar pode ter escrito o email de outra
+     pessoa: não ganha dia grátis nem o acesso grátis desse email, e não fica registada. */
+  if (u.email_verified !== true) { res.json({ estado: "pagar", link: APPS[k].pagina, linkAno: APPS[k].pagina }); return; }
   const ref = admin.firestore().collection("app_" + k).doc(uid);
   const snap = await ref.get();
   let d = snap.exists ? snap.data() : null;
