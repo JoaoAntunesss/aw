@@ -11,6 +11,7 @@ const SITES = [
   { host: "awdigital.pt", caminho: "/academy/", nome: "AW Academy", marca: "academy_" },
   { host: "awdigital.pt", caminho: "/raio-x/", nome: "Raio-X", marca: "raio-X do teu site" },
   { host: "awdigital.pt", caminho: "/automacao/", nome: "Check-up de automação", marca: "horas do teu trabalho" },
+  { host: "awdigital.pt", caminho: "/turnos/", nome: "AW Turnos", marca: "AW Turnos" },
   { host: "player.awdigital.pt", nome: "AWplayer", marca: "AWplayer" },
   { host: "engenharia.awdigital.pt", nome: "Engenharia Aberta", marca: "Engenharia Informática Aberta" },
   { host: "educacao.awdigital.pt", nome: "Educação Aberta", marca: "Educação Básica Aberta" },
@@ -21,6 +22,7 @@ const SITES = [
   { host: "awdigital.pt", caminho: "/demos/quadro/", nome: "Quadro", marca: "template Quadro", grupo: "modelo" },
   { host: "beautystudio.pt", nome: "Site da Xana", marca: "Beauty Studio", cliente: true },
   { host: "inesdigitalstudio.pt", nome: "Site da Inês", marca: "Inês Digital Studio", cliente: true },
+  { host: "essencia-criativa-loja.web.app", id: "essencia-criativa", nome: "Essência Criativa", marca: "Essência Criativa", cliente: true },
   /* o servidor: não é uma página, basta que responda sem erro dele */
   { host: "europe-west1-aw-sites-e31c3.cloudfunctions.net", caminho: "/appEstado", id: "servidor", nome: "Contas e pagamentos", grupo: "servico", api: true },
   /* projetos do João fora da AW: só aparecem na gestão */
@@ -40,6 +42,7 @@ const APPS = [
   { id: "onyx", nome: "Onyx", url: GH + "ledgerly/releases/latest/download/Onyx.apk", nova: "22fa95ec1e8d21169f2ccf595ae901346d01ddb935d5fd60d2b2e8568e19a819" },
   { id: "comando-tv", nome: "Comando TV", url: GH + "TV-Remote-designUNIQUE/releases/latest/download/ComandoTV.apk", nova: "3a83ec70408e8bf0b527e12fa03b8450dc5ed4fb756f744fd1811c1dc3e5e7df" },
   { id: "awplayer-android", nome: "AWplayer Android", url: GH + "AntunesPlayer/releases/download/latest/AntunesPlayer.apk", nova: "f9268d08a37ec2b9f9019927e241fcff0e9a7b4f114f59ff677fe07430366ba1" },
+  { id: "awplayer-antigo", nome: "AWplayer para boxes antigas", url: "https://awdigital.pt/awplayer/box/AWplayer-Android4.apk" },
   { id: "smarthub", nome: "SmartHub", url: GH + "Smart-Home-Android-Panel/releases/latest/download/SmartHub.apk" },
   { id: "tv-inicio", nome: "Início da TV", url: GH + "TV-Debloat-designUNIQUE/releases/latest/download/tvhome.apk", grupo: "outro" },
   /* programas do Windows: não têm a assinatura do Android. Se o endereço tiver versão, o ficheiro dessa versão nunca pode mudar. */
