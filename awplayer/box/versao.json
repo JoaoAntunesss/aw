@@ -1,7 +1,7 @@
 {
- "v": 4,
- "nome": "1.3",
- "novo": "Filmes e Séries com aspeto novo, organizados por plataforma, com Top 10 e Continuar a ver. Legendas em português nos filmes e nas séries. Mais capas a aparecer.",
+ "v": 5,
+ "nome": "1.4",
+ "novo": "Filmes e séries abrem com o som em inglês ou, se não houver, em português. Se escolheres outro som, a app lembra-se nesse filme ou série.",
  "tam": 500131,
- "sha": "5dddfafe586b7df1005b77fb6bc2c84031a3c95cf6cf2884a72519292b7ddf8b"
+ "sha": "2c36dc3fc7ccdee83aa4500c8d64c2cfc9c1d62f7568afdbd7bf338bd11f022f"
 }
