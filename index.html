@@ -2843,7 +2843,7 @@ async function renderApps(area){
     <h3>Problemas reportados no AWplayer</h3>
     <ul class="pg-list">${abertos.length?abertos.map(r=>`<li style="align-items:flex-start"><span><b>${esc(r.email||r.contacto||"Anónimo")}</b> <span class="muted">${r.criadoEm?new Date(r.criadoEm).toLocaleString("pt-PT"):""}</span><br>${esc(r.texto)}<br><small class="muted">${esc(Object.entries(r.diag||{}).map(([k,v])=>k+": "+v).join(" · "))}</small></span><button class="btn small" type="button" data-pgok="${esc(r.id)}">Resolvido</button></li>`).join(""):`<li class="muted">Nada por ver.</li>`}</ul>`;
   const again=()=>renderApps(area);
-  renderContasCliente($("ccArea"));
+  ccOutros=rows.filter(r=>r.app.k==="player"&&!String(r.email||"").toLowerCase().endsWith("@awdigital.pt")).sort((a,b)=>ts(b)-ts(a)); renderContasCliente($("ccArea"));
   area.querySelectorAll("[data-cce]").forEach(b=>b.addEventListener("click",()=>{ const z=$("ccArea"), x=z.querySelector(`[data-cc="${CSS.escape(b.dataset.cce)}"]`); if(x&&z.querySelector(`[data-ccp="${CSS.escape(b.dataset.cce.slice(2))}"]`).hidden||x&&ccAberta!==b.dataset.cce) x.click(); z.scrollIntoView({block:"start"}); }));
   const setF=(k,v)=>{ appsF[k]=v; again(); };
   $("apApp").addEventListener("change",e=>setF("app",e.target.value));
@@ -2858,7 +2858,7 @@ async function renderApps(area){
   area.querySelectorAll("[data-pgok]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true; try{ await store.playerReporteFeito(b.dataset.pgok); again(); }catch(e){ b.disabled=false; alert(errMsg(e)); } }));
 }
 /* AWplayer: contas @awdigital.pt que a AW cria para clientes. Palavra-passe nova e listas, sem entrar na conta deles. */
-let ccAberta="";
+let ccAberta="", ccOutros=[];
 function ccCampos(l){ const v=k=>esc((l||{})[k]||""), m=(l||{}).tipo==="m3u";
   return `<label class="f"><span>Tipo de lista</span><select name="tipo"><option value="xtream">Servidor (Xtream)</option><option value="m3u"${m?" selected":""}>Link (M3U)</option></select></label>
     <label class="f"><span>Nome da lista</span><input type="text" name="lnome" maxlength="60" value="${v("nome")}" placeholder="TV" autocomplete="off"></label>
@@ -2870,13 +2870,13 @@ const ccLista=f=>({tipo:f.tipo.value,nome:f.lnome.value,server:f.server.value,us
 function ccTipo(f){ const t=()=>f.querySelectorAll("[data-t]").forEach(e=>{ e.hidden=e.dataset.t!==f.tipo.value; }); f.tipo.addEventListener("change",t); t(); }
 async function renderContasCliente(z,aviso){
   if(!z) return;
-  z.innerHTML=`<h3>Contas de cliente do AWplayer</h3><p class="muted">A carregar…</p>`;
-  let L; try{ L=(await store.contasCliente("listar",{})).contas; }catch(e){ z.innerHTML=`<h3>Contas de cliente do AWplayer</h3><p class="err">${esc(errMsg(e))}</p>`; return; }
-  const dia=t=>t?new Date(t).toLocaleDateString("pt-PT",{day:"numeric",month:"short",year:"numeric"}):"", nome=e=>e.split("@")[0];
-  z.innerHTML=`<h3>Contas de cliente do AWplayer</h3>
-    <p class="muted">Em Editar lista mudas o servidor, o utilizador e a palavra-passe da lista. Só aparecem as contas @awdigital.pt. Na box, o cliente entra só com o utilizador e a palavra-passe.</p>
+  z.innerHTML=`<h3>Contas do AWplayer</h3><p class="muted">A carregar…</p>`;
+  let L; try{ L=(await store.contasCliente("listar",{})).contas; }catch(e){ z.innerHTML=`<h3>Contas do AWplayer</h3><p class="err">${esc(errMsg(e))}</p>`; return; }
+  const dia=t=>t?new Date(t).toLocaleDateString("pt-PT",{day:"numeric",month:"short",year:"numeric"}):"", nome=e=>e.split("@")[0], ts2=r=>r.criadoEm?(r.criadoEm.seconds?r.criadoEm.seconds*1000:+new Date(r.criadoEm)):(r.inicio||0);
+  z.innerHTML=`<h3>Contas do AWplayer</h3>
+    <p class="muted">Nas contas criadas por ti (@awdigital.pt) mudas a lista e a palavra-passe. Quem entrou com o Google ou com o email dele muda a lista na app, em Listas, no lápis.</p>
     ${aviso?`<p class="cc-ok" role="status">${esc(aviso)}</p>`:""}
-    <ul class="pg-list cc-l">${L.length?L.map(c=>`<li><span><b>${esc(nome(c.email))}</b> <span class="st st-${c.gratis?"g":"m"}">${c.gratis?"Acesso grátis":"Sem acesso grátis"}</span><br><small class="muted">Criada a ${dia(c.criada)}${c.entrou?`, última entrada a ${dia(c.entrou)}`:", ainda não entrou"}</small></span><span class="cc-b"><button class="btn small" type="button" data-cc="l:${esc(c.email)}">Editar lista</button><button class="btn small" type="button" data-cc="s:${esc(c.email)}">Nova palavra-passe</button></span><div class="cc-p" data-ccp="${esc(c.email)}" hidden></div></li>`).join(""):`<li class="muted">Ainda não criaste nenhuma.</li>`}</ul>
+    <ul class="pg-list cc-l">${L.length?L.map(c=>`<li><span><b>${esc(nome(c.email))}</b> <span class="st st-${c.gratis?"g":"m"}">${c.gratis?"Acesso grátis":"Sem acesso grátis"}</span><br><small class="muted">Criada a ${dia(c.criada)}${c.entrou?`, última entrada a ${dia(c.entrou)}`:", ainda não entrou"}</small></span><span class="cc-b"><button class="btn small" type="button" data-cc="l:${esc(c.email)}">Editar lista</button><button class="btn small" type="button" data-cc="s:${esc(c.email)}">Nova palavra-passe</button></span><div class="cc-p" data-ccp="${esc(c.email)}" hidden></div></li>`).join(""):`<li class="muted">Ainda não criaste nenhuma.</li>`}${ccOutros.map(c=>`<li><span><b>${esc(c.email||"(sem email)")}</b> <span class="st st-${c.st.c}">${c.st.t}</span><br><small class="muted">${ts2(c)?`Criada a ${dia(ts2(c))}`:"Conta própria"}${c.visto?`, vista a ${dia(c.visto)}`:""}</small></span></li>`).join("")}</ul>
     <details class="cc-n"><summary>Criar conta de cliente</summary><form class="orcForm" id="ccNova" autocomplete="off">
       <label class="f"><span>Utilizador</span><input type="text" name="u" required maxlength="43" placeholder="user2" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
       <label class="f"><span>Palavra-passe (6 ou mais)</span><input type="text" name="p" required minlength="6" maxlength="64" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
