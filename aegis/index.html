@@ -185,6 +185,7 @@ function detalheMundo(){const m=doMundo(),i=[...m.f,...m.u,...m.n].find(k=>k.id=
   else{t=`${pl(x.quantas,"falha conhecida","falhas conhecidas")} nesta versão. ${x.corrige?`Resolve-se ao atualizar para a ${esc(x.corrige)} ou mais recente.`:"Ainda não há uma versão que as resolva todas."}`;l=d("Gravidade",NIV[x.nivel],x.nivel>=3)+(x.epss!=null?d("Probabilidade de ataques nos próximos 30 dias",prob(x.epss),x.epss>=.1):"")+d("Versão que usamos",esc(x.v))+d("Onde",esc(x.onde.join(", ")));u=`https://osv.dev/list?q=${encodeURIComponent(x.n)}`}
   $("det").innerHTML=`<div class="cab"><div><h2>${esc(i.nome)}</h2></div><button class="fechar" type="button">Fechar</button></div><div class="graf"><p class="txt">${t}</p><button class="gb" type="button" data-guia>O que fazer</button></div><dl>${l}</dl>`;$("det").querySelector("[data-guia]").onclick=()=>guia(i.t,x,u)}
 function painel(){
+  if(!D)return;
   if(aba==="mundo"&&D){painelMundo();if(escolhido)detalheMundo();diario();fios();return}
   const foco=document.activeElement?.dataset?.id,V=velho(),Vi=vista(),S=Vi.filter(x=>x.tipo==="site"),A=Vi.filter(x=>x.tipo==="app");
   const g=(t,l)=>l.length?`<div class="p"><h2>${t}</h2><ul class="lista">${l.map(x=>`<li class="${V?"sem":x.ok?(x.visto?"":"sem"):"mal"} ${x.id===escolhido?"aberto":""}"><button class="linha" type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===escolhido}"><span class="ponto"></span><b>${esc(x.nome)}</b><span class="dir">${x.ok?mini(x):""}<span class="n">${esc(valor(x))}</span></span></button></li>`).join("")}</ul></div>`:"";
