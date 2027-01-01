@@ -49,7 +49,7 @@ const ola=()=>{const n=new Date().getHours();return n<12?'Bom dia':n<20?'Boa tar
 let avi;function diz(t){$('.aviso')?.remove();const d=document.createElement('div');d.className='aviso';d.setAttribute('role','status');d.textContent=t;document.body.append(d);clearTimeout(avi);avi=setTimeout(()=>d.remove(),3500)}
 const ic=(p,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[p]}"/></svg>`;
 /* links com os dados lá dentro: só funcionam quando a app está num endereço próprio */
-const REAL=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&!/claude/.test(location.ancestorOrigins?.[0]||'');
+const REAL=/^https?:$/.test(location.protocol);
 const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},d64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function fecha(o){const u=new TextEncoder().encode(JSON.stringify(o));if(!window.CompressionStream)return'0'+b64(u);return'1'+b64(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}
 async function abre(s){const u=d64(s.slice(1));return JSON.parse(s[0]==='0'?new TextDecoder().decode(u):await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())}
