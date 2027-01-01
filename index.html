@@ -1421,7 +1421,7 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
   <div id="pagBox"><p class="muted">A preparar o pagamento seguro…</p></div>
 </dialog>
 <a class="skip" href="#templates">Saltar para os modelos</a>
-<a class="bf-strip" id="bfStrip" href="#planos" hidden><span class="bf-l">O teu site por <b>50 €</b> em vez de 100 €, com 3 meses de manutenção grátis. Até 31 de dezembro, código <code>FIMDEANO</code></span><span class="bf-c">O teu site por <b>50 €</b>, até 31 de dezembro</span></a>
+<a class="bf-strip" id="bfStrip" href="#planos" hidden><span class="bf-l">O teu site por <b>50 €</b> em vez de 100 €, com 3 meses de manutenção grátis. Até 31 de janeiro, código <code>INICIODEANO</code></span><span class="bf-c">O teu site por <b>50 €</b>, até 31 de janeiro</span></a>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#topo" aria-label="AW, início" translate="no">AW</a>
@@ -1563,12 +1563,14 @@ body.home>header,.ih-t>*{transition:opacity .8s,transform .9s cubic-bezier(.23,1
     <div class="ih-li"><div><h3>Incluído</h3><ul><li>Nome, serviços, preços, fotos e horário</li><li>Endereço próprio, em teu nome</li><li>Instala-se no telemóvel, com cartaz e QR para o balcão</li><li>Aviso no Telegram a cada marcação ou pedido</li><li>Painel para mudares textos e preços</li><li>Cópias de segurança e https</li></ul></div><details class="ih-ex" id="extras"><summary>Extras, pagos uma vez</summary><ul><li><span>Pedido de avaliação no Google</span><b>20 €</b></li><li><span>Cartões-oferta e vales</span><b>30 €</b></li><li><span>Cartão de fidelização</span><b>30 €</b></li><li><span>Perfil no Google Maps</span><b>40 €</b></li><li><span>Análise do negócio</span><b>40 €</b></li><li><span>Pagamentos online</span><b>40 € + 1%</b></li></ul></details></div></div></section>
 <script>
 /* Campanhas com código. Fora das datas o código deixa de valer e os avisos desaparecem. */
-var CUPOES = { FIMDEANO: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano", srv: "BLACK50" }, BLACK50: { montagem: 50, mesesGratis: 3, ate: "2026-12-31T23:59:59Z", nome: "Promoção de fim de ano" } };
+/* Os códigos antigos (FIMDEANO e BLACK50) continuam a valer até à mesma data. "srv" é o código que o servidor conhece. */
+var PROMO_ANO = { montagem: 50, mesesGratis: 3, ate: "2027-01-31T23:59:59Z", nome: "Promoção de início de ano", srv: "BLACK50" };
+var CUPOES = { INICIODEANO: PROMO_ANO, FIMDEANO: PROMO_ANO, BLACK50: PROMO_ANO };
 var cupaoValido = (c) => { const k=(c||"").toString().trim().toUpperCase(), x=CUPOES[k]; return x && Date.now() <= Date.parse(x.ate) ? {codigo:k,...x} : null; };
-(function(){ const bf=cupaoValido("FIMDEANO"); if(!bf) return;
+(function(){ const bf=cupaoValido("INICIODEANO"); if(!bf) return;
   document.getElementById("bfStrip").hidden=false;
   document.getElementById("precoMont").textContent=`${bf.montagem} €`;
-  document.getElementById("precoMens").innerHTML=`Em vez de <s>100 €</s>, com ${bf.mesesGratis} meses de manutenção grátis. Até 31 de dezembro, com o código <b>${bf.codigo}</b>.`; })();
+  document.getElementById("precoMens").innerHTML=`Em vez de <s>100 €</s>, com ${bf.mesesGratis} meses de manutenção grátis. Até 31 de janeiro, com o código <b>${bf.codigo}</b>.`; })();
 </script>
 
   <section class="ih-m ih-s ih-du" id="duvidas"><h2>Dúvidas</h2><div><details open><summary>Preciso de perceber de informática?</summary><p class="ih-su">Não. Nós montamos tudo. Mudar um preço, um texto ou um horário fazes num painel simples, e se ficares com dúvidas abres um pedido de suporte.</p></details><details><summary>O que é um “modelo”?</summary><p class="ih-su">É um site já pronto para um tipo de negócio. Adaptamo-lo às tuas cores, fotos, preços e serviços, e fica com o teu nome.</p></details><details><summary>O que preciso de vos dar?</summary><p class="ih-su">Fotografias, textos, preços e horários. Se ainda não tiveres tudo, começamos com o que existe e acrescentamos depois.</p></details><details><summary>O site é meu?</summary><p class="ih-su">Sim. O domínio fica registado em teu nome e, se um dia quiseres sair, entregamos-te o projeto.</p></details><details><summary>Quem trata do domínio?</summary><p class="ih-su">Escolhes tu. Podes registá-lo em <a href="https://www.dominios.pt" target="_blank" rel="noopener">dominios.pt</a> e nós ligamo-lo ao site, ou tratamos nós do registo com os teus dados. Paga-se à parte, uma vez por ano.</p></details><details><summary>Como pago o site e a manutenção?</summary><p class="ih-su">Na tua área de cliente, numa página segura do Stripe, com cartão ou MB Way. Também podes pagar por transferência.</p></details><details><summary>Como é que os meus clientes me pagam?</summary><p class="ih-su">Mostramos no site como aceitas pagamentos: MB Way, transferência ou dinheiro. Se quiseres que paguem no próprio site, há o extra de pagamentos online.</p></details><details><summary>E quanto custa uma app?</summary><p class="ih-su">Depende do que ela faz. Contas-nos a ideia e respondemos com o valor e o prazo, ou dizemos-te se não conseguimos fazê-la. A promoção dos 50 € é só para sites.</p></details><details><summary>Posso cancelar a manutenção?</summary><p class="ih-su">Quando quiseres. Sem ela, o site continua online. Deixas só de ter as alterações e a ajuda incluídas.</p></details></div></section>
@@ -2133,7 +2135,7 @@ function renderPedir(root){
   const sobTudo=["","",app?`<div class="resumo"><p><b>O preço depende da app.</b> Respondemos com o valor e o prazo, e só avançamos se aceitares.</p></div>`
     :`<div class="resumo"><p id="totalBox" aria-live="polite"></p><p class="muted">Só pagas depois de veres o site pronto.</p>
       <details class="dobra" style="border:0;margin:.3rem 0 0"${r.cupao?" open":""}><summary style="padding:.4rem 0">Tenho um código de desconto</summary><input type="text" name="cupao" id="cupIn" maxlength="40" autocomplete="off" aria-label="Código de desconto" value="${esc(r.cupao||"")}"><p class="cup-msg" id="cupMsg" aria-live="polite"></p></details>
-      ${cupaoValido("FIMDEANO")?`<p id="cupUsar"><button class="linkbtn" type="button">Usar o código FIMDEANO: montagem a ${CUPOES.FIMDEANO.montagem} € até 31 de dezembro</button></p>`:""}</div>`][n];
+      ${cupaoValido("INICIODEANO")?`<p id="cupUsar"><button class="linkbtn" type="button">Usar o código INICIODEANO: montagem a ${CUPOES.INICIODEANO.montagem} € até 31 de janeiro</button></p>`:""}</div>`][n];
   const conta=n<2?"":user?`<p>Pedido feito por <b>${esc(user.nome||user.email)}</b> (${esc(user.email)}).</p>`:`
     <h3>${criar?"Cria a tua conta":"Entra na tua conta"}</h3><p class="muted">${criar?`É aqui que vês a nossa resposta. Já tens conta?`:"Ainda não tens conta?"} <button class="linkbtn" type="button" id="trocaConta">${criar?"Entrar":"Criar conta"}</button></p>
     ${criar?`<label class="f"><span>Nome *</span><input type="text" name="c_nome" autocomplete="name" maxlength="120" value="${esc(contaP.nome||"")}"></label>`:""}
@@ -2170,7 +2172,7 @@ function bindPedir(root,n){
   f.addEventListener("input",e=>{ if(e.target.name!=="template"){ guarda(); pinta(); } });
   f.querySelectorAll("[name=template]").forEach(x=>x.addEventListener("change",()=>{ guarda(); rasc.t=x.value; guardaRasc(); renderPedir(root); $("pedido").querySelector(`[name=template][value="${x.value}"]`).focus(); }));
   ((_t=$("exLev"))?_t.querySelector("button").addEventListener("click",()=>{ delete rasc.r.exemplo; guardaRasc(); $("exLev").remove(); }):undefined);
-  ((_t=$("cupUsar"))?_t.firstElementChild.addEventListener("click",()=>{ f.cupao.value="FIMDEANO"; f.cupao.closest("details").open=true; guarda(); pinta(); }):undefined);
+  ((_t=$("cupUsar"))?_t.firstElementChild.addEventListener("click",()=>{ f.cupao.value="INICIODEANO"; f.cupao.closest("details").open=true; guarda(); pinta(); }):undefined);
   ((_t=$("trocaConta"))?_t.addEventListener("click",()=>{ guarda(); contaP.modo=contaP.modo==="criar"?"entrar":"criar"; renderPedir(root); f.isConnected||$("pedido").querySelector("[name=c_email]").focus(); }):undefined);
   ((_t=$("esqueci"))?_t.addEventListener("click",async()=>{ err.classList.remove("ok"); const em=f.c_email.value.trim(); if(!em.includes("@")){ err.textContent="Escreve primeiro o teu email."; return; }
     try{ await store.reset(em); err.classList.add("ok"); err.textContent="Enviámos-te um email para escolheres uma nova palavra-passe."; }catch(ex){ err.textContent=errMsg(ex); } }):undefined);
@@ -2229,7 +2231,7 @@ const STRIPE={
   mensal:{}
 };
 const querDominio=p=>(p.dominioCliente||{}).opcao==="tratamos"||/tratem/i.test((p.respostas||{}).dominio||"");
-const diasGratisCli=p=>/^(BLACK50|FIMDEANO)\b/.test(String((p.respostas||{}).cupao||""))?90:30;
+const diasGratisCli=p=>/^(BLACK50|FIMDEANO|INICIODEANO)\b/.test(String((p.respostas||{}).cupao||""))?90:30;
 const pagLink=(u,p)=>{ if(!u) return ""; try{ const x=new URL(u); x.searchParams.set("client_reference_id",p.id); if(p.email) x.searchParams.set("prefilled_email",p.email); return x.toString(); }catch(e){ return u; } };
 function pagLinks(p){
   const g=p.pagamento||{}, o=p.orcamento||{}, r=p.respostas||{};
