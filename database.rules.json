@@ -2,6 +2,64 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "negocio": {
+      "criadores": { "$uid": { ".read": "auth != null && auth.uid === $uid" } },
+      "contas": { "$uid": { ".read": "auth != null && auth.uid === $uid", "$app": { "$eq": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.val() === true && $eq.length < 40 && $app.length < 30" } } } },
+      "eq": {
+        "$eq": {
+          ".read": "auth != null && data.child('membros').child(auth.uid).exists()",
+          ".write": "auth != null && ((!data.exists() && root.child('negocio/criadores').child(auth.uid).val() === true && newData.child('membros').child(auth.uid).child('adm').val() === true) || (data.child('membros').child(auth.uid).child('adm').val() === true && !newData.exists()))",
+          ".validate": "$eq.length < 40 && newData.hasChildren(['info', 'membros'])",
+          "info": {
+            ".write": "auth != null && data.parent().child('membros').child(auth.uid).child('adm').val() === true && newData.exists()",
+            "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+            "app": { ".validate": "newData.isString() && newData.val().length <= 30" },
+            "$x": { ".validate": false }
+          },
+          "membros": {
+            "$uid": {
+              ".write": "auth != null && ((data.parent().child(auth.uid).child('adm').val() === true && $uid !== auth.uid && data.exists()) || (auth.uid === $uid && !newData.exists() && data.child('adm').val() !== true) || (auth.uid === $uid && !data.exists() && newData.child('adm').val() !== true && newData.child('conv').isString() && newData.child('conv').val().length > 15 && data.parent().parent().child('convites').child(newData.child('conv').val()).child('ate').val() > now && !newData.parent().parent().child('convites').child(newData.child('conv').val()).exists()))",
+              ".validate": "newData.hasChild('n')",
+              "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+              "adm": { ".validate": "newData.isBoolean()" },
+              "conv": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "$x": { ".validate": false }
+            }
+          },
+          "convites": {
+            "$cod": {
+              ".read": "auth != null",
+              ".write": "auth != null && (data.parent().parent().child('membros').child(auth.uid).child('adm').val() === true || (data.exists() && !newData.exists() && newData.parent().parent().child('membros').child(auth.uid).child('conv').val() === $cod))",
+              ".validate": "$cod.length > 15 && $cod.length <= 60 && newData.hasChildren(['nome', 'ate'])",
+              "nome": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "ate": { ".validate": "newData.isNumber() && newData.val() < now + 691200000" },
+              "$x": { ".validate": false }
+            }
+          },
+          "nr": { ".write": "auth != null && data.parent().child('membros').child(auth.uid).exists()", ".validate": "newData.isNumber() && newData.val() > 0" },
+          "dados": { "$k": { ".write": "auth != null && data.parent().parent().child('membros').child(auth.uid).exists()", ".validate": "newData.isString() && newData.val().length < 900000 && $k.length < 80" } },
+          "resp": {
+            "$tok": {
+              "$id": {
+                ".write": "(auth != null && data.parent().parent().parent().child('membros').child(auth.uid).exists() && !newData.exists()) || (!data.exists() && newData.exists() && root.child('negocio/pub').child($tok).child('eq').val() === $eq)",
+                ".validate": "$id.matches(/^r[0-9]$/) && newData.isString() && newData.val().length < 150000"
+              }
+            }
+          },
+          "$x": { ".validate": false }
+        }
+      },
+      "pub": {
+        "$tok": {
+          ".read": true,
+          ".write": "auth != null && ((!data.exists() && root.child('negocio/eq').child(newData.child('eq').val()).child('membros').child(auth.uid).exists()) || (data.exists() && root.child('negocio/eq').child(data.child('eq').val()).child('membros').child(auth.uid).exists() && (!newData.exists() || newData.child('eq').val() === data.child('eq').val())))",
+          ".validate": "$tok.length >= 20 && $tok.length < 40 && newData.hasChildren(['eq', 'd'])",
+          "eq": { ".validate": "newData.isString()" },
+          "d": { ".validate": "newData.isString() && newData.val().length < 900000" },
+          "$x": { ".validate": false }
+        }
+      }
+    },
     "turnos": {
       "criadores": { "$uid": { ".read": "auth != null && auth.uid === $uid" } },
       "contas": {
